@@ -1,0 +1,1474 @@
+{
+  "1_frontmatter_yaml_2_keys": {
+    "message": "$1 Frontmatter (YAML, $2 keys)",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:62"
+  },
+  "1_of_1_file_was_truncated_by_github_view_the_gist": {
+    "message": "$1 of 1 file was truncated by GitHub — view the gist to see what arrived",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1262"
+  },
+  "1_tokens": {
+    "message": "~$1 tokens",
+    "description": "Auto-extracted from entrypoints/popup/components/TokenFooter.tsx:12"
+  },
+  "above_this_length_fall_back_to_fsa_write": {
+    "message": "Above this length, fall back to FSA-write +",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:453"
+  },
+  "add_remove_selector": {
+    "message": "+ Add remove selector",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:502"
+  },
+  "add_rule": {
+    "message": "+ Add rule",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:110, entrypoints/options/sections/SiteRules.tsx:136"
+  },
+  "add_template": {
+    "message": "+ Add template",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:218"
+  },
+  "add_token": {
+    "message": "Add token",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:514"
+  },
+  "added_remove_selector_1": {
+    "message": "Added remove selector: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:179"
+  },
+  "advanced": {
+    "message": "Advanced",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:102"
+  },
+  "ai_chat": {
+    "message": "AI chat",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:536"
+  },
+  "ai_chat_built_in": {
+    "message": "AI chat (built-in)",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:151"
+  },
+  "all_clipper_settings_reset_to_defaults": {
+    "message": "All Clipper settings reset to defaults",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:88"
+  },
+  "article": {
+    "message": "Article",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:535"
+  },
+  "article_built_in": {
+    "message": "Article (built-in)",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:150"
+  },
+  "arxiv": {
+    "message": "arXiv",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:537"
+  },
+  "arxiv_built_in": {
+    "message": "arXiv (built-in)",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:152"
+  },
+  "attachments_subfolder": {
+    "message": "Attachments subfolder",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:423"
+  },
+  "auto": {
+    "message": "Auto",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1517, entrypoints/options/sections/General.tsx:130"
+  },
+  "auto_2": {
+    "message": "(auto)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:74"
+  },
+  "auto_per_tab": {
+    "message": "Auto (per-tab)",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:332"
+  },
+  "auto_template_auto_pick": {
+    "message": "Auto (template auto-pick)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:534"
+  },
+  "back_to_site_rules": {
+    "message": "← Back to site rules",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:344, entrypoints/options/sections/SiteRuleEditor.tsx:359"
+  },
+  "back_to_templates": {
+    "message": "← Back to templates",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:375, entrypoints/options/sections/TemplateEditor.tsx:391"
+  },
+  "base64_inline": {
+    "message": "Base64 inline",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:63"
+  },
+  "batch_complete_1_saved_2_failed_3_skipped": {
+    "message": "Batch complete: $1 saved, $2 failed, $3 skipped",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:197"
+  },
+  "batch_stopped": {
+    "message": "Batch stopped.",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:209"
+  },
+  "batch_stopped_multi_tab_access_was_revoked": {
+    "message": "Batch stopped — multi-tab access was revoked.",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:207"
+  },
+  "built_in": {
+    "message": "built-in",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1683, entrypoints/options/sections/SiteRuleEditor.tsx:363, entrypoints/options/sections/TemplateEditor.tsx:395, entrypoints/options/sections/Templates.tsx:181"
+  },
+  "built_in_1": {
+    "message": "Built-in ($1)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:120"
+  },
+  "built_in_rule_read_only": {
+    "message": "Built-in rule — read-only.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:369"
+  },
+  "built_in_templates_are_read_only": {
+    "message": "Built-in templates are read-only.",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:401"
+  },
+  "built_in_templates_are_read_only_use_save_as_new_u": {
+    "message": "Built-in templates are read-only — use Save as new user template",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:306"
+  },
+  "built_in_templates_ship_with_clipper_and_apply_aut": {
+    "message": "Built-in templates ship with Clipper and apply automatically when their URL pattern matches. User templates take priority over built-ins.",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:226"
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:188, entrypoints/options/sections/Destinations.tsx:527, entrypoints/options/sections/Templates.tsx:256"
+  },
+  "cancelled": {
+    "message": "Cancelled",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:468, entrypoints/batch/App.tsx:504"
+  },
+  "cap_images_per_page_limit_to_100": {
+    "message": "Cap images per page (limit to 100)",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:115"
+  },
+  "capped_at_200_entries_oldest_dropped_on_overflow_l": {
+    "message": "Capped at 200 entries (oldest dropped on overflow). Logged by internal toast handlers; never contains page text or PII.",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:137"
+  },
+  "capture_returned_no_response": {
+    "message": "Capture returned no response",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:502"
+  },
+  "captured_content_selector_1": {
+    "message": "Captured content selector: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:173"
+  },
+  "change_folder": {
+    "message": "Change folder…",
+    "description": "Auto-extracted from entrypoints/popup/components/PathChip.tsx:69"
+  },
+  "change_folder_2": {
+    "message": "Change folder",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:388"
+  },
+  "change_folder_3": {
+    "message": "Change folder",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:388"
+  },
+  "check_for_updates_disabled": {
+    "message": "Check for updates (disabled)",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:164"
+  },
+  "check_for_updates_disabled_in_v1": {
+    "message": "Check for updates (disabled in v1)",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:165"
+  },
+  "choose_vault_folder": {
+    "message": "Choose vault folder…",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:116"
+  },
+  "choose_vault_folder_2": {
+    "message": "Choose vault folder",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:119"
+  },
+  "choose_where_on_disk_clipper_should_save_the_1_fil": {
+    "message": "Choose where on disk Clipper should save the $1 files. We'll remember this folder for next time.",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:346"
+  },
+  "chrome_auto_updates_the_extension_v1_ships_no_remo": {
+    "message": "Chrome auto-updates the extension. v1 ships no remote-call infrastructure (PRIV-02 — no remote calls policy).",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:168"
+  },
+  "chrome_requires_shortcut_rebinds_in_its_own_settin": {
+    "message": "Chrome requires shortcut rebinds in its own settings page. Click \"Rebind in Chrome\" on any row to open it — changes take effect immediately, no extension restart needed.",
+    "description": "Auto-extracted from entrypoints/options/sections/Shortcuts.tsx:89"
+  },
+  "clear": {
+    "message": "Clear",
+    "description": "Auto-extracted from entrypoints/popup/components/PathChip.tsx:75, entrypoints/options/sections/Destinations.tsx:391"
+  },
+  "clear_debug_logs": {
+    "message": "Clear debug logs",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:244"
+  },
+  "clear_fsa_vault_row": {
+    "message": "Clear FSA vault row",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:235"
+  },
+  "clear_fsa_vault_row_you_will_need_to_re_pick_the_f": {
+    "message": "Clear FSA vault row? You will need to re-pick the folder.",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:272"
+  },
+  "clear_history": {
+    "message": "Clear history",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:227"
+  },
+  "clear_last_used_destinations_modes": {
+    "message": "Clear last-used destinations & modes",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:238"
+  },
+  "clear_template_auto_pick_cache": {
+    "message": "Clear template auto-pick cache",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:241"
+  },
+  "clears_all_settings_templates_site_rules_vault_row": {
+    "message": "Clears all settings, templates, site rules, vault row, and history. Cannot be undone.",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:162"
+  },
+  "clip": {
+    "message": "Clip",
+    "description": "Auto-extracted from entrypoints/popup/App.tsx:51"
+  },
+  "clip_all_tabs": {
+    "message": "Clip all tabs",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1591"
+  },
+  "clip_selected_tabs": {
+    "message": "Clip selected tabs",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1620"
+  },
+  "clipped_via_clipper": {
+    "message": "Clipped via Clipper",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1217"
+  },
+  "clipper_batch": {
+    "message": "Clipper — Batch",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:305"
+  },
+  "clipper_batch_1_tabs_2": {
+    "message": "Clipper batch ($1 tabs) — $2",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1390"
+  },
+  "clipper_settings": {
+    "message": "Clipper Settings",
+    "description": "Auto-extracted from entrypoints/options/App.tsx:65"
+  },
+  "clipping": {
+    "message": "Clipping",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:445"
+  },
+  "clipping_2": {
+    "message": "Clipping…",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:478"
+  },
+  "cloned_as_custom_rule": {
+    "message": "Cloned as custom rule",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:329"
+  },
+  "cloned_as_user_template": {
+    "message": "Cloned as user template",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:351"
+  },
+  "cloud_sync_acknowledged": {
+    "message": "cloud-sync acknowledged",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:380"
+  },
+  "co_located": {
+    "message": "Co-located",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:64"
+  },
+  "co_located_images_mode_active": {
+    "message": "Co-located images mode active",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:179"
+  },
+  "co_located_in_vault": {
+    "message": "Co-located in vault",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:43"
+  },
+  "concurrent_image_fetches": {
+    "message": "Concurrent image fetches",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:93"
+  },
+  "content_selector": {
+    "message": "Content selector",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:426"
+  },
+  "converting": {
+    "message": "Converting…",
+    "description": "Auto-extracted from entrypoints/popup/components/StatusLine.tsx:14"
+  },
+  "copied_to_clipboard": {
+    "message": "Copied to clipboard",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:883, entrypoints/popup/components/ClipTab.tsx:897"
+  },
+  "copy": {
+    "message": "Copy",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:110"
+  },
+  "copy_debug_log": {
+    "message": "Copy debug log",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:611"
+  },
+  "copy_failed": {
+    "message": "Copy failed",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:283"
+  },
+  "copy_log": {
+    "message": "Copy log",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:178, entrypoints/batch/App.tsx:410"
+  },
+  "copy_to_clipboard": {
+    "message": "Copy to clipboard",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:150, entrypoints/popup/components/DestinationRow.tsx:155"
+  },
+  "could_not_copy_log_to_clipboard": {
+    "message": "Could not copy log to clipboard",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:519"
+  },
+  "could_not_open_folder_picker_1": {
+    "message": "Could not open folder picker: $1",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:690, entrypoints/batch/App.tsx:270"
+  },
+  "couldn_t_clip_this_page": {
+    "message": "Couldn't clip this page",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:609"
+  },
+  "couldn_t_save_file": {
+    "message": "Couldn't save file",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:845"
+  },
+  "custom_1": {
+    "message": "Custom ($1)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:133"
+  },
+  "dark": {
+    "message": "Dark",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:89"
+  },
+  "debug_logs_1": {
+    "message": "Debug logs ($1)",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:108"
+  },
+  "debug_logs_cleared": {
+    "message": "Debug logs cleared",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:110"
+  },
+  "default": {
+    "message": "Default",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1675"
+  },
+  "default_8000": {
+    "message": ". Default: 8000.",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:453"
+  },
+  "default_attachments": {
+    "message": "Default: attachments",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:434"
+  },
+  "default_clippings": {
+    "message": "Default: Clippings",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:418"
+  },
+  "default_destination": {
+    "message": "Default destination",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:97"
+  },
+  "default_extraction_mode": {
+    "message": "Default extraction mode",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:122"
+  },
+  "default_image_mode": {
+    "message": "Default image mode",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:51"
+  },
+  "default_note_name_format": {
+    "message": "Default note name format",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:164"
+  },
+  "default_template": {
+    "message": "Default template",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:140"
+  },
+  "default_visibility_for_new_gists": {
+    "message": "Default visibility for new gists",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:553"
+  },
+  "defuddle": {
+    "message": "Defuddle",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:417"
+  },
+  "defuddle_found_little_content_switching_to_full_pa": {
+    "message": "Defuddle found little content — switching to Full Page mode.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:461"
+  },
+  "delete": {
+    "message": "Delete",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:98, entrypoints/options/sections/Templates.tsx:205"
+  },
+  "delete_custom_rule_for_1": {
+    "message": "Delete custom rule for \"$1\"?",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:64"
+  },
+  "delete_user_template_1": {
+    "message": "Delete user template \"$1\"?",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:157"
+  },
+  "destination": {
+    "message": "Destination",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:310, entrypoints/batch/App.tsx:315"
+  },
+  "destinations": {
+    "message": "Destinations",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:369"
+  },
+  "download": {
+    "message": "Download",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:109, entrypoints/batch/App.tsx:320"
+  },
+  "download_as_md": {
+    "message": "Download as .md",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:134, entrypoints/popup/components/DestinationRow.tsx:139"
+  },
+  "download_failed": {
+    "message": "Download failed",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:310"
+  },
+  "downloading_images_1_2": {
+    "message": "Downloading images: $1/$2…",
+    "description": "Auto-extracted from entrypoints/popup/components/StatusLine.tsx:16"
+  },
+  "each_button_clears_one_storage_area_none_of_these": {
+    "message": "Each button clears one storage area. None of these actions touch your Templates or Site Rules — use the Advanced section&rsquo;s &ldquo;Reset to defaults&rdquo; for a full wipe.",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:229"
+  },
+  "edit": {
+    "message": "Edit",
+    "description": "Auto-extracted from entrypoints/popup/App.tsx:59, entrypoints/popup/App.tsx:57"
+  },
+  "edit_rule": {
+    "message": "Edit rule",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:361"
+  },
+  "enable_in_settings_privacy": {
+    "message": "Enable in Settings → Privacy",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1594"
+  },
+  "enable_multi_tab_batch_in_settings_privacy": {
+    "message": "Enable multi-tab batch in Settings → Privacy",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1586, entrypoints/popup/components/ClipTab.tsx:1616"
+  },
+  "export": {
+    "message": "Export",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:194"
+  },
+  "extracting": {
+    "message": "Extracting…",
+    "description": "Auto-extracted from entrypoints/popup/components/StatusLine.tsx:12"
+  },
+  "extractor": {
+    "message": "Extractor",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:415"
+  },
+  "failed": {
+    "message": "Failed",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:456"
+  },
+  "failed_1": {
+    "message": "Failed: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:280, entrypoints/options/sections/Privacy.tsx:94, entrypoints/options/sections/Privacy.tsx:103, entrypoints/options/sections/Privacy.tsx:112, entrypoints/batch/App.tsx:482"
+  },
+  "failed_1_2": {
+    "message": "Failed ($1)",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:417"
+  },
+  "failed_to_clear_vault_1": {
+    "message": "Failed to clear vault: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:79"
+  },
+  "failed_to_persist_1": {
+    "message": "Failed to persist: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:242"
+  },
+  "fallback_for_templates_that_omit": {
+    "message": "Fallback for templates that omit",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:67"
+  },
+  "feature_s_not_supported_in_v1": {
+    "message": "feature(s) not supported in v1:",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:246"
+  },
+  "fsa_vault": {
+    "message": "FSA Vault",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:372, entrypoints/options/sections/General.tsx:111, entrypoints/batch/App.tsx:319"
+  },
+  "full_page": {
+    "message": "Full Page",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1523, entrypoints/options/sections/General.tsx:131"
+  },
+  "general": {
+    "message": "General",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:51, entrypoints/options/sections/General.tsx:69"
+  },
+  "get_a_token": {
+    "message": "Get a token →",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:181, entrypoints/options/sections/Destinations.tsx:522"
+  },
+  "gh_1": {
+    "message": "gh_····$1",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:472"
+  },
+  "ghp": {
+    "message": "ghp_…",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:146, entrypoints/options/sections/Destinations.tsx:500"
+  },
+  "gist": {
+    "message": "Gist",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:321"
+  },
+  "gist_created": {
+    "message": "Gist created",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1250, entrypoints/batch/App.tsx:184"
+  },
+  "gist_created_1_of_2_files_truncated_1mb": {
+    "message": "Gist created — $1 of $2 files truncated (>1MB)",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:175"
+  },
+  "gist_failed_1": {
+    "message": "Gist failed: $1",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:194"
+  },
+  "gist_visibility": {
+    "message": "Gist visibility",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1722"
+  },
+  "github_gist": {
+    "message": "GitHub Gist",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:464"
+  },
+  "github_pat": {
+    "message": "GitHub PAT",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:155, entrypoints/options/sections/Destinations.tsx:503"
+  },
+  "github_rate_limit_reached_try_again_in_1s": {
+    "message": "GitHub rate limit reached — try again in ~$1s",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1288"
+  },
+  "github_rate_limit_reached_try_again_later": {
+    "message": "GitHub rate limit reached — try again later",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1289"
+  },
+  "glob": {
+    "message": "Glob:",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:407"
+  },
+  "grant": {
+    "message": "Grant",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:211"
+  },
+  "granted": {
+    "message": "✓ Granted",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:187"
+  },
+  "how_many_images_to_download_at_once_1_8_higher_val": {
+    "message": "How many images to download at once (1–8). Higher values may overwhelm slow servers. Default: 4.",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:105"
+  },
+  "image_handling": {
+    "message": "Image Handling",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:48"
+  },
+  "imagemode": {
+    "message": "imageMode",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:67"
+  },
+  "images_larger_than_this_fall_back_to_reference_url": {
+    "message": "Images larger than this fall back to reference URL. Default: 200 KB.",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:87"
+  },
+  "import": {
+    "message": "Import",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:220"
+  },
+  "import_anyway": {
+    "message": "Import anyway",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:258"
+  },
+  "import_failed_1": {
+    "message": "Import failed: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:112"
+  },
+  "import_template": {
+    "message": "Import template",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:243"
+  },
+  "imported_1": {
+    "message": "Imported \"$1\"",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:124"
+  },
+  "imported_1_2_unsupported_feature_s_will_resolve_to": {
+    "message": "Imported \"$1\" — $2 unsupported feature(s) will resolve to empty",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:138"
+  },
+  "include_frontmatter_by_default": {
+    "message": "Include frontmatter by default",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:185"
+  },
+  "include_frontmatter_this_session": {
+    "message": "Include frontmatter this session",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:75"
+  },
+  "include_frontmatter_this_session_2": {
+    "message": "Include frontmatter (this session)",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:77"
+  },
+  "include_frontmatter_this_session_3": {
+    "message": "Include frontmatter (this session)",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:77"
+  },
+  "inline_base64": {
+    "message": "Inline base64",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:42"
+  },
+  "inline_base64_200kb_each": {
+    "message": "Inline base64 (≤200KB each)",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:42"
+  },
+  "inline_base64_size_cap_kb": {
+    "message": "Inline base64 size cap (KB)",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:75"
+  },
+  "invalid_character_in_segment_1": {
+    "message": "Invalid character in segment \"$1\"",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:84"
+  },
+  "invalid_rule_1": {
+    "message": "Invalid rule: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:266"
+  },
+  "invalid_template_1": {
+    "message": "Invalid template: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:324"
+  },
+  "invalid_yaml_at_line_1_2": {
+    "message": "Invalid YAML at line $1: $2",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:93"
+  },
+  "json_parse_error_1": {
+    "message": "JSON parse error: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:313"
+  },
+  "last_used_preferences_cleared_1_origin_s": {
+    "message": "Last-used preferences cleared ($1 origin(s))",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:92"
+  },
+  "learn_about_advanced_uri": {
+    "message": "Learn about Advanced URI",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1142"
+  },
+  "light": {
+    "message": "Light",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:85"
+  },
+  "live_preview": {
+    "message": "Live preview",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:432"
+  },
+  "loading": {
+    "message": "Loading…",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:361, entrypoints/options/sections/General.tsx:52, entrypoints/options/sections/ImageHandling.tsx:43, entrypoints/options/sections/Privacy.tsx:59, entrypoints/options/sections/SiteRuleEditor.tsx:338, entrypoints/options/sections/TemplateEditor.tsx:384"
+  },
+  "loading_editor": {
+    "message": "Loading editor…",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:387, entrypoints/options/sections/TemplateEditor.tsx:422"
+  },
+  "loading_shortcuts": {
+    "message": "Loading shortcuts…",
+    "description": "Auto-extracted from entrypoints/options/sections/Shortcuts.tsx:94"
+  },
+  "log_copied_to_clipboard": {
+    "message": "Log copied to clipboard",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:517"
+  },
+  "long_clip_copied_to_clipboard_open_via_advanced_ur": {
+    "message": "Long clip — copied to clipboard. Open via Advanced URI in Obsidian.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1139"
+  },
+  "long_clip_saved_to_vault_and_opened_in_obsidian": {
+    "message": "Long clip — saved to vault and opened in Obsidian.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1105"
+  },
+  "manifest_permissions": {
+    "message": "Manifest & permissions",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:146"
+  },
+  "max_200_chars_must_start_with": {
+    "message": ". Max 200 chars; must start with",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:408"
+  },
+  "more_clip_actions": {
+    "message": "More clip actions",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1563"
+  },
+  "multi_tab_batch": {
+    "message": "Multi-tab batch",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:182"
+  },
+  "multi_tab_batch_access_revoked": {
+    "message": "Multi-tab batch access revoked",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:138"
+  },
+  "multi_tab_batch_needs_access_to_all_websites_enabl": {
+    "message": "Multi-tab batch needs access to all websites — enable in Settings → Privacy when ready.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1323"
+  },
+  "multi_tab_capture_needs_chrome_s_read_your_data_on": {
+    "message": "Multi-tab capture needs Chrome's \"Read your data on all websites\" permission to read the HTML of every open tab. Without it, the batch action falls back to single-tab clipping.",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:219"
+  },
+  "no_active_tab": {
+    "message": "No active tab",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:480"
+  },
+  "no_binding": {
+    "message": "No binding",
+    "description": "Auto-extracted from entrypoints/options/sections/Shortcuts.tsx:118"
+  },
+  "no_custom_rules_yet_click": {
+    "message": "No custom rules yet. Click",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:136"
+  },
+  "no_log_entries_yet": {
+    "message": "No log entries yet.",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:116"
+  },
+  "no_remove_selectors_add_elements_e_g_ad_slots_side": {
+    "message": "No remove selectors. Add elements (e.g. ad slots, sidebars) that should be stripped before extraction.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:460"
+  },
+  "no_tabs_to_clip_in_the_current_window": {
+    "message": "No tabs to clip in the current window",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1348"
+  },
+  "no_tabs_to_clip_in_this_window": {
+    "message": "No tabs to clip in this window.",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:366"
+  },
+  "no_token_saved_enter_a_github_personal_access_toke": {
+    "message": "No token saved. Enter a GitHub personal access token (classic) with the gist scope to enable this destination.",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:497"
+  },
+  "no_vault_configured": {
+    "message": "No vault configured.",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:397"
+  },
+  "not_granted": {
+    "message": "✗ Not granted",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:191"
+  },
+  "notes_subfolder": {
+    "message": "Notes subfolder",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:407"
+  },
+  "obsidian_open_failed": {
+    "message": "Obsidian open failed",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:344"
+  },
+  "obsidian_uri": {
+    "message": "Obsidian URI",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:112"
+  },
+  "obsidian_uri_threshold_chars": {
+    "message": "Obsidian URI threshold (chars)",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:441"
+  },
+  "obsidian_vault_detected": {
+    "message": "obsidian vault detected",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:383"
+  },
+  "off_by_default_when_enabled_crash_reports_include": {
+    "message": "Off by default. When enabled, crash reports include error stack + extension version only — no page content, URLs, or user-authored text.",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:155"
+  },
+  "off_by_default_when_on_your_token_survives_browser": {
+    "message": "Off by default. When ON, your token survives browser restarts but is stored on disk in clear text. Turn OFF to purge the saved copy immediately.",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:546"
+  },
+  "only_option_in_v1": {
+    "message": "(only option in v1)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:419"
+  },
+  "open": {
+    "message": "Open",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1252, entrypoints/batch/App.tsx:186"
+  },
+  "open_a_webpage_in_another_tab_first_then_try_pick": {
+    "message": "Open a webpage in another tab first, then try Pick on tab again",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:218"
+  },
+  "open_in_obsidian": {
+    "message": "Open in Obsidian",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:195, entrypoints/popup/components/DestinationRow.tsx:200"
+  },
+  "open_privacy": {
+    "message": "Open Privacy →",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1326"
+  },
+  "opened_in_obsidian_1": {
+    "message": "Opened in Obsidian — $1",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1034"
+  },
+  "opening_settings": {
+    "message": "Opening settings…",
+    "description": "Auto-extracted from entrypoints/popup/App.tsx:84"
+  },
+  "optional": {
+    "message": "(optional)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:427"
+  },
+  "or": {
+    "message": ", or",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:409"
+  },
+  "original_fsa_save_not_found_re_clip_to_reset": {
+    "message": "Original FSA save not found — re-clip to reset",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:218"
+  },
+  "page_title": {
+    "message": "Page title",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1475"
+  },
+  "paste_your_token_to_continue": {
+    "message": "Paste your token to continue",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:93, entrypoints/options/sections/Destinations.tsx:299"
+  },
+  "path_may_not_contain": {
+    "message": "Path may not contain ..",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:80"
+  },
+  "path_may_not_start_with": {
+    "message": "Path may not start with /",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:79"
+  },
+  "personal_access_token_classic": {
+    "message": "Personal access token (classic)",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:140"
+  },
+  "personal_access_token_last_4_chars_shown": {
+    "message": "Personal access token (last 4 chars shown)",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:470"
+  },
+  "pick_a_vault_folder_to_save_these_clips": {
+    "message": "Pick a vault folder to save these clips",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:343"
+  },
+  "pick_different_folder": {
+    "message": "Pick different folder",
+    "description": "Auto-extracted from entrypoints/popup/components/CloudSyncAlert.tsx:83, entrypoints/popup/components/ObsidianBridgeAlert.tsx:64, entrypoints/options/sections/Destinations.tsx:586, entrypoints/options/sections/Destinations.tsx:609"
+  },
+  "pick_folder": {
+    "message": "Pick folder…",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:398"
+  },
+  "pick_folder_2": {
+    "message": "Pick folder",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:350"
+  },
+  "pick_folder_3": {
+    "message": "Pick folder",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:350"
+  },
+  "pick_on_tab": {
+    "message": "Pick on tab",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:403, entrypoints/options/sections/SiteRuleEditor.tsx:447, entrypoints/options/sections/SiteRuleEditor.tsx:509"
+  },
+  "picker_cancelled": {
+    "message": "Picker cancelled",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:168"
+  },
+  "picker_failed": {
+    "message": "Picker failed",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:235"
+  },
+  "picker_failed_1": {
+    "message": "Picker failed: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:163"
+  },
+  "preview_uses_your_last_clipped_page_if_available_o": {
+    "message": "Preview uses your last clipped page if available, otherwise a fixture.",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:437"
+  },
+  "privacy": {
+    "message": "Privacy",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:58, entrypoints/options/sections/Privacy.tsx:143"
+  },
+  "public": {
+    "message": "Public",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1730, entrypoints/options/sections/Destinations.tsx:564"
+  },
+  "queued": {
+    "message": "Queued",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:450, entrypoints/batch/App.tsx:476"
+  },
+  "re_capture": {
+    "message": "Re-capture",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1540, entrypoints/popup/components/ClipTab.tsx:1545"
+  },
+  "re_captured": {
+    "message": "Re-captured",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1428"
+  },
+  "re_copied_to_clipboard": {
+    "message": "Re-copied to clipboard",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:287"
+  },
+  "re_copy": {
+    "message": "Re-copy",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:67"
+  },
+  "re_create_as_gist": {
+    "message": "Re-create as Gist",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:70"
+  },
+  "re_open_in_obsidian": {
+    "message": "Re-open in Obsidian",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:68"
+  },
+  "re_opened_in_obsidian": {
+    "message": "Re-opened in Obsidian",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:348"
+  },
+  "re_save_failed": {
+    "message": "Re-save failed",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:259, entrypoints/popup/components/EditTab.tsx:268"
+  },
+  "re_save_to_vault": {
+    "message": "Re-save to Vault",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:66"
+  },
+  "re_saved_as_1": {
+    "message": "Re-saved as $1",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:264"
+  },
+  "re_selected_vault_folder_saved": {
+    "message": "Re-selected vault folder — saved.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:784"
+  },
+  "read_only_override_by_adding_a_custom_rule_with_th": {
+    "message": "Read-only. Override by adding a custom rule with the same URL pattern, or click a built-in to clone.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:122"
+  },
+  "rebind_in_chrome": {
+    "message": "Rebind in Chrome",
+    "description": "Auto-extracted from entrypoints/options/sections/Shortcuts.tsx:127"
+  },
+  "reference_url": {
+    "message": "Reference URL",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:62"
+  },
+  "reference_urls": {
+    "message": "Reference URLs",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:41"
+  },
+  "reference_urls_default": {
+    "message": "Reference URLs (default)",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:41"
+  },
+  "refresh": {
+    "message": "Refresh",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:111"
+  },
+  "remember_on_this_computer": {
+    "message": "Remember on this computer",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:167"
+  },
+  "remember_on_this_computer_less_secure": {
+    "message": "Remember on this computer (less secure)",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:169"
+  },
+  "remember_this_pat_in_local_storage": {
+    "message": "Remember this PAT in local storage",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:543"
+  },
+  "remove": {
+    "message": "Remove",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:487"
+  },
+  "remove_selectors": {
+    "message": "Remove selectors",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:457"
+  },
+  "rendering": {
+    "message": "(rendering…)",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:434"
+  },
+  "reset": {
+    "message": "RESET",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:173"
+  },
+  "reset_everything": {
+    "message": "Reset everything",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:195"
+  },
+  "reset_failed_1": {
+    "message": "Reset failed: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:96"
+  },
+  "reset_to_defaults": {
+    "message": "Reset to defaults",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:159"
+  },
+  "reset_to_defaults_2": {
+    "message": "Reset to defaults…",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:167"
+  },
+  "reset_to_defaults_3": {
+    "message": "Reset to defaults…",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:167"
+  },
+  "reset_to_defaults_4": {
+    "message": "Reset to defaults?",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:171"
+  },
+  "reset_to_defaults_5": {
+    "message": "Reset to defaults?",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:171"
+  },
+  "retry_failed": {
+    "message": "Retry failed",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:407"
+  },
+  "revoke": {
+    "message": "Revoke",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:203"
+  },
+  "rule_deleted": {
+    "message": "Rule deleted",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:67"
+  },
+  "rule_not_found_it_may_have_been_deleted": {
+    "message": "Rule not found. It may have been deleted.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:347"
+  },
+  "rule_saved": {
+    "message": "Rule saved",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:271"
+  },
+  "sample_article_title": {
+    "message": "Sample article title",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:81"
+  },
+  "sample_description_for_preview": {
+    "message": "Sample description for preview.",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:85"
+  },
+  "save": {
+    "message": "Save",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:552, entrypoints/options/sections/TemplateEditor.tsx:447"
+  },
+  "save_as_custom_rule": {
+    "message": "Save as custom rule",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:376"
+  },
+  "save_as_new_custom_rule": {
+    "message": "Save as new custom rule",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:556"
+  },
+  "save_as_new_user_template": {
+    "message": "Save as new user template",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:450"
+  },
+  "save_as_user_template": {
+    "message": "Save as user template",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:408, entrypoints/options/sections/TemplateEditor.tsx:450"
+  },
+  "save_new_copy": {
+    "message": "Save new copy",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:69"
+  },
+  "save_to_gist": {
+    "message": "Save to Gist",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:220, entrypoints/popup/components/DestinationRow.tsx:226"
+  },
+  "save_to_vault": {
+    "message": "Save to vault",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:118"
+  },
+  "save_to_vault_1": {
+    "message": "Save to vault — $1",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:115"
+  },
+  "save_to_vault_folder": {
+    "message": "Save to vault folder",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:43"
+  },
+  "saved": {
+    "message": "Saved",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:438, entrypoints/batch/App.tsx:480"
+  },
+  "saved_1_2_images_page_exceeded_the_3_image_cap": {
+    "message": "Saved $1/$2 images — page exceeded the $3-image cap",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:806"
+  },
+  "saved_1_of_2_images_kept_as_urls": {
+    "message": "Saved — $1 of $2 images kept as URLs",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:814"
+  },
+  "saved_as_1": {
+    "message": "Saved as $1",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:853"
+  },
+  "saved_new_copy_1": {
+    "message": "Saved new copy$1",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:315"
+  },
+  "saved_to_1_2": {
+    "message": "Saved to $1/$2",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:818"
+  },
+  "saving": {
+    "message": "Saving…",
+    "description": "Auto-extracted from entrypoints/popup/components/StatusLine.tsx:18"
+  },
+  "saving_via_download_confirm_allow_multiple_downloa": {
+    "message": "Saving via Download — confirm 'Allow multiple downloads' if Chrome prompts.",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:290"
+  },
+  "scope_required_gist": {
+    "message": "Scope required: gist",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:142"
+  },
+  "secret": {
+    "message": "Secret",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1726, entrypoints/options/sections/Destinations.tsx:560"
+  },
+  "selection": {
+    "message": "Selection",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1529, entrypoints/options/sections/General.tsx:132"
+  },
+  "send_anonymous_error_reports_opt_in_sentry": {
+    "message": "Send anonymous error reports (opt-in Sentry)",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:152"
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Auto-extracted from entrypoints/popup/App.tsx:67, entrypoints/popup/App.tsx:65"
+  },
+  "settings_sections": {
+    "message": "Settings sections",
+    "description": "Auto-extracted from entrypoints/options/Sidebar.tsx:29"
+  },
+  "shortcuts": {
+    "message": "Shortcuts",
+    "description": "Auto-extracted from entrypoints/options/sections/Shortcuts.tsx:79"
+  },
+  "sign_in": {
+    "message": "Sign in",
+    "description": "Auto-extracted from entrypoints/popup/components/GistPatPrompt.tsx:173"
+  },
+  "sign_in_to_github_gist": {
+    "message": "Sign in to GitHub Gist",
+    "description": "Auto-extracted from entrypoints/popup/components/DestinationRow.tsx:220, entrypoints/popup/components/DestinationRow.tsx:226, entrypoints/popup/components/GistPatPrompt.tsx:135"
+  },
+  "sign_out": {
+    "message": "Sign out",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:488"
+  },
+  "signed_in": {
+    "message": "Signed in",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:474"
+  },
+  "signed_in_to_github_gist_as_1": {
+    "message": "Signed in to GitHub Gist as @$1",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:321"
+  },
+  "signed_out_of_github_gist": {
+    "message": "Signed out of GitHub Gist",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:339"
+  },
+  "site_rules": {
+    "message": "Site Rules",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:109"
+  },
+  "site_rules_pin_per_site_extraction_defuddle_and_an": {
+    "message": "Site rules pin per-site extraction (Defuddle) and an optional template binding. User rules take priority over built-ins; for the same URL pattern, the most-specific glob wins, then most-recently-edited.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:114"
+  },
+  "skip": {
+    "message": "Skip",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:61"
+  },
+  "skip_images": {
+    "message": "Skip images",
+    "description": "Auto-extracted from entrypoints/popup/components/ImageModeControl.tsx:40"
+  },
+  "skip_pinned_tabs_in_batch": {
+    "message": "Skip pinned tabs in batch",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:204"
+  },
+  "skipped": {
+    "message": "Skipped",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:463, entrypoints/batch/App.tsx:501"
+  },
+  "skipped_no_content": {
+    "message": "Skipped (no content)",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:500"
+  },
+  "skipped_restricted_page": {
+    "message": "Skipped (restricted page)",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:499"
+  },
+  "status_1": {
+    "message": "Status: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:184"
+  },
+  "stop_batch": {
+    "message": "Stop batch",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:403"
+  },
+  "stopping_after_current_tabs_finish_in_flight_tabs": {
+    "message": "Stopping after current tabs finish — in-flight tabs will save normally.",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:220"
+  },
+  "sw_returned_no_response": {
+    "message": "SW returned no response",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:530"
+  },
+  "switch_to_1_and_click_an_element_esc_to_cancel": {
+    "message": "Switch to $1 and click an element (Esc to cancel)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:245"
+  },
+  "switching_templates_will_discard_your_yaml_edits_c": {
+    "message": "Switching templates will discard your YAML edits — Continue?",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1667"
+  },
+  "sync_conflicts_can_corrupt_notes_mid_write": {
+    "message": "Sync conflicts can corrupt notes mid-write.",
+    "description": "Auto-extracted from entrypoints/popup/components/CloudSyncAlert.tsx:80"
+  },
+  "sync_conflicts_can_corrupt_notes_mid_write_we_ll_c": {
+    "message": "Sync conflicts can corrupt notes mid-write. We'll continue with the next probe if you proceed.",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:581"
+  },
+  "system": {
+    "message": "System",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:81"
+  },
+  "tab_1": {
+    "message": "Tab $1",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:380"
+  },
+  "tabs_queued_1": {
+    "message": "Tabs queued ($1)",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:363"
+  },
+  "template": {
+    "message": "Template",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1674, entrypoints/batch/App.tsx:326, entrypoints/batch/App.tsx:328"
+  },
+  "template_1": {
+    "message": "Template: $1",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:88"
+  },
+  "template_auto_pick_cache_cleared": {
+    "message": "Template auto-pick cache cleared",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:101"
+  },
+  "template_binding": {
+    "message": "Template binding",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:516"
+  },
+  "template_deleted": {
+    "message": "Template deleted",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:162"
+  },
+  "template_file_exceeds_1mb_limit": {
+    "message": "Template file exceeds 1MB limit",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:106"
+  },
+  "template_json": {
+    "message": "Template JSON",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:415"
+  },
+  "template_not_found_it_may_have_been_deleted": {
+    "message": "Template not found. It may have been deleted.",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:378"
+  },
+  "template_saved": {
+    "message": "Template saved",
+    "description": "Auto-extracted from entrypoints/options/sections/TemplateEditor.tsx:329"
+  },
+  "templates": {
+    "message": "Templates",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:216"
+  },
+  "test_on_current_tab": {
+    "message": "Test on current tab",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:545"
+  },
+  "the_template_will_import_but_content_properties_us": {
+    "message": ". The template will import, but content/properties using these features will resolve to empty strings.",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:250"
+  },
+  "theme": {
+    "message": "Theme",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:73"
+  },
+  "this_folder_is_in_1": {
+    "message": "This folder is in $1.",
+    "description": "Auto-extracted from entrypoints/popup/components/CloudSyncAlert.tsx:78, entrypoints/options/sections/Destinations.tsx:578"
+  },
+  "this_folder_isn_t_an_obsidian_vault": {
+    "message": "This folder isn't an Obsidian vault.",
+    "description": "Auto-extracted from entrypoints/popup/components/ObsidianBridgeAlert.tsx:57, entrypoints/options/sections/Destinations.tsx:602"
+  },
+  "this_template_uses": {
+    "message": "This template uses",
+    "description": "Auto-extracted from entrypoints/options/sections/Templates.tsx:245"
+  },
+  "to_create_one": {
+    "message": "to create one.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRules.tsx:136"
+  },
+  "to_customize": {
+    "message": "to customize.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:378, entrypoints/options/sections/TemplateEditor.tsx:410"
+  },
+  "toggle_frontmatter_section": {
+    "message": "Toggle frontmatter section",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:60"
+  },
+  "token_rejected_check_the_gist_scope_and_try_again": {
+    "message": "Token rejected. Check the gist scope and try again.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1280, entrypoints/popup/components/GistPatPrompt.tsx:106, entrypoints/options/sections/Destinations.tsx:311"
+  },
+  "tokens": {
+    "message": "— tokens",
+    "description": "Auto-extracted from entrypoints/popup/components/TokenFooter.tsx:11"
+  },
+  "type": {
+    "message": "Type",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:173"
+  },
+  "type_reset": {
+    "message": "Type RESET",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:181"
+  },
+  "type_reset_uppercase_to_confirm": {
+    "message": "Type RESET (uppercase) to confirm",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:55"
+  },
+  "unknown_error": {
+    "message": "Unknown error",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:607"
+  },
+  "update_token": {
+    "message": "Update token",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:481"
+  },
+  "uppercase_to_confirm_this_clears_all_clipper_stora": {
+    "message": "(uppercase) to confirm. This clears all Clipper storage, removes the FSA vault row, and wipes debug logs.",
+    "description": "Auto-extracted from entrypoints/options/sections/Advanced.tsx:173"
+  },
+  "url_pattern_chrome_match_pattern_glob": {
+    "message": "URL pattern (Chrome match-pattern glob)",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:384"
+  },
+  "use_download_instead": {
+    "message": "Use Download instead",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:352"
+  },
+  "use_it_anyway": {
+    "message": "Use it anyway",
+    "description": "Auto-extracted from entrypoints/popup/components/CloudSyncAlert.tsx:86, entrypoints/popup/components/ObsidianBridgeAlert.tsx:67, entrypoints/options/sections/Destinations.tsx:589, entrypoints/options/sections/Destinations.tsx:612"
+  },
+  "used_when_no_site_rule_or_auto_pick_matches_plan_0": {
+    "message": "Used when no site rule or auto-pick matches. Plan-07 adds user templates here.",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:156"
+  },
+  "user": {
+    "message": "user",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1683, entrypoints/options/sections/SiteRuleEditor.tsx:363, entrypoints/options/sections/TemplateEditor.tsx:395, entrypoints/options/sections/Templates.tsx:181"
+  },
+  "validating": {
+    "message": "Validating…",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:514"
+  },
+  "vault": {
+    "message": "vault",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:340"
+  },
+  "vault_1": {
+    "message": "Vault: $1",
+    "description": "Auto-extracted from entrypoints/popup/components/PathChip.tsx:60"
+  },
+  "vault_access_denied_click_re_save_again_to_retry": {
+    "message": "Vault access denied — click Re-save again to retry",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:238"
+  },
+  "vault_access_lost_mid_save_click_vault_again_to_re": {
+    "message": "Vault access lost mid-save — click vault again to retry.",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:967, entrypoints/popup/components/ClipTab.tsx:1077"
+  },
+  "vault_cleared": {
+    "message": "Vault cleared",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:278"
+  },
+  "vault_folder_set_1": {
+    "message": "Vault folder set: $1",
+    "description": "Auto-extracted from entrypoints/batch/App.tsx:285"
+  },
+  "vault_not_configured_re_pick_the_folder_in_the_cli": {
+    "message": "Vault not configured — re-pick the folder in the Clip tab",
+    "description": "Auto-extracted from entrypoints/popup/components/EditTab.tsx:226"
+  },
+  "vault_row_cleared": {
+    "message": "Vault row cleared",
+    "description": "Auto-extracted from entrypoints/options/sections/Privacy.tsx:77"
+  },
+  "vault_set_to_1": {
+    "message": "Vault set to \"$1\"",
+    "description": "Auto-extracted from entrypoints/options/sections/Destinations.tsx:240"
+  },
+  "visibility": {
+    "message": "Visibility",
+    "description": "Auto-extracted from entrypoints/popup/components/ClipTab.tsx:1717"
+  },
+  "when_enabled_pages_with_more_than_100_images_surfa": {
+    "message": "When enabled, pages with more than 100 images surface a warning instead of fetching them all. (D-28)",
+    "description": "Auto-extracted from entrypoints/options/sections/ImageHandling.tsx:118"
+  },
+  "when_on_new_clips_include_the_yaml_frontmatter_blo": {
+    "message": "When ON, new clips include the YAML frontmatter block automatically. You can still toggle it per clip in the popup.",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:188"
+  },
+  "when_on_pinned_tabs_are_excluded_from_clip_all_tab": {
+    "message": "When on, pinned tabs are excluded from \"Clip all tabs\". Useful for keeping pinned reference docs out of bulk runs.",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:209"
+  },
+  "when_set_defuddle_scopes_extraction_to_this_elemen": {
+    "message": "When set, Defuddle scopes extraction to this element. Leave empty to let Defuddle pick automatically.",
+    "description": "Auto-extracted from entrypoints/options/sections/SiteRuleEditor.tsx:451"
+  },
+  "when_you_trigger_the_default_clip_save_here": {
+    "message": "When you trigger the default clip, save here.",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:116"
+  },
+  "yaml_frontmatter_editor": {
+    "message": "YAML frontmatter editor",
+    "description": "Auto-extracted from entrypoints/popup/components/FrontmatterSection.tsx:86"
+  },
+  "you_can_save_files_here_but_open_in_obsidian_won_t": {
+    "message": "You can save files here, but \"Open in Obsidian\" won't be able to open them. To use the Obsidian destination, pick your Obsidian vault folder instead.",
+    "description": "Auto-extracted from entrypoints/popup/components/ObsidianBridgeAlert.tsx:59, entrypoints/options/sections/Destinations.tsx:604"
+  },
+  "you_can_use_template_variables_try": {
+    "message": "You can use template variables. Try",
+    "description": "Auto-extracted from entrypoints/options/sections/General.tsx:173"
+  }
+}

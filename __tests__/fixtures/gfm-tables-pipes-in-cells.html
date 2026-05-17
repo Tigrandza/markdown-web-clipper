@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GFM table — pipes in cells</title>
+</head>
+<body>
+  <article>
+    <h1>Table with pipe characters inside cells</h1>
+    <p>The Joplin GFM plugin must escape literal <code>|</code> characters
+    inside table cells as <code>\|</code> so the pipe is not interpreted
+    as a column separator.</p>
+
+    <table>
+      <thead>
+        <tr><th>Operator</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>|</td><td>Bitwise OR</td></tr>
+        <tr><td>||</td><td>Logical OR</td></tr>
+        <tr><td>a | b</td><td>Set union (notation: a | b)</td></tr>
+        <tr><td>x &amp;&amp; y || z</td><td>Compound — contains pipes and ampersands</td></tr>
+      </tbody>
+    </table>
+
+    <p>Expected: every literal pipe in cell text is rendered as
+    <code>\|</code> in the Markdown output.</p>
+  </article>
+</body>
+</html>

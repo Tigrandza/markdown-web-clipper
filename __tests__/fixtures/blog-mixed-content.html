@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mixed content blog fixture</title>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>A Tour of Mixed Content</h1>
+
+      <p>This fixture exercises the full range of element types in a single
+      article so the converter must handle interleaving correctly.</p>
+
+      <h2>An ordered list with code</h2>
+      <ol>
+        <li>Install the dependency: <code>pnpm add defuddle</code></li>
+        <li>Import it: <code>import Defuddle from 'defuddle';</code></li>
+        <li>Run extraction: <code>new Defuddle(doc).parse()</code></li>
+      </ol>
+
+      <h2>A code block</h2>
+      <pre><code class="language-typescript">import Defuddle from 'defuddle';
+
+const result = new Defuddle(document, {
+  url: location.href,
+  markdown: false,
+}).parse();
+
+console.log(result.content);
+</code></pre>
+
+      <h2>An image</h2>
+      <p>Below is an image of the architecture diagram:</p>
+      <p><img src="/images/architecture-diagram.png"
+              alt="High-level architecture: popup, SW, offscreen, content script"
+              width="640" height="320"></p>
+
+      <h2>A blockquote</h2>
+      <blockquote>
+        <p>"The best way to predict the future is to invent it."</p>
+        <p>— Alan Kay</p>
+      </blockquote>
+
+      <h2>A simple table</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Popup</td><td>UI</td></tr>
+          <tr><td>Service Worker</td><td>Pipeline orchestration</td></tr>
+          <tr><td>Offscreen Document</td><td>DOM parsing + clipboard</td></tr>
+          <tr><td>Content Script</td><td>HTML serialization</td></tr>
+        </tbody>
+      </table>
+
+      <h2>A horizontal rule</h2>
+      <hr>
+
+      <p>End of mixed content fixture.</p>
+    </article>
+  </main>
+</body>
+</html>

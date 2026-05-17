@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* shadcn/ui generated tokens (theme variables, dark mode strategy) live in
+   assets/style.css. Re-import them here so the popup chunk picks up the same
+   tokens; Tailwind v4's @tailwindcss/vite plugin generates per-entrypoint CSS
+   so each entrypoint needs its own @import "tailwindcss" entry. */
+@import "../../assets/style.css";
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  width: 300px;
+  height: 460px;
+  overflow: hidden;
+}

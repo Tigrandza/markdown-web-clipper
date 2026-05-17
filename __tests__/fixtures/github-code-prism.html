@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prism code block fixture</title>
+</head>
+<body>
+  <article>
+    <h1>Prism.js highlighted code</h1>
+    <p>The standard Prism dialect uses <code>class="language-*"</code> on the
+    <code>&lt;code&gt;</code> element nested inside <code>&lt;pre&gt;</code>.
+    The conversion engine MUST detect "javascript" from the class name and
+    emit a fenced block tagged <code>```javascript</code>.</p>
+
+    <pre class="language-javascript"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">greet</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Hello, </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">!</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token function">greet</span><span class="token punctuation">(</span><span class="token string">'world'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+
+    <p>Prism is the most widely deployed dialect on docs sites including
+    Tailwind, MDN, and many static-site generators.</p>
+  </article>
+</body>
+</html>

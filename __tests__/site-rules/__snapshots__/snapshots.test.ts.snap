@@ -1,0 +1,121 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > arxiv pipeline produces stable Markdown 1`] = `
+"## On the Convergence of Stochastic Gradient Descent
+
+Jane Doe, John Smith
+
+> ###### Abstract
+> 
+> We present a new analysis of stochastic gradient descent (SGD) under non-convex objectives. Our main result establishes a tight convergence rate of O(1/T) under standard assumptions, matching known lower bounds. The analysis hinges on a novel coupling argument between the noise sequence and the iterate trajectory.
+> 
+> We further show that the rate is achieved by a simple step-size schedule and validate empirically on standard benchmarks."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > chatgpt pipeline produces stable Markdown 1`] = `
+"How do I make sourdough bread?
+
+To make sourdough, you'll need:
+
+- Active sourdough starter
+- Bread flour
+- Water
+- Salt
+
+Here's a basic recipe:
+
+\`\`\`
+500g bread flour
+375g water
+100g starter
+10g salt
+\`\`\`
+
+Mix, fold, ferment, shape, and bake.
+
+How long does it ferment?
+
+Typically 4-6 hours at room temperature, depending on starter activity."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > claude pipeline produces stable Markdown 1`] = `
+"Can you explain the chain rule in calculus?
+
+The chain rule is a formula for computing the derivative of a composite function.
+
+If \`y = f(g(x))\`, then:
+
+\`\`\`text
+dy/dx = f'(g(x)) * g'(x)
+\`\`\`
+
+For example, if \`y = sin(x²)\`:
+
+1.  Outer function: sin(u)
+2.  Inner function: u = x²
+3.  Chain rule: cos(x²) · 2x
+
+What about higher-order chains?
+
+For nested compositions, apply the rule recursively."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > gemini pipeline produces stable Markdown 1`] = `
+"**You**
+
+Explain photosynthesis.
+
+* * *
+
+**Gemini**
+
+Photosynthesis is the process by which plants convert light energy into chemical energy.
+
+The overall equation is:
+
+\`\`\`
+6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂
+\`\`\`
+
+It happens in two stages:
+
+- **Light reactions** — capture energy via chlorophyll
+- **Calvin cycle** — fix CO₂ into glucose
+
+* * *
+
+**You**
+
+Where does it happen in the cell?
+
+* * *
+
+**Gemini**
+
+Inside chloroplasts — specifically the thylakoid membranes (light reactions) and stroma (Calvin cycle)."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > github pipeline produces stable Markdown 1`] = `
+"## Add support for X #1
+
+It would be useful to have feature X because:
+
+- Reason A
+- Reason B
+
+Code sketch:
+
+\`\`\`typescript
+function feature(x: string): string {
+  return x.toUpperCase();
+}
+\`\`\`
+
+Thanks for the proposal! I think we can support this. PR welcome.
+
+Working on this now. Should have a draft PR by EOW."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > hackernews pipeline produces stable Markdown 1`] = `"https://example.com/post"`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > reddit pipeline produces stable Markdown 1`] = `"I've been using VSCode for years but considering switching. What do you all use?"`;

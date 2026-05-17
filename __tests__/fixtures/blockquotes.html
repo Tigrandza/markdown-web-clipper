@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blockquotes fixture</title>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Blockquote variants</h1>
+
+      <p>A simple single-line blockquote:</p>
+      <blockquote>
+        <p>The only way to learn a new programming language is by writing programs in it.</p>
+      </blockquote>
+
+      <p>A multi-paragraph blockquote:</p>
+      <blockquote>
+        <p>I have not failed. I've just found 10,000 ways that won't work.</p>
+        <p>Many of life's failures are people who did not realize how close they were to success when they gave up.</p>
+        <p>— Thomas Edison</p>
+      </blockquote>
+
+      <p>A nested blockquote (quote inside a quote):</p>
+      <blockquote>
+        <p>The original poster wrote:</p>
+        <blockquote>
+          <p>Has anyone tried Defuddle on Substack pages?</p>
+          <blockquote>
+            <p>I'm getting 0-word extracts on the long-form newsletters.</p>
+          </blockquote>
+        </blockquote>
+        <p>I replied that the issue was related to dynamic loading and
+        the use of <code>data-component-name</code> attributes.</p>
+      </blockquote>
+
+      <p>A blockquote containing a list and code:</p>
+      <blockquote>
+        <p>From the documentation:</p>
+        <ul>
+          <li>Use the <code>defuddle</code> import for the content script</li>
+          <li>Use <code>defuddle/full</code> in the offscreen document</li>
+          <li>Use <code>defuddle/node</code> in vitest fixtures</li>
+        </ul>
+      </blockquote>
+
+      <p>Expected: each blockquote depth maps to a corresponding
+      <code>&gt;</code> prefix; nested quotes use stacked
+      <code>&gt; &gt; &gt;</code>.</p>
+    </article>
+  </main>
+</body>
+</html>

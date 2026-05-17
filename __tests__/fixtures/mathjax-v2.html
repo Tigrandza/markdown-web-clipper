@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MathJax v2 rendered DOM fixture</title>
+</head>
+<body>
+  <article>
+    <h1>MathJax v2 rendered output</h1>
+    <p>MathJax v2 emits <code>span.MathJax</code> wrapping a screen-rendered
+    representation, with a sibling <code>script[type="math/tex"]</code>
+    element that holds the original LaTeX source. The Defuddle full pipeline
+    (or our custom Turndown rule) MUST extract LaTeX from the script tag
+    rather than walking the rendered span tree.</p>
+
+    <p>Inline example: the Pythagorean identity is
+      <span class="MathJax_Preview" style="color: inherit;"></span>
+      <span class="MathJax" id="MathJax-Element-1-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;msup&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;" role="presentation">a²+b²=c²</span>
+      <script type="math/tex" id="MathJax-Element-1">a^2 + b^2 = c^2</script>
+    , which holds for right triangles.</p>
+
+    <p>Block example below:</p>
+    <div class="MathJax_Display" style="text-align: center;">
+      <span class="MathJax" id="MathJax-Element-2-Frame" tabindex="0" role="presentation">∫₀^∞ e^(−x²) dx = √π/2</span>
+      <script type="math/tex; mode=display" id="MathJax-Element-2">\int_0^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}</script>
+    </div>
+
+    <p>Expected output: inline as <code>$a^2 + b^2 = c^2$</code> and block as
+    <code>$$\int_0^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$$</code>.</p>
+  </article>
+</body>
+</html>

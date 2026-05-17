@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* H1 (UAT.md / 03-UAT.md gap H1; closes plan-13 SUMMARY's documented
+   out-of-scope shadcn CSS-variable token sheet item). Three blocks per
+   shadcn v4 + Tailwind v4 install convention
+   (https://ui.shadcn.com/docs/tailwind-v4):
+
+     (1) :root  — light palette (19 standard shadcn vars)
+     (2) .dark  — dark palette (same 19 vars, distinct values)
+     (3) @theme inline — aliases Tailwind utility colors to var(--*) so
+         utilities like `bg-background`, `text-foreground`, `border-input`
+         actually resolve to the var values. WITHOUT this block the token
+         sheet is wired but Tailwind utilities ignore it.
+
+   Loaded by BOTH entrypoints/options/style.css AND entrypoints/popup/style.css
+   via @import "../../assets/style.css" — single edit covers both surfaces.
+
+   Cascade chain: <html class="dark"> (set by src/lib/theme/apply.ts per
+   plan-13) → @custom-variant dark (&:is(.dark *)) selector matches every
+   descendant under .dark → .dark { --background: ...; --foreground: ...; }
+   overrides :root values → @theme inline aliases mean utilities resolve
+   to the new values → shadcn primitives render with dark palette. */
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 3.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 3.9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 3.9%);
+  --primary: hsl(221.2 83.2% 53.3%);
+  --primary-foreground: hsl(210 40% 98%);
+  --secondary: hsl(217.2 91.2% 59.8%);
+  --secondary-foreground: hsl(222.2 47.6% 11.2%);
+  --muted: hsl(210 40% 96.1%);
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --accent: hsl(142.1 76.2% 36.3%);
+  --accent-foreground: hsl(355.7 100% 97.3%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(221.2 83.2% 53.3%);
+}
+
+.dark {
+  --background: hsl(222.2 84% 4.9%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(222.2 84% 4.9%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(222.2 84% 4.9%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(217.2 91.2% 59.8%);
+  --primary-foreground: hsl(222.2 47.6% 11.2%);
+  --secondary: hsl(221.2 83.2% 53.3%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+  --accent: hsl(142.1 76.2% 36.3%);
+  --accent-foreground: hsl(355.7 100% 97.3%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(217.2 91.2% 59.8%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}

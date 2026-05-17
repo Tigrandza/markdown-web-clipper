@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clipper E2E Sample Article</title>
+  <meta name="author" content="Clipper Test Suite">
+  <meta name="description" content="A canned article-shaped page used by Clipper's Playwright e2e harness so specs don't depend on the public internet.">
+</head>
+<body>
+  <header>
+    <nav>Navigation that Defuddle should strip out — sidebar links, social share buttons, ad slots</nav>
+  </header>
+  <main>
+    <article>
+      <h1>The Lifecycle of a Web Clipper</h1>
+      <p class="byline">By Clipper Test Suite — published 2025-04-01</p>
+      <p>
+        A web clipper is a browser-resident utility that captures the meaningful
+        content of an arbitrary web page and saves it as plain Markdown. The
+        process splits cleanly into three phases: extraction, conversion, and
+        delivery.
+      </p>
+
+      <h2>Extraction</h2>
+      <p>
+        Extraction means identifying the article body and discarding chrome —
+        navigation, sidebars, comment threads, advertising, pagination
+        controls, share buttons, related-content carousels, footers. Defuddle
+        is the modern descendant of Mozilla Readability; it uses a scoring
+        heuristic over DOM structure plus a hand-tuned filter list to produce
+        a single cleaned-up <code>HTMLElement</code>.
+      </p>
+      <p>
+        The output of extraction is a structured DOM subtree, not a string.
+        Holding the live element lets the next phase walk it node-by-node
+        with full type information rather than re-parsing HTML twice.
+      </p>
+
+      <h2>Conversion</h2>
+      <p>
+        Conversion turns the cleaned DOM into Markdown. Turndown is the
+        canonical library here, augmented with the Joplin GFM plugin for
+        tables, strikethrough, and task lists. We hand-roll a few rules on top
+        for image handling (skip / reference / base64) and for
+        Obsidian wikilinks when the destination is an Obsidian vault.
+      </p>
+
+      <pre><code class="language-typescript">function convert(node: HTMLElement): string {
+  const td = buildTurndown({ imgMode: 'reference' });
+  return td.turndown(node);
+}
+</code></pre>
+
+      <h2>Delivery</h2>
+      <p>
+        Delivery is where the Markdown actually ends up: a downloaded
+        <code>.md</code> file, the system clipboard, a vault folder on disk
+        via the File System Access API, or an open Obsidian instance via the
+        <code>obsidian://</code> URL scheme. Each destination has its own
+        permission model — downloads are unconditional; the clipboard needs a
+        user gesture; FSA needs both a gesture and a one-time directory
+        picker; Obsidian relies on a tab navigation that the OS routes to the
+        registered handler.
+      </p>
+
+      <h2>Why this matters</h2>
+      <p>
+        Power knowledge workers — Obsidian users, developers feeding context
+        into LLMs, researchers maintaining citation databases — need the
+        captured Markdown to be as faithful to the original as possible. Code
+        blocks must preserve language tags, tables must remain rectangular,
+        math must round-trip through LaTeX, footnotes must keep their
+        back-references intact. A clipper that drops any of these is a tool
+        that sometimes works and sometimes silently corrupts the user's
+        knowledge base — which is worse than no clipper at all.
+      </p>
+    </article>
+  </main>
+  <aside>
+    <p>Sidebar: also stripped by Defuddle.</p>
+  </aside>
+  <footer>Footer noise that should not appear in the clipped output.</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stripe in Armenia — Claude</title>
+</head>
+<body>
+  <main>
+    <div data-testid="user-message">
+      <p>Can I use Stripe to accept payments from Armenia?</p>
+    </div>
+
+    <!--
+      Bug repro: a SINGLE assistant turn containing multiple .standard-markdown
+      prose chunks separated by collapsible tool-use sections. Defuddle 0.18.1's
+      ClaudeExtractor uses `article.querySelector('.standard-markdown')` (FIRST
+      match only), so chunks SENTINEL_BETA and SENTINEL_GAMMA below disappear
+      from the clip. This fixture exercises the `font-claude-response` branch
+      of ClaudeExtractor.extractMessages (claude.js line 33-38) — NOT the
+      legacy `data-testid="assistant-message"` branch.
+    -->
+    <div class="font-claude-response">
+      <div class="standard-markdown">
+        <p>SENTINEL_ALPHA: The project knowledge is about your Chrome extension build, not payments setup. Let me check current Stripe availability for Armenia.</p>
+      </div>
+
+      <!-- Tool-use collapsible (representative of the real claude.ai UI). -->
+      <div class="grid-cols-1 grid">
+        <div>
+          <button type="button" aria-expanded="false">
+            <span>Investigated Stripe availability in Armenia</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="standard-markdown">
+        <p>SENTINEL_BETA: Based on what I found, Stripe is not directly available to businesses registered in Armenia. The supported-countries list doesn't include Armenia as of today.</p>
+      </div>
+
+      <!-- Another tool-use collapsible. -->
+      <div class="grid-cols-1 grid">
+        <div>
+          <button type="button" aria-expanded="false">
+            <span>Synthesizing alternatives</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="standard-markdown">
+        <p>SENTINEL_GAMMA: Practical alternatives for accepting card payments from Armenia:</p>
+        <ul>
+          <li>Use Stripe Atlas to incorporate a Delaware C-corp, then operate under that entity.</li>
+          <li>Paddle as a Merchant of Record handles tax + global card acceptance without local incorporation.</li>
+          <li>Lemon Squeezy similarly acts as MoR and supports SaaS subscriptions out of the box.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

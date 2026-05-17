@@ -1,0 +1,18 @@
+{
+  "id": "upstream:wikipedia",
+  "schemaVersion": "0.1.0",
+  "name": "Wikipedia (upstream)",
+  "behavior": "create",
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "Wikipedia",
+  "noteContentFormat": "{{content}}",
+  "properties": [
+    { "name": "title", "value": "{{title}}", "type": "text" },
+    { "name": "url", "value": "{{url}}", "type": "text" },
+    { "name": "domain", "value": "{{domain}}", "type": "text" },
+    { "name": "tags", "value": "wikipedia", "type": "multitext" }
+  ],
+  "triggers": [
+    "/^https:\\/\\/[a-z-.]+\\.wikipedia\\.org\\/wiki\\/.*$/"
+  ]
+}

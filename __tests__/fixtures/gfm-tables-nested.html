@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GFM table — nested table</title>
+</head>
+<body>
+  <article>
+    <h1>Outer table containing a nested table cell</h1>
+    <p>GFM tables CANNOT nest. When a <code>&lt;table&gt;</code> appears
+    inside a cell, the converter MUST flatten the inner table — either by
+    serializing it as a comma-separated string, by emitting both as
+    sibling Markdown tables with the inner inlined as text, or by writing
+    the inner table outside the outer one. This fixture verifies the
+    chosen flattening strategy is applied consistently.</p>
+
+    <table>
+      <thead>
+        <tr><th>Section</th><th>Items</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inventory</td>
+          <td>
+            <table>
+              <thead>
+                <tr><th>SKU</th><th>Qty</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>A-1</td><td>10</td></tr>
+                <tr><td>B-2</td><td>5</td></tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>Notes</td>
+          <td>Free-text cell after the nested table</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Expected: the outer table parses as valid GFM. The inner table is
+    flattened to text or relocated; it must NOT cause the outer to break.</p>
+  </article>
+</body>
+</html>

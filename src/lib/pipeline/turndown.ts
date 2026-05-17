@@ -1,0 +1,71 @@
+// CRITICAL: @joplin/turndown, NOT mainline turndown.
+// Pitfall 1 (RESEARCH.md lines 664-669): @joplin/turndown-plugin-gfm calls
+// `isCodeBlock_()` which only exists on the Joplin fork. Mainline crashes.
+import TurndownService from '@joplin/turndown';
+import { gfm } from '@joplin/turndown-plugin-gfm';
+import { mathRule } from './math-rule';
+import { fencedCodeBlockRule } from './code-rule';
+import { buildImgRule, type ImageRuleCtx } from '@/lib/images/turndownRule';
+
+/**
+ * Phase 2 BuildOptions (plan 02-05). Caller-supplied image-rule context.
+ * When omitted (the bare overload), no image rule is registered and Turndown's
+ * default `<img>` handling fires (`![alt](src)` from raw src attribute).
+ *
+ * Field semantics mirror ImageRuleCtx (see src/lib/images/turndownRule.ts):
+ *   - imgMode        Selected image mode (skip / reference / base64)
+ *   - imageMap       Per-URL data: base64 or error
+ *   - attachmentsRel 'attachments/<safe-title>' relative path prefix
+ */
+export interface BuildOptions {
+  imgMode: ImageRuleCtx['mode'];
+  imageMap: ImageRuleCtx['imageMap'];
+  attachmentsRel: ImageRuleCtx['attachmentsRel'];
+}
+
+/**
+ * Bare overload preserves the Phase 1 selection-mode call site
+ * (entrypoints/offscreen/main.ts line 52: `const td = buildTurndown();`).
+ * When opts is omitted, the image rule is NOT registered → Turndown's
+ * default `<img>` handling applies (emits `![alt](src)` from raw src attr).
+ *
+ * BuildOptions overload is used by the Phase 2 PROCESS_HTML handler (plan
+ * 02-07), which always supplies imageMode + imageMap to dispatch the rule.
+ */
+export function buildTurndown(): TurndownService;
+export function buildTurndown(opts: BuildOptions): TurndownService;
+export function buildTurndown(opts?: BuildOptions): TurndownService {
+  const td = new TurndownService({
+    headingStyle: 'atx',
+    codeBlockStyle: 'fenced',
+    fence: '```',
+    bulletListMarker: '-',
+  });
+
+  // GFM bundle: tables + strikethrough + taskListItems (CONV-03, CONV-06)
+  td.use(gfm);
+
+  // CONV-04: <math data-latex=""> elements (Defuddle standardizes math here)
+  td.addRule('math', mathRule);
+
+  // CONV-01: 8-dialect code-block language detection
+  td.addRule('fencedCodeBlock', fencedCodeBlockRule);
+
+  // Phase 2 image rule (IMG-01..04) — registered ONLY when opts provided
+  // so the bare-call overload from offscreen selection-mode keeps Phase 1's
+  // default img handling.
+  //
+  // Note the field-name remap: BuildOptions.imgMode → ImageRuleCtx.mode.
+  // BuildOptions uses `imgMode` to make the field self-describing at the
+  // call site; ImageRuleCtx uses `mode` because the rule's body only knows
+  // about images already (no ambiguity inside that scope).
+  if (opts) {
+    td.addRule('image', buildImgRule({
+      mode: opts.imgMode,
+      imageMap: opts.imageMap,
+      attachmentsRel: opts.attachmentsRel,
+    }));
+  }
+
+  return td;
+}

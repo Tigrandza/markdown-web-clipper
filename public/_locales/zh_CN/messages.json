@@ -1,0 +1,1630 @@
+{
+  "appName": {
+    "message": "Markdown 网页剪辑器 — 保存网页到 Obsidian",
+    "description": "Extension display name (D-01). 45 chars; em-dash is U+2014. Comfortably under the 75-char per-locale CWS limit."
+  },
+  "appDesc": {
+    "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
+    "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
+  },
+  "ui_pro": {
+    "message": "专业",
+    "description": "Settings sidebar slot 0 label (UI-SPEC line 120)."
+  },
+  "ui_advanced": {
+    "message": "高级",
+    "description": "Settings sidebar section label."
+  },
+  "ui_general": {
+    "message": "一般情况",
+    "description": "Settings sidebar section label."
+  },
+  "ui_destinations": {
+    "message": "目的地",
+    "description": "Settings sidebar section label."
+  },
+  "ui_image_handling": {
+    "message": "图像处理",
+    "description": "Settings sidebar section label."
+  },
+  "ui_privacy": {
+    "message": "隐私权",
+    "description": "Settings sidebar section label."
+  },
+  "ui_shortcuts": {
+    "message": "捷径",
+    "description": "Settings sidebar section label."
+  },
+  "ui_site_rules": {
+    "message": "网站规则",
+    "description": "Settings sidebar section label."
+  },
+  "ui_templates": {
+    "message": "模板",
+    "description": "Settings sidebar section label."
+  },
+  "ui_settings": {
+    "message": "设置",
+    "description": "Generic 'Settings' label."
+  },
+  "ui_settings_sections": {
+    "message": "设置部分",
+    "description": "ARIA label for the Settings sidebar."
+  },
+  "ui_clipper_settings": {
+    "message": "剪辑设置",
+    "description": "Options page heading."
+  },
+  "ui_clipper_batch": {
+    "message": "剪辑器 - 批量",
+    "description": "Batch entrypoint page title."
+  },
+  "ui_clip_all_tabs": {
+    "message": "夹住所有标签",
+    "description": "Popup batch button label."
+  },
+  "ui_more_clip_actions": {
+    "message": "更多剪辑动作",
+    "description": "Popup overflow-menu button label."
+  },
+  "ui_destination": {
+    "message": "目的地",
+    "description": "Generic Destination label."
+  },
+  "ui_template": {
+    "message": "模板",
+    "description": "Generic Template label."
+  },
+  "ui_extractor": {
+    "message": "提取器",
+    "description": "Generic Extractor label."
+  },
+  "ui_visibility": {
+    "message": "可见性",
+    "description": "Gist visibility label."
+  },
+  "ui_theme": {
+    "message": "主题",
+    "description": "Theme picker label."
+  },
+  "ui_default": {
+    "message": "默认值",
+    "description": "Generic Default badge."
+  },
+  "ui_optional": {
+    "message": "可选",
+    "description": "Inline form-label suffix for optional fields."
+  },
+  "ui_default_extraction_mode": {
+    "message": "默认提取模式",
+    "description": "Settings → General label."
+  },
+  "ui_default_image_mode": {
+    "message": "默认图像模式",
+    "description": "Settings → Image Handling label."
+  },
+  "ui_image_mode_base64_inline": {
+    "message": "Base64 内联",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto": {
+    "message": "汽车",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto_per_tab": {
+    "message": "自动（每个标签页）",
+    "description": "Image mode option label."
+  },
+  "ui_full_page": {
+    "message": "整页",
+    "description": "Extraction-mode option label."
+  },
+  "ui_article": {
+    "message": "文章",
+    "description": "Extraction-mode option label."
+  },
+  "ui_selection": {
+    "message": "选择",
+    "description": "Extraction-mode option label."
+  },
+  "ui_destination_obsidian_uri": {
+    "message": "黑曜石 URI",
+    "description": "Destination option label."
+  },
+  "ui_destination_fsa_vault": {
+    "message": "金融服务管理局保险库",
+    "description": "Destination option label."
+  },
+  "ui_destination_download": {
+    "message": "下载",
+    "description": "Destination option label."
+  },
+  "ui_destination_copy": {
+    "message": "复制",
+    "description": "Destination option label."
+  },
+  "ui_template_article": {
+    "message": "文章（内置）",
+    "description": "Template picker option label."
+  },
+  "ui_template_arxiv": {
+    "message": "arXiv（内置）",
+    "description": "Template picker option label."
+  },
+  "ui_template_ai_chat": {
+    "message": "人工智能聊天（内置）",
+    "description": "Template picker option label."
+  },
+  "ui_template_auto_pick": {
+    "message": "自动（模板自动选择）",
+    "description": "Template picker option label."
+  },
+  "ui_add_rule": {
+    "message": "+ 添加规则",
+    "description": "Site Rules add button."
+  },
+  "ui_edit_rule": {
+    "message": "编辑规则",
+    "description": "Site Rules edit button label."
+  },
+  "ui_add_template": {
+    "message": "+ 添加模板",
+    "description": "Templates add button."
+  },
+  "ui_import_template": {
+    "message": "导入模板",
+    "description": "Templates import button label."
+  },
+  "ui_remove_selectors": {
+    "message": "删除选择器",
+    "description": "Site Rules editor field label."
+  },
+  "ui_template_json": {
+    "message": "模板 JSON",
+    "description": "Template editor field label."
+  },
+  "ui_yaml_frontmatter_editor": {
+    "message": "YAML 前置编辑器",
+    "description": "ARIA label for YAML frontmatter CodeMirror editor."
+  },
+  "ui_toggle_frontmatter_section": {
+    "message": "切换头版头条部分",
+    "description": "ARIA label for frontmatter section toggle."
+  },
+  "ui_include_frontmatter_this_session": {
+    "message": "包括首页（本届会议）",
+    "description": "Frontmatter inclusion toggle label."
+  },
+  "ui_live_preview": {
+    "message": "现场预览",
+    "description": "Editor live-preview toggle label."
+  },
+  "ui_pick_folder": {
+    "message": "挑选文件夹...",
+    "description": "FSA folder-picker button label."
+  },
+  "ui_open_in_obsidian": {
+    "message": "在黑曜石中打开",
+    "description": "Action button label."
+  },
+  "ui_re_capture": {
+    "message": "重新捕获",
+    "description": "Re-capture button label."
+  },
+  "ui_copy_to_clipboard": {
+    "message": "复制到剪贴板",
+    "description": "Copy-to-clipboard button label."
+  },
+  "ui_download_as_md": {
+    "message": "以 .md 格式下载",
+    "description": "Download .md button label."
+  },
+  "ui_clear_history": {
+    "message": "清除历史记录",
+    "description": "Clear-history button label."
+  },
+  "ui_skip": {
+    "message": "跳过",
+    "description": "Generic Skip button label."
+  },
+  "ui_retry_failed": {
+    "message": "重试失败",
+    "description": "Batch retry-failed button label."
+  },
+  "ui_import_anyway": {
+    "message": "无论如何都要进口",
+    "description": "Template-import override button label."
+  },
+  "ui_remember_on_this_computer": {
+    "message": "记住在这台电脑上",
+    "description": "GitHub PAT remember-me checkbox label."
+  },
+  "ui_status_clipping": {
+    "message": "剪报",
+    "description": "Status badge label."
+  },
+  "ui_status_queued": {
+    "message": "排队等候",
+    "description": "Status badge label."
+  },
+  "ui_status_saved": {
+    "message": "已保存",
+    "description": "Status badge label."
+  },
+  "ui_status_failed": {
+    "message": "失败",
+    "description": "Status badge label."
+  },
+  "ui_status_skipped": {
+    "message": "跳过",
+    "description": "Status badge label."
+  },
+  "ui_status_cancelled": {
+    "message": "已取消",
+    "description": "Status badge label."
+  },
+  "ui_status_signed_in": {
+    "message": "已签署",
+    "description": "GitHub Gist signed-in pill label."
+  },
+  "ui_status_loading": {
+    "message": "正在加载...",
+    "description": "Generic loading indicator label."
+  },
+  "ui_visibility_public": {
+    "message": "公众",
+    "description": "Gist visibility option."
+  },
+  "ui_visibility_secret": {
+    "message": "秘密",
+    "description": "Gist visibility option."
+  },
+  "ui_field_page_title": {
+    "message": "页面标题",
+    "description": "Form field label."
+  },
+  "ui_field_reference_url": {
+    "message": "参考 URL",
+    "description": "Form field label."
+  },
+  "ui_field_github_pat": {
+    "message": "GitHub PAT",
+    "description": "Form field label."
+  },
+  "ui_field_pat_helper": {
+    "message": "个人访问令牌（显示最后 4 个字符）",
+    "description": "Helper text under GitHub PAT input."
+  },
+  "ui_field_pat_placeholder": {
+    "message": "ghp_...",
+    "description": "Placeholder for GitHub PAT input."
+  },
+  "ui_reset_to_defaults": {
+    "message": "重置为默认值",
+    "description": "Settings reset button label."
+  },
+  "ui_reset_to_defaults_confirm_title": {
+    "message": "重置为默认值？",
+    "description": "Reset-to-defaults confirmation dialog title."
+  },
+  "ui_reset_to_defaults_pending": {
+    "message": "重置为默认值...",
+    "description": "Reset button label during pending state."
+  },
+  "ui_reset_token_label": {
+    "message": "重置类型",
+    "description": "Reset confirmation prompt label."
+  },
+  "ui_reset_token_helper": {
+    "message": "键入 RESET（大写）确认",
+    "description": "Reset confirmation helper text."
+  },
+  "ui_check_for_updates_disabled": {
+    "message": "检查更新（已禁用）",
+    "description": "Disabled update-checker button label (manual updates ship via CWS)."
+  },
+  "toast_rule_deleted": {
+    "message": "删除的规则",
+    "description": "Toast on Site Rule delete."
+  },
+  "toast_rule_saved": {
+    "message": "保存的规则",
+    "description": "Toast on Site Rule save."
+  },
+  "toast_rule_cloned": {
+    "message": "克隆为自定义规则",
+    "description": "Toast on Site Rule clone."
+  },
+  "toast_template_deleted": {
+    "message": "模板已删除",
+    "description": "Toast on Template delete."
+  },
+  "toast_template_saved": {
+    "message": "模板已保存",
+    "description": "Toast on Template save."
+  },
+  "toast_template_cloned": {
+    "message": "克隆为用户模板",
+    "description": "Toast on Template clone."
+  },
+  "toast_template_file_too_large": {
+    "message": "模板文件超过 1MB 限制",
+    "description": "Error toast on too-large template import."
+  },
+  "toast_template_built_in_readonly": {
+    "message": "内置模板是只读的 - 使用 \"另存为新用户模板 \"功能",
+    "description": "Error toast on attempt to overwrite built-in template."
+  },
+  "toast_picker_cancelled": {
+    "message": "取纸器已取消",
+    "description": "Toast on FSA picker cancel."
+  },
+  "toast_vault_cleared": {
+    "message": "保险库已清理",
+    "description": "Toast on vault disconnect."
+  },
+  "toast_vault_row_cleared": {
+    "message": "金库排清理完毕",
+    "description": "Toast on vault-row clear."
+  },
+  "toast_vault_re_selected": {
+    "message": "重新选择了保险库文件夹 - 已保存。",
+    "description": "Toast on vault re-pick after permission revocation."
+  },
+  "toast_obsidian_vault_detected": {
+    "message": "探测到黑曜石金库",
+    "description": "Toast on auto-detected Obsidian vault folder."
+  },
+  "toast_copied_to_clipboard": {
+    "message": "复制到剪贴板",
+    "description": "Toast on copy-to-clipboard success."
+  },
+  "toast_re_copied_to_clipboard": {
+    "message": "重新复制到剪贴板",
+    "description": "Toast on re-copy success."
+  },
+  "toast_re_opened_in_obsidian": {
+    "message": "黑曜石版重新开放",
+    "description": "Toast on re-open success."
+  },
+  "toast_re_captured": {
+    "message": "重新捕获",
+    "description": "Toast on re-capture success."
+  },
+  "toast_log_copied": {
+    "message": "日志复制到剪贴板",
+    "description": "Toast on debug-log copy success."
+  },
+  "toast_log_copy_failed": {
+    "message": "无法将日志复制到剪贴板",
+    "description": "Error toast on debug-log copy failure."
+  },
+  "toast_debug_logs_cleared": {
+    "message": "清除调试日志",
+    "description": "Toast on debug-log clear."
+  },
+  "toast_template_cache_cleared": {
+    "message": "清除模板自动选择缓存",
+    "description": "Toast on template-auto-pick cache clear."
+  },
+  "toast_settings_reset": {
+    "message": "所有 Clipper 设置重置为默认值",
+    "description": "Toast on full settings reset."
+  },
+  "toast_long_clip_clipboard_obsidian_uri": {
+    "message": "长片段 - 复制到剪贴板。通过黑曜石中的高级 URI 打开。",
+    "description": "Toast on long-clip clipboard fallback."
+  },
+  "toast_long_clip_saved_obsidian": {
+    "message": "长片段 - 保存到保险库并在黑曜石中打开。",
+    "description": "Toast on long-clip vault-save + Obsidian-open success."
+  },
+  "toast_vault_access_denied": {
+    "message": "保险库访问被拒绝 - 点击再次保存重试",
+    "description": "Toast on FSA permission-denied during save."
+  },
+  "toast_vault_not_configured": {
+    "message": "未配置保险库 - 在 \"剪辑 \"选项卡中重新选择文件夹",
+    "description": "Toast on missing FSA vault configuration."
+  },
+  "toast_original_fsa_save_not_found": {
+    "message": "未找到原始 FSA 保存 - 重新剪辑以重置",
+    "description": "Toast on missing original-save reference."
+  },
+  "toast_no_tabs_to_clip": {
+    "message": "当前窗口中没有要剪切的标签页",
+    "description": "Toast on empty-tab-list batch attempt."
+  },
+  "toast_open_webpage_first": {
+    "message": "先在另一个标签页中打开网页，然后再尝试 \"选中标签页\"。",
+    "description": "Toast on FSA pick attempt with no qualifying tab."
+  },
+  "toast_batch_stopped_revoked": {
+    "message": "批处理停止 - 多标签访问权限被取消。",
+    "description": "Toast on multi-tab access revocation during in-flight batch."
+  },
+  "toast_multi_tab_access_revoked": {
+    "message": "已撤销所有网站访问权限",
+    "description": "Toast on host-access (<all_urls>) revocation event."
+  },
+  "toast_stopping_after_in_flight": {
+    "message": "在当前标签页完成后停止 - 飞行中的标签页将正常保存。",
+    "description": "Toast on user-initiated batch stop."
+  },
+  "toast_defuddle_low_content": {
+    "message": "Defuddle 发现内容很少 - 切换到全页模式。",
+    "description": "Toast on Defuddle fallback to full-page extraction."
+  },
+  "toast_cloud_sync_acknowledged": {
+    "message": "承认云同步",
+    "description": "Toast on cloud-sync warning ack."
+  },
+  "ui_no_log_entries_yet": {
+    "message": "还没有日志记录。",
+    "description": "Empty-state copy in debug log viewer."
+  },
+  "ui_no_vault_configured": {
+    "message": "未配置保险库。",
+    "description": "Empty-state copy when no FSA vault is set."
+  },
+  "ui_obsidian_uri_helper_long_clip_clipboard": {
+    "message": "通过下载保存 - 确认",
+    "description": "Helper text shown when destination is forced to Download for long clips."
+  },
+  "ui_obsidian_vault_warning": {
+    "message": "这个文件夹不是黑曜石保险库。",
+    "description": "Warning text when picked FSA folder is not an Obsidian vault."
+  },
+  "ui_multi_tab_batch": {
+    "message": "所有网站访问权限（高级抓取）",
+    "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
+  },
+  "ui_tab_clip": {
+    "message": "夹子",
+    "description": "Popup TabsTrigger label for the Clip tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_edit": {
+    "message": "编辑",
+    "description": "Popup TabsTrigger label/aria for the Edit tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_settings": {
+    "message": "设置",
+    "description": "Popup TabsTrigger label for the Settings tab (entrypoints/popup/App.tsx). Distinct from `ui_settings` to allow translators a shorter form for tab strips."
+  },
+  "ui_opening_settings": {
+    "message": "打开设置...",
+    "description": "Popup transient TabsContent body shown while window.close() dispatches (entrypoints/popup/App.tsx)."
+  },
+  "ui_status_extracting": {
+    "message": "提取...",
+    "description": "Popup status line during page extraction (entrypoints/popup/components/StatusLine.tsx)."
+  },
+  "ui_status_converting": {
+    "message": "转换...",
+    "description": "Popup status line during HTML→Markdown conversion (StatusLine.tsx)."
+  },
+  "ui_status_saving": {
+    "message": "节约...",
+    "description": "Popup status line during save dispatch (StatusLine.tsx)."
+  },
+  "ui_status_clipping_ellipsis": {
+    "message": "剪报...",
+    "description": "Batch row status while a tab is being clipped (entrypoints/batch/App.tsx). Distinct from `ui_status_clipping` (Phase 1 status badge — no ellipsis)."
+  },
+  "ui_status_validating": {
+    "message": "验证...",
+    "description": "Status badge while a token / form value is validating (Destinations.tsx, similar)."
+  },
+  "ui_status_downloading_images": {
+    "message": "图片下载：$1 / $2…",
+    "description": "Popup status line during image-fetch phase (StatusLine.tsx). $1=current, $2=total.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "ui_status_rendering": {
+    "message": "(渲染......)",
+    "description": "Inline preview indicator while TemplateEditor renders the live preview (TemplateEditor.tsx)."
+  },
+  "ui_token_count_empty": {
+    "message": "- 代币",
+    "description": "TokenFooter empty-state copy before first clip (entrypoints/popup/components/TokenFooter.tsx). Em-dash is U+2014."
+  },
+  "ui_token_count_estimate": {
+    "message": "~$1 代币",
+    "description": "TokenFooter estimate format after a clip (TokenFooter.tsx). $1 is the locale-formatted token count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1,200"
+      }
+    }
+  },
+  "ui_path_chip_vault_aria": {
+    "message": "Vault：$1",
+    "description": "PathChip aria-label format (entrypoints/popup/components/PathChip.tsx). $1 is the vault folder name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_change_folder_ellipsis": {
+    "message": "更改文件夹...",
+    "description": "PathChip / DestinationRow dropdown item to re-trigger the FSA picker (PathChip.tsx)."
+  },
+  "ui_change_folder": {
+    "message": "更改文件夹",
+    "description": "Settings → Destinations button label without ellipsis (Destinations.tsx)."
+  },
+  "ui_clear": {
+    "message": "清晰",
+    "description": "Generic Clear action label (PathChip dropdown destructive item; Destinations clear button)."
+  },
+  "ui_cloud_sync_alert_title": {
+    "message": "该文件夹位于$1目录下。",
+    "description": "CloudSyncAlert dialog title (entrypoints/popup/components/CloudSyncAlert.tsx). $1 is the cloud-sync service name.",
+    "placeholders": {
+      "service": {
+        "content": "$1",
+        "example": "iCloud Drive"
+      }
+    }
+  },
+  "ui_cloud_sync_alert_body": {
+    "message": "同步冲突会在写笔记时损坏笔记。",
+    "description": "CloudSyncAlert dialog body (CloudSyncAlert.tsx)."
+  },
+  "ui_cloud_sync_alert_body_long": {
+    "message": "同步冲突会在写笔记时损坏笔记。如果您继续，我们将继续下一个探针。",
+    "description": "Settings → Destinations cloud-sync long-form alert body (Destinations.tsx)."
+  },
+  "ui_pick_different_folder": {
+    "message": "选择不同的文件夹",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — re-pick the FSA folder."
+  },
+  "ui_use_it_anyway": {
+    "message": "无论如何都要使用",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — proceed with the chosen folder."
+  },
+  "ui_obsidian_vault_warning_body": {
+    "message": "您可以在这里保存文件，但 \"在黑曜石中打开 \"无法打开它们。要使用黑曜石目的地，请选择黑曜石保险库文件夹。",
+    "description": "ObsidianBridgeAlert body explaining the vault mismatch (ObsidianBridgeAlert.tsx, Destinations.tsx)."
+  },
+  "ui_save_to_vault_tooltip": {
+    "message": "保存至保险库 — $1",
+    "description": "DestinationRow vault button tooltip when configured (entrypoints/popup/components/DestinationRow.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_save_to_vault": {
+    "message": "保存到保险库",
+    "description": "DestinationRow vault button aria-label when configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder_tooltip": {
+    "message": "选择保险库文件夹...",
+    "description": "DestinationRow vault button tooltip when not configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder": {
+    "message": "选择保险库文件夹",
+    "description": "DestinationRow vault button aria-label when not configured (DestinationRow.tsx)."
+  },
+  "ui_image_mode_skip": {
+    "message": "跳过图像",
+    "description": "ImageModeControl segment label — skip image fetching (entrypoints/popup/components/ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference": {
+    "message": "参考 URL",
+    "description": "ImageModeControl segment label — keep image references as URLs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference_default": {
+    "message": "参考 URL（默认）",
+    "description": "ImageModeControl segment tooltip text for the default mode (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64": {
+    "message": "内联 base64",
+    "description": "ImageModeControl segment label — inline images as base64 data URIs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64_tooltip": {
+    "message": "内联 base64（每个≤200KB）",
+    "description": "ImageModeControl segment tooltip explaining base64 size cap (ImageModeControl.tsx)."
+  },
+  "ui_frontmatter_section_header": {
+    "message": "$1 前言（YAML，$2键）",
+    "description": "FrontmatterSection collapsible header (entrypoints/popup/components/FrontmatterSection.tsx). $1=▸/▾ disclosure arrow, $2=key count.",
+    "placeholders": {
+      "arrow": {
+        "content": "$1",
+        "example": "▾"
+      },
+      "count": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "ui_include_frontmatter_this_session_aria": {
+    "message": "包括本届会议的头条新闻",
+    "description": "FrontmatterSection toggle aria-label (FrontmatterSection.tsx). Distinct from `ui_include_frontmatter_this_session` (visible label has parens)."
+  },
+  "error_invalid_yaml_at_line": {
+    "message": "第$1行中的YAML格式无效：$2",
+    "description": "FrontmatterSection inline YAML parse-error (FrontmatterSection.tsx). $1=line number, $2=parser reason.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "missing colon"
+      }
+    }
+  },
+  "error_paste_token_to_continue": {
+    "message": "粘贴令牌以继续",
+    "description": "GistPatPrompt + Destinations inline error when token field is empty (GistPatPrompt.tsx, Destinations.tsx)."
+  },
+  "ui_remember_pat_visible_label": {
+    "message": "在这台电脑上记住（不太安全）",
+    "description": "GistPatPrompt visible label for the Remember toggle (GistPatPrompt.tsx). Distinct from `ui_remember_on_this_computer` (aria-label, no parens)."
+  },
+  "ui_remember_pat_local_storage": {
+    "message": "记住本地存储中的 PAT",
+    "description": "Settings → Destinations remember-token toggle label (Destinations.tsx)."
+  },
+  "ui_pat_helper_off_by_default": {
+    "message": "默认为关闭。打开时，令牌可以在浏览器重启后继续使用，但会以明文形式存储在磁盘上。关闭时，可立即清除保存的副本。",
+    "description": "Destinations Remember-PAT helper text (Destinations.tsx)."
+  },
+  "ui_sign_in": {
+    "message": "登录",
+    "description": "GistPatPrompt submit button label (GistPatPrompt.tsx)."
+  },
+  "ui_sign_out": {
+    "message": "签出",
+    "description": "Settings → Destinations sign-out action (Destinations.tsx)."
+  },
+  "ui_get_a_token_link": {
+    "message": "获取令牌 →",
+    "description": "GistPatPrompt link to GitHub PAT creation (GistPatPrompt.tsx, Destinations.tsx). Arrow is U+2192."
+  },
+  "ui_add_token": {
+    "message": "添加令牌",
+    "description": "Settings → Destinations action to add a new GitHub PAT (Destinations.tsx)."
+  },
+  "ui_update_token": {
+    "message": "更新令牌",
+    "description": "Settings → Destinations action to replace an existing PAT (Destinations.tsx)."
+  },
+  "ui_no_token_saved_helper": {
+    "message": "未保存令牌。输入带有 gist 范围的 GitHub 个人访问令牌 (classic) 以启用此目标。",
+    "description": "Settings → Destinations Gist-section helper when no PAT is configured (Destinations.tsx)."
+  },
+  "ui_loading_editor": {
+    "message": "正在加载编辑器...",
+    "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
+  },
+  "ui_re_save_to_vault": {
+    "message": "重新保存到保险库",
+    "description": "EditTab Re-save button label (entrypoints/popup/components/EditTab.tsx)."
+  },
+  "ui_re_copy": {
+    "message": "重新复制",
+    "description": "EditTab Re-copy button label (EditTab.tsx)."
+  },
+  "ui_re_open_in_obsidian": {
+    "message": "在黑曜石版本中重新开放",
+    "description": "EditTab Re-open button label (EditTab.tsx). Distinct from `toast_re_opened_in_obsidian` (toast text — past tense)."
+  },
+  "ui_save_new_copy": {
+    "message": "保存新副本",
+    "description": "EditTab Save-new-copy button label (EditTab.tsx)."
+  },
+  "toast_re_saved_as": {
+    "message": "已另存为 $1",
+    "description": "EditTab toast on successful Re-save (EditTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_re_save_failed": {
+    "message": "重新保存失败",
+    "description": "EditTab toast on Re-save error (EditTab.tsx)."
+  },
+  "toast_copy_failed": {
+    "message": "复制失败",
+    "description": "EditTab toast on Re-copy error (EditTab.tsx)."
+  },
+  "toast_download_failed": {
+    "message": "下载失败",
+    "description": "EditTab + ClipTab toast on Download-as-md error (EditTab.tsx, ClipTab.tsx)."
+  },
+  "toast_obsidian_open_failed": {
+    "message": "黑曜石打开失败",
+    "description": "EditTab toast on Re-open-in-Obsidian error (EditTab.tsx)."
+  },
+  "toast_saved_new_copy": {
+    "message": "已保存新副本 $1",
+    "description": "EditTab toast on Save-new-copy success (EditTab.tsx). $1 = ' as <filename>.md' OR empty when filename absent.",
+    "placeholders": {
+      "filename_suffix": {
+        "content": "$1",
+        "example": " as note.md"
+      }
+    }
+  },
+  "error_no_active_tab": {
+    "message": "无活动选项卡",
+    "description": "ClipTab inline error when chrome.tabs.query returns no active tab (entrypoints/popup/components/ClipTab.tsx)."
+  },
+  "error_capture_returned_no_response": {
+    "message": "捕获无响应",
+    "description": "ClipTab inline error when content-script CLIP_TAB returns nothing (ClipTab.tsx)."
+  },
+  "error_sw_returned_no_response": {
+    "message": "SW 没有回复",
+    "description": "ClipTab inline error when SW message round-trip is empty (ClipTab.tsx)."
+  },
+  "error_unknown": {
+    "message": "未知错误",
+    "description": "ClipTab generic fallback for missing error message (ClipTab.tsx)."
+  },
+  "toast_couldnt_clip_this_page": {
+    "message": "无法剪切本页",
+    "description": "ClipTab error toast title (ClipTab.tsx)."
+  },
+  "toast_action_copy_debug_log": {
+    "message": "复制调试日志",
+    "description": "ClipTab error toast action label — copies the debug log to clipboard (ClipTab.tsx)."
+  },
+  "toast_could_not_open_folder_picker": {
+    "message": "无法打开文件夹选择器：$1",
+    "description": "ClipTab + batch toast on FSA picker failure (ClipTab.tsx, batch/App.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "toast_image_cap_exceeded": {
+    "message": "已保存 $1 / $2 图片 — 页面已超过 $3 的图片数量上限",
+    "description": "ClipTab success toast when image-cap warning fires (ClipTab.tsx). $1=saved, $2=requested, $3=cap.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "10"
+      },
+      "requested": {
+        "content": "$2",
+        "example": "12"
+      },
+      "cap": {
+        "content": "$3",
+        "example": "10"
+      }
+    }
+  },
+  "toast_images_kept_as_urls": {
+    "message": "已保存 — $1 共 $2 张图片已作为 URL 保存",
+    "description": "ClipTab success toast when some images fell back to reference URLs (ClipTab.tsx). $1=kept, $2=total.",
+    "placeholders": {
+      "kept": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "toast_saved_to_vault_format": {
+    "message": "已保存至 $1 / $2",
+    "description": "ClipTab vault-save success toast (ClipTab.tsx). $1=vault folder name, $2=filename.",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "MyVault"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_saved_as_filename": {
+    "message": "已保存为 $1",
+    "description": "ClipTab download-save success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_couldnt_save_file": {
+    "message": "无法保存文件",
+    "description": "ClipTab download-save error toast (ClipTab.tsx)."
+  },
+  "toast_vault_access_lost_mid_save": {
+    "message": "保存过程中丢失了保险库访问权限--再次点击保险库重试。",
+    "description": "ClipTab toast when FSA permission is lost during save (ClipTab.tsx)."
+  },
+  "toast_opened_in_obsidian_format": {
+    "message": "在 Obsidian 中打开 — $1",
+    "description": "ClipTab Obsidian-open success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_action_learn_about_advanced_uri": {
+    "message": "了解高级 URI",
+    "description": "ClipTab long-clip-clipboard toast action label (ClipTab.tsx)."
+  },
+  "toast_action_open": {
+    "message": "开放",
+    "description": "Generic toast action label — open the just-created resource (e.g. Gist) (ClipTab.tsx)."
+  },
+  "toast_github_rate_limit_with_retry": {
+    "message": "GitHub 达到请求限制 — 请在约 $1 秒后重试",
+    "description": "ClipTab toast on Gist rate-limit with Retry-After (ClipTab.tsx). $1=seconds.",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "60"
+      }
+    }
+  },
+  "toast_github_rate_limit_no_retry": {
+    "message": "达到 GitHub 速率限制 - 稍后再试",
+    "description": "ClipTab toast on Gist rate-limit without Retry-After (ClipTab.tsx)."
+  },
+  "toast_action_open_privacy": {
+    "message": "公开隐私→",
+    "description": "ClipTab toast action label — opens Settings → Privacy (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_clip_selected_tabs": {
+    "message": "剪切选定的选项卡",
+    "description": "ClipTab dropdown item — clip only highlighted tabs (ClipTab.tsx)."
+  },
+  "ui_enable_in_settings_privacy": {
+    "message": "在设置 → 隐私中启用",
+    "description": "ClipTab inline disabled-state hint when batch lacks all-urls permission (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_confirm_switching_templates_will_discard_yaml": {
+    "message": "切换模板将放弃 YAML 编辑 - 继续？",
+    "description": "ClipTab window.confirm() prompt when changing templates with unsaved YAML edits (ClipTab.tsx)."
+  },
+  "ui_badge_built_in": {
+    "message": "内置",
+    "description": "Badge label for built-in templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_badge_user": {
+    "message": "用户",
+    "description": "Badge label for user-authored templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_extraction_mode_auto": {
+    "message": "汽车",
+    "description": "ClipTab + Settings → General extraction-mode segment label (ClipTab.tsx, General.tsx). Distinct from `ui_image_mode_auto` and `ui_template_auto_pick` — translators may localize differently per context."
+  },
+  "ui_anonymous_error_reports": {
+    "message": "发送匿名错误报告（选择 Sentry）",
+    "description": "Settings → Privacy Switch label (entrypoints/options/sections/Privacy.tsx)."
+  },
+  "ui_anonymous_error_reports_helper": {
+    "message": "默认为关闭。启用后，崩溃报告只包括错误堆栈和扩展版本，不包括页面内容、URL 或用户撰写的文本。",
+    "description": "Settings → Privacy helper text under the Sentry switch (Privacy.tsx). LEGAL-adjacent — verbatim per RESEARCH §3.1."
+  },
+  "ui_check_for_updates_disabled_v1": {
+    "message": "检查更新（在版本 1 中禁用）",
+    "description": "Settings → Privacy visible Switch label (Privacy.tsx). Distinct from `ui_check_for_updates_disabled` (aria-label without ' in v1')."
+  },
+  "ui_chrome_auto_updates_helper": {
+    "message": "Chrome 浏览器会自动更新扩展。V1 版没有远程呼叫基础设施（PRIV-02 - 无远程呼叫策略）。",
+    "description": "Settings → Privacy helper text under the disabled-update switch (Privacy.tsx)."
+  },
+  "ui_status_label": {
+    "message": "状态",
+    "description": "Settings → Privacy multi-tab batch status row label prefix (Privacy.tsx)."
+  },
+  "ui_status_granted": {
+    "message": "✓ 批准",
+    "description": "Settings → Privacy multi-tab status when permission is granted (Privacy.tsx)."
+  },
+  "ui_status_not_granted": {
+    "message": "✗ 未批准",
+    "description": "Settings → Privacy multi-tab status when permission is not granted (Privacy.tsx)."
+  },
+  "ui_action_revoke": {
+    "message": "撤销",
+    "description": "Settings → Privacy revoke-permission button (Privacy.tsx)."
+  },
+  "ui_action_grant": {
+    "message": "格兰特",
+    "description": "Settings → Privacy grant-permission button (Privacy.tsx)."
+  },
+  "ui_multi_tab_capture_rationale": {
+    "message": "对动态页面和单页应用进行高级抓取需要 Chrome 浏览器的 \"在所有网站上读取您的数据\" 权限。该权限默认关闭；即使没有它，仍可在当前查看的页面上进行抓取。",
+    "description": "Settings → Privacy <all_urls> host-access rationale (Privacy.tsx). LEGAL-adjacent."
+  },
+  "ui_clear_history_helper": {
+    "message": "每个按钮可清除一个存储区域。这些操作都不会触及模板或网站规则，请使用高级部分的 \"重置为默认值 \"进行全面清除。",
+    "description": "Settings → Privacy clear-history helper paragraph (Privacy.tsx). NOTE: source has &rsquo; / &ldquo; / &rdquo; HTML entities; this catalog stores decoded forms ('/\")."
+  },
+  "ui_clear_fsa_vault_row": {
+    "message": "清除 FSA 保险库行",
+    "description": "Settings → Privacy clear-vault button (Privacy.tsx)."
+  },
+  "ui_clear_last_used_destinations_modes": {
+    "message": "清除上次使用的目的地和模式",
+    "description": "Settings → Privacy clear-destinations button (Privacy.tsx)."
+  },
+  "ui_clear_template_auto_pick_cache": {
+    "message": "清除模板自动选择缓存",
+    "description": "Settings → Privacy clear-cache button (Privacy.tsx)."
+  },
+  "ui_clear_debug_logs": {
+    "message": "清除调试日志",
+    "description": "Settings → Privacy clear-logs button (Privacy.tsx)."
+  },
+  "toast_failed_to_clear_vault": {
+    "message": "无法清除保险库：$1",
+    "description": "Settings → Privacy clear-vault error toast (Privacy.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "toast_last_used_preferences_cleared": {
+    "message": "已清除最近使用的偏好设置（$1 源）",
+    "description": "Settings → Privacy clear-destinations success toast (Privacy.tsx). $1=number of origins cleared.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "toast_generic_failure": {
+    "message": "失败：$1",
+    "description": "Generic operation-failed toast (Destinations.tsx, Privacy.tsx, batch/App.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "unknown error"
+      }
+    }
+  },
+  "ui_theme_system": {
+    "message": "系统",
+    "description": "Settings → General theme RadioGroup option (entrypoints/options/sections/General.tsx)."
+  },
+  "ui_theme_light": {
+    "message": "灯光",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_theme_dark": {
+    "message": "黑暗",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_default_destination_label": {
+    "message": "默认目的地",
+    "description": "Settings → General default-destination Select label (General.tsx)."
+  },
+  "ui_default_destination_helper": {
+    "message": "触发默认片段后，在此处保存。",
+    "description": "Settings → General default-destination helper text (General.tsx)."
+  },
+  "ui_default_template_label": {
+    "message": "默认模板",
+    "description": "Settings → General default-template Select label (General.tsx)."
+  },
+  "ui_default_template_helper": {
+    "message": "在没有匹配的站点规则或自动选择时使用。Plan-07 在此添加用户模板。",
+    "description": "Settings → General default-template helper text (General.tsx)."
+  },
+  "ui_default_note_name_format": {
+    "message": "默认注释名称格式",
+    "description": "Settings → General default-note-name-format Input label (General.tsx)."
+  },
+  "ui_include_frontmatter_by_default": {
+    "message": "默认情况下包含正文",
+    "description": "Settings → General Switch label (General.tsx)."
+  },
+  "ui_include_frontmatter_helper": {
+    "message": "打开时，新片段会自动包含 YAML 前置图块。您仍可在弹出窗口中按片段进行切换。",
+    "description": "Settings → General include-frontmatter helper text (General.tsx)."
+  },
+  "ui_loading_shortcuts": {
+    "message": "加载快捷方式...",
+    "description": "Settings → Shortcuts loading placeholder (entrypoints/options/sections/Shortcuts.tsx)."
+  },
+  "ui_no_binding": {
+    "message": "无约束力",
+    "description": "Settings → Shortcuts row text when no key is bound (Shortcuts.tsx)."
+  },
+  "ui_rebind_in_chrome": {
+    "message": "在 Chrome 浏览器中重新绑定",
+    "description": "Settings → Shortcuts row button (Shortcuts.tsx)."
+  },
+  "ui_shortcuts_helper": {
+    "message": "Chrome 浏览器要求在自己的设置页面中重新绑定快捷方式。点击任何一行上的 \"在 Chrome 浏览器中重新绑定 \"即可打开 - 更改立即生效，无需重启扩展。",
+    "description": "Settings → Shortcuts helper paragraph (Shortcuts.tsx)."
+  },
+  "ui_action_save": {
+    "message": "节省",
+    "description": "Generic Save button label (TemplateEditor.tsx, SiteRuleEditor.tsx)."
+  },
+  "ui_action_cancel": {
+    "message": "取消",
+    "description": "Generic Cancel button label (Advanced.tsx, Destinations.tsx, Templates.tsx)."
+  },
+  "ui_action_delete": {
+    "message": "删除",
+    "description": "Generic Delete button label (SiteRules.tsx, Templates.tsx)."
+  },
+  "ui_action_export": {
+    "message": "出口",
+    "description": "Generic Export button label (Templates.tsx)."
+  },
+  "ui_action_import": {
+    "message": "进口",
+    "description": "Generic Import button label (Templates.tsx)."
+  },
+  "ui_action_remove": {
+    "message": "移除",
+    "description": "Generic Remove button label (SiteRuleEditor.tsx)."
+  },
+  "ui_action_refresh": {
+    "message": "刷新",
+    "description": "Settings → Advanced refresh button (Advanced.tsx)."
+  },
+  "ui_back_to_templates": {
+    "message": "← 返回模板",
+    "description": "Settings → Templates editor breadcrumb (TemplateEditor.tsx). Arrow is U+2190."
+  },
+  "ui_back_to_site_rules": {
+    "message": "← 返回网站规则",
+    "description": "Settings → Site Rules editor breadcrumb (SiteRuleEditor.tsx). Arrow is U+2190."
+  },
+  "ui_save_as_user_template": {
+    "message": "保存为用户模板",
+    "description": "TemplateEditor save action when editing a built-in (TemplateEditor.tsx)."
+  },
+  "ui_save_as_new_user_template": {
+    "message": "保存为新用户模板",
+    "description": "TemplateEditor clone action (TemplateEditor.tsx)."
+  },
+  "ui_save_as_custom_rule": {
+    "message": "保存为自定义规则",
+    "description": "SiteRuleEditor save action when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_save_as_new_custom_rule": {
+    "message": "保存为新的自定义规则",
+    "description": "SiteRuleEditor clone action (SiteRuleEditor.tsx)."
+  },
+  "ui_test_on_current_tab": {
+    "message": "在当前选项卡上进行测试",
+    "description": "SiteRuleEditor test-rule button (SiteRuleEditor.tsx)."
+  },
+  "ui_pick_on_tab": {
+    "message": "选择标签",
+    "description": "SiteRuleEditor pick-selector-on-page button (SiteRuleEditor.tsx)."
+  },
+  "ui_url_pattern_glob_label": {
+    "message": "URL 模式（Chrome 浏览器匹配模式 glob）",
+    "description": "SiteRuleEditor URL-pattern Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_content_selector_label": {
+    "message": "内容选择器",
+    "description": "SiteRuleEditor content-selector Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_when_set_defuddle_helper": {
+    "message": "设置后，Defuddle 将对该元素进行提取。留空可让 Defuddle 自动提取。",
+    "description": "SiteRuleEditor content-selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_no_remove_selectors_helper": {
+    "message": "无移除选择器。添加提取前应剥离的元素（如广告槽、侧边栏）。",
+    "description": "SiteRuleEditor empty-state for remove-selectors (SiteRuleEditor.tsx)."
+  },
+  "ui_add_remove_selector": {
+    "message": "+ 添加删除选择器",
+    "description": "SiteRuleEditor add-remove-selector button (SiteRuleEditor.tsx)."
+  },
+  "ui_template_binding_label": {
+    "message": "模板绑定",
+    "description": "SiteRuleEditor template-binding selector label (SiteRuleEditor.tsx)."
+  },
+  "ui_built_in_rule_read_only": {
+    "message": "内置规则 - 只读。",
+    "description": "SiteRuleEditor banner when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_read_only_override_helper": {
+    "message": "只读。通过添加具有相同 URL 模式的自定义规则来覆盖，或单击内置规则进行克隆。",
+    "description": "SiteRules built-in card helper (SiteRules.tsx)."
+  },
+  "ui_rule_not_found": {
+    "message": "未找到规则。可能已被删除。",
+    "description": "SiteRuleEditor missing-rule message (SiteRuleEditor.tsx)."
+  },
+  "ui_template_not_found": {
+    "message": "未找到模板。可能已被删除。",
+    "description": "TemplateEditor missing-template message (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_read_only": {
+    "message": "内置模板是只读的。",
+    "description": "TemplateEditor read-only banner (TemplateEditor.tsx)."
+  },
+  "ui_sample_article_title": {
+    "message": "文章标题示例",
+    "description": "TemplateEditor preview-fixture title (TemplateEditor.tsx)."
+  },
+  "ui_sample_description_for_preview": {
+    "message": "预览样本说明。",
+    "description": "TemplateEditor preview-fixture description (TemplateEditor.tsx)."
+  },
+  "ui_preview_uses_last_clipped_helper": {
+    "message": "如果有的话，预览将使用最后剪切的页面，否则将使用固定页面。",
+    "description": "TemplateEditor preview helper (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_ship_helper": {
+    "message": "Clipper 随附内置模板，当 URL 模式匹配时会自动应用。用户模板优先于内置模板。",
+    "description": "Templates section helper paragraph (Templates.tsx)."
+  },
+  "ui_site_rules_helper": {
+    "message": "站点规则可按站点提取（Defuddle）和可选的模板绑定。用户规则的优先级高于内置规则；对于相同的 URL 模式，最特定的 glob 胜出，然后是最近编辑次数最多的。",
+    "description": "Site Rules section helper paragraph (SiteRules.tsx)."
+  },
+  "ui_dialog_delete_user_template": {
+    "message": "删除用户模板“$1”？",
+    "description": "Templates section confirm() prompt (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "ui_dialog_delete_custom_rule": {
+    "message": "删除“$1”的自定义规则？",
+    "description": "SiteRules confirm() prompt (SiteRules.tsx). $1=URL pattern.",
+    "placeholders": {
+      "pattern": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "toast_imported_format": {
+    "message": "导入“$1”",
+    "description": "Templates import success toast (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "toast_imported_with_unsupported": {
+    "message": "导入的“$1” — $2 不支持的功能将解析为空",
+    "description": "Templates import-with-unsupported toast (Templates.tsx). $1=name, $2=unsupported count.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "toast_import_failed": {
+    "message": "导入失败：$1",
+    "description": "Templates import error toast (Templates.tsx). $1=parser/validator reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_template": {
+    "message": "无效模板：$1",
+    "description": "TemplateEditor save-validation error (TemplateEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_rule": {
+    "message": "无效规则：$1",
+    "description": "SiteRuleEditor save-validation error (SiteRuleEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "URL pattern must contain ://"
+      }
+    }
+  },
+  "toast_json_parse_error": {
+    "message": "JSON 解析错误：$1",
+    "description": "TemplateEditor JSON-mode parse error (TemplateEditor.tsx). $1=parser message.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "Unexpected token } in JSON at position 42"
+      }
+    }
+  },
+  "toast_added_remove_selector": {
+    "message": "已添加移除选择器：$1",
+    "description": "SiteRuleEditor add-selector toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": ".ad-slot"
+      }
+    }
+  },
+  "toast_captured_content_selector": {
+    "message": "捕获的内容选择器：$1",
+    "description": "SiteRuleEditor capture-on-tab success toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": "main > article"
+      }
+    }
+  },
+  "toast_picker_failed_format": {
+    "message": "选择器操作失败：$1",
+    "description": "Settings → Destinations FSA picker error toast (Destinations.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "ui_picker_failed": {
+    "message": "拾取失败",
+    "description": "SiteRuleEditor picker-failed inline label (SiteRuleEditor.tsx)."
+  },
+  "ui_switch_to_and_click_format": {
+    "message": "切换到$1，然后点击一个元素（按Esc键取消）",
+    "description": "SiteRuleEditor pick-on-tab in-progress hint (SiteRuleEditor.tsx). $1=target tab URL.",
+    "placeholders": {
+      "tab": {
+        "content": "$1",
+        "example": "https://example.com"
+      }
+    }
+  },
+  "ui_notes_subfolder": {
+    "message": "备注子文件夹",
+    "description": "Settings → Destinations notes-subfolder Input label (entrypoints/options/sections/Destinations.tsx)."
+  },
+  "ui_attachments_subfolder": {
+    "message": "附件子文件夹",
+    "description": "Settings → Destinations attachments-subfolder Input label (Destinations.tsx)."
+  },
+  "ui_default_clippings_placeholder": {
+    "message": "默认：剪报",
+    "description": "Settings → Destinations notes-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_default_attachments_placeholder": {
+    "message": "默认值：附件",
+    "description": "Settings → Destinations attachments-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_obsidian_uri_threshold_chars": {
+    "message": "黑曜石 URI 临界值（字符）",
+    "description": "Settings → Destinations Obsidian-URI threshold Input label (Destinations.tsx)."
+  },
+  "ui_clear_fsa_vault_row_confirm": {
+    "message": "清除 FSA 保管库行？您需要重新选择文件夹。",
+    "description": "Settings → Destinations clear-vault confirm() prompt (Destinations.tsx)."
+  },
+  "toast_vault_set_to": {
+    "message": "Vault 已设置为“$1”",
+    "description": "Settings → Destinations vault-pick success toast (Destinations.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_vault_folder_set": {
+    "message": "Vault 文件夹集：$1",
+    "description": "Batch FSA pick success toast (batch/App.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_failed_to_persist": {
+    "message": "持久化失败：$1",
+    "description": "Settings → Destinations IDB write error toast (Destinations.tsx). $1=DB error.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "QuotaExceededError"
+      }
+    }
+  },
+  "error_invalid_character_in_segment": {
+    "message": "段落“$1”中包含无效字符",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx). $1=offending segment.",
+    "placeholders": {
+      "segment": {
+        "content": "$1",
+        "example": "foo:bar"
+      }
+    }
+  },
+  "error_path_may_not_contain_dotdot": {
+    "message": "路径可能不包含 .",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "error_path_may_not_start_with_slash": {
+    "message": "路径可能不以 / 开头",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "ui_concurrent_image_fetches_label": {
+    "message": "并发图像获取",
+    "description": "Settings → Image Handling Input label (entrypoints/options/sections/ImageHandling.tsx)."
+  },
+  "ui_concurrent_image_fetches_helper": {
+    "message": "一次下载多少张图片（1-8）。数值越大，服务器速度越慢。默认值：4。",
+    "description": "Settings → Image Handling concurrent-fetches helper (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_kb": {
+    "message": "内联 base64 大小上限（KB）",
+    "description": "Settings → Image Handling Input label (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_helper": {
+    "message": "大于此值的图片将返回参考 URL。默认值：200 KB。",
+    "description": "Settings → Image Handling base64-cap helper (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page": {
+    "message": "每页图片上限（最多 100 张）",
+    "description": "Settings → Image Handling Switch label (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page_helper": {
+    "message": "启用后，超过 100 张图片的页面会显示警告，而不是获取所有图片。(D-28)",
+    "description": "Settings → Image Handling cap-images helper (ImageHandling.tsx)."
+  },
+  "ui_advanced_reset_helper": {
+    "message": "清除所有设置、模板、网站规则、保险库行和历史记录。无法撤销。",
+    "description": "Settings → Advanced reset helper text (entrypoints/options/sections/Advanced.tsx)."
+  },
+  "ui_reset_keyword_token": {
+    "message": "重置",
+    "description": "Settings → Advanced literal token user must type to confirm reset (Advanced.tsx). Translators MAY localize but the keyword the user types must match this string in the chosen locale; coordinate with locale team before changing."
+  },
+  "ui_reset_confirm_helper": {
+    "message": "(大写）确认。这将清除所有 Clipper 存储、删除 FSA 库行并清除调试日志。",
+    "description": "Settings → Advanced reset-dialog helper text (after the inline RESET token) (Advanced.tsx)."
+  },
+  "ui_action_reset_everything": {
+    "message": "重置一切",
+    "description": "Settings → Advanced reset-everything dialog action (Advanced.tsx)."
+  },
+  "toast_reset_failed": {
+    "message": "重置失败：$1",
+    "description": "Settings → Advanced reset error toast (Advanced.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "ui_manifest_and_permissions": {
+    "message": "任务和权限",
+    "description": "Settings → Advanced section heading (Advanced.tsx)."
+  },
+  "ui_debug_logs_count": {
+    "message": "调试日志（$1）",
+    "description": "Settings → Advanced debug-log section heading with row count (Advanced.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "ui_debug_logs_helper": {
+    "message": "上限为 200 个条目（最旧的条目在溢出时被删除）。由内部吐司处理程序记录；从不包含页面文本或 PII。",
+    "description": "Settings → Advanced debug-log helper text (Advanced.tsx)."
+  },
+  "ui_template_count_format": {
+    "message": "自定义 ($1)",
+    "description": "Site Rules custom-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_built_in_count_format": {
+    "message": "内置（$1）",
+    "description": "Site Rules built-in-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_template_pattern_format": {
+    "message": "模板：$1",
+    "description": "SiteRules row template-binding indicator (SiteRules.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Article (built-in)"
+      }
+    }
+  },
+  "ui_batch_tab_format": {
+    "message": "标签 $1",
+    "description": "Batch row fallback label when tab title is unknown (entrypoints/batch/App.tsx). $1=tab number.",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_batch_tabs_queued_format": {
+    "message": "已加入队列的标签页 ($1)",
+    "description": "Batch tabs-queued section heading (batch/App.tsx). $1=queued count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_batch_failed_count_format": {
+    "message": "失败（$1）",
+    "description": "Batch failed section heading (batch/App.tsx). $1=failed count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "ui_batch_skipped_no_content": {
+    "message": "跳过（无内容）",
+    "description": "Batch row label when Defuddle returns no content (batch/App.tsx)."
+  },
+  "ui_batch_skipped_restricted_page": {
+    "message": "跳过（限制页）",
+    "description": "Batch row label when page is chrome:// / extension:// (batch/App.tsx)."
+  },
+  "ui_batch_stopped": {
+    "message": "批次停止。",
+    "description": "Batch overall-status text after user stops the run (batch/App.tsx)."
+  },
+  "ui_batch_no_tabs_to_clip": {
+    "message": "此窗口中没有要剪切的标签。",
+    "description": "Batch empty-state copy (batch/App.tsx). Distinct from `toast_no_tabs_to_clip` (popup-driven toast wording)."
+  },
+  "ui_batch_pick_a_vault_folder": {
+    "message": "选择一个保险库文件夹来保存这些片段",
+    "description": "Batch FSA-pick prompt (batch/App.tsx)."
+  },
+  "ui_batch_choose_where_helper": {
+    "message": "请选择 Clipper 应将$1文件保存到磁盘的哪个位置。我们会记住这个文件夹，以便下次使用。",
+    "description": "Batch FSA-pick helper (batch/App.tsx). $1=tab count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_action_pick_folder": {
+    "message": "挑选文件夹",
+    "description": "Batch pick-folder button without ellipsis (batch/App.tsx). Distinct from `ui_pick_folder` (Phase 1 picker variant with ellipsis)."
+  },
+  "ui_action_use_download_instead": {
+    "message": "使用 \"下载 \"代替",
+    "description": "Batch fallback action when FSA is unavailable (batch/App.tsx)."
+  },
+  "ui_action_stop_batch": {
+    "message": "停止批处理",
+    "description": "Batch stop button (batch/App.tsx)."
+  },
+  "ui_action_copy_log": {
+    "message": "复制日志",
+    "description": "Batch copy-log button (batch/App.tsx)."
+  },
+  "toast_batch_complete_format": {
+    "message": "批处理完成：$1 已保存，$2 失败，$3 已跳过",
+    "description": "Batch finished toast (batch/App.tsx). $1=saved, $2=failed, $3=skipped.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "3"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      },
+      "skipped": {
+        "content": "$3",
+        "example": "1"
+      }
+    }
+  },
+  "ui_batch_saving_via_download_helper": {
+    "message": "通过下载保存 - 如果 Chrome 浏览器出现提示，请确认 \"允许多次下载\"。",
+    "description": "Batch Download-fallback helper (batch/App.tsx)."
+  },
+  "ui_glob_label": {
+    "message": "Glob：",
+    "description": "SiteRuleEditor URL-pattern hint label (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_defuddle": {
+    "message": "舆论导向",
+    "description": "SiteRuleEditor extractor selector option (SiteRuleEditor.tsx). v1 ships only Defuddle."
+  },
+  "ui_extractor_only_option_in_v1": {
+    "message": "(V1版本中的唯一选项）",
+    "description": "SiteRuleEditor extractor selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_auto_marker": {
+    "message": "(自动)",
+    "description": "SiteRules row marker for auto-detected extraction (SiteRules.tsx)."
+  },
+  "ui_field_pat_masked_format": {
+    "message": "gh_····$1",
+    "description": "Settings → Destinations PAT masked-display format (Destinations.tsx). $1=last 4 chars of token.",
+    "placeholders": {
+      "last4": {
+        "content": "$1",
+        "example": "abcd"
+      }
+    }
+  },
+  "ui_template_image_mode_label": {
+    "message": "图像模式",
+    "description": "Settings → Image Handling fallback-mode internal label rendered in helper text (ImageHandling.tsx). User-visible because it appears verbatim in the helper paragraph; matches the JSON field name to disambiguate."
+  },
+  "ui_template_image_mode_fallback_helper": {
+    "message": "模板省略",
+    "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  }
+}

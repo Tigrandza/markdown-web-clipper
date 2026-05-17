@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Links and images fixture</title>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Links and images in body text</h1>
+
+      <p>This article references several external resources. The
+      <a href="https://daringfireball.net/projects/markdown/">original
+      Markdown spec</a> is the canonical source. The
+      <a href="https://spec.commonmark.org/" title="CommonMark Specification">CommonMark
+      spec</a> is the modern de-facto standard. GFM extends it.</p>
+
+      <p>Relative links also appear: see <a href="/about">our about page</a>
+      and <a href="../parent/page.html#section">a sibling page anchor</a>.</p>
+
+      <p>Anchor with no href (autolink target):
+      <a name="anchor-target"></a>this paragraph is the target of the
+      anchor above; the converter MUST drop empty anchors but preserve the
+      paragraph text.</p>
+
+      <h2>Images</h2>
+
+      <p>An inline image without alt text:
+      <img src="https://example.com/icon.svg"></p>
+
+      <p>An inline image with alt text:
+      <img src="https://example.com/avatar.png"
+           alt="Profile photo of the author"></p>
+
+      <p>An image with title and dimensions:
+      <img src="/static/logo.png"
+           alt="Site logo"
+           title="Hover-text title"
+           width="200"
+           height="60"></p>
+
+      <p>An image with srcset (highest-density resolution should win in
+      Phase 2; in Phase 1 the converter just preserves <code>src</code>):
+      <img src="/img/hero@1x.jpg"
+           srcset="/img/hero@1x.jpg 1x, /img/hero@2x.jpg 2x, /img/hero@3x.jpg 3x"
+           alt="Hero banner"></p>
+
+      <p>An image inside a link (clickable image):
+      <a href="https://github.com/clipper">
+        <img src="/img/github-mark.svg" alt="GitHub repo">
+      </a></p>
+
+      <p>Expected: each anchor maps to <code>[text](href)</code>; titles
+      become <code>[text](href "title")</code>; images map to
+      <code>![alt](src)</code> with optional title/dimensions preserved.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inline code fixture</title>
+</head>
+<body>
+  <article>
+    <h1>Multiple inline code spans in a paragraph</h1>
+    <p>The Turndown <code>code</code> rule wraps content in single backticks
+    by default. The edge cases this fixture exercises:</p>
+
+    <ul>
+      <li>Plain inline code: call the <code>fetch()</code> function with a URL.</li>
+      <li>Code containing a backtick: write <code>echo `pwd`</code> inside backticks (the converter must use a different fence — typically a double-backtick <code>``…``</code>).</li>
+      <li>Code containing both single and double backticks: <code>md = `# Hello`; cmd = ``echo $name``;</code> requires triple-backtick inline.</li>
+      <li>Code containing pipes for table compatibility: render <code>a | b</code> inside a paragraph (no escaping needed outside tables).</li>
+      <li>Code with leading/trailing space: <code> spaced </code> (the renderer should preserve internal spaces but trim or pad with a space if the content begins/ends with a backtick).</li>
+    </ul>
+
+    <p>Mixed paragraph: invoke <code>npm install</code> then run <code>pnpm test</code>;
+    if it fails, check <code>$NODE_ENV</code>, <code>process.cwd()</code>, and
+    <code>require('fs').readFileSync('./.env')</code>.</p>
+
+    <p>Expected: each <code>&lt;code&gt;</code> span maps to backtick-wrapped
+    Markdown; backtick-containing code uses adaptive fence width.</p>
+  </article>
+</body>
+</html>

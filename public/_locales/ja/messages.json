@@ -1,0 +1,1630 @@
+{
+  "appName": {
+    "message": "Markdown Web Clipper — ウェブページをObsidianに保存",
+    "description": "Extension display name (D-01). 45 chars; em-dash is U+2014. Comfortably under the 75-char per-locale CWS limit."
+  },
+  "appDesc": {
+    "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
+    "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
+  },
+  "ui_pro": {
+    "message": "プロ",
+    "description": "Settings sidebar slot 0 label (UI-SPEC line 120)."
+  },
+  "ui_advanced": {
+    "message": "上級",
+    "description": "Settings sidebar section label."
+  },
+  "ui_general": {
+    "message": "一般",
+    "description": "Settings sidebar section label."
+  },
+  "ui_destinations": {
+    "message": "目的地",
+    "description": "Settings sidebar section label."
+  },
+  "ui_image_handling": {
+    "message": "画像処理",
+    "description": "Settings sidebar section label."
+  },
+  "ui_privacy": {
+    "message": "プライバシー",
+    "description": "Settings sidebar section label."
+  },
+  "ui_shortcuts": {
+    "message": "ショートカット",
+    "description": "Settings sidebar section label."
+  },
+  "ui_site_rules": {
+    "message": "サイト規約",
+    "description": "Settings sidebar section label."
+  },
+  "ui_templates": {
+    "message": "テンプレート",
+    "description": "Settings sidebar section label."
+  },
+  "ui_settings": {
+    "message": "設定",
+    "description": "Generic 'Settings' label."
+  },
+  "ui_settings_sections": {
+    "message": "設定セクション",
+    "description": "ARIA label for the Settings sidebar."
+  },
+  "ui_clipper_settings": {
+    "message": "クリッパー設定",
+    "description": "Options page heading."
+  },
+  "ui_clipper_batch": {
+    "message": "クリッパー - バッチ",
+    "description": "Batch entrypoint page title."
+  },
+  "ui_clip_all_tabs": {
+    "message": "すべてのタブをクリップする",
+    "description": "Popup batch button label."
+  },
+  "ui_more_clip_actions": {
+    "message": "その他のクリップアクション",
+    "description": "Popup overflow-menu button label."
+  },
+  "ui_destination": {
+    "message": "目的地",
+    "description": "Generic Destination label."
+  },
+  "ui_template": {
+    "message": "テンプレート",
+    "description": "Generic Template label."
+  },
+  "ui_extractor": {
+    "message": "エクストラクター",
+    "description": "Generic Extractor label."
+  },
+  "ui_visibility": {
+    "message": "視認性",
+    "description": "Gist visibility label."
+  },
+  "ui_theme": {
+    "message": "テーマ",
+    "description": "Theme picker label."
+  },
+  "ui_default": {
+    "message": "デフォルト",
+    "description": "Generic Default badge."
+  },
+  "ui_optional": {
+    "message": "(オプション）",
+    "description": "Inline form-label suffix for optional fields."
+  },
+  "ui_default_extraction_mode": {
+    "message": "デフォルトの抽出モード",
+    "description": "Settings → General label."
+  },
+  "ui_default_image_mode": {
+    "message": "デフォルト画像モード",
+    "description": "Settings → Image Handling label."
+  },
+  "ui_image_mode_base64_inline": {
+    "message": "Base64 インライン",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto": {
+    "message": "オート",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto_per_tab": {
+    "message": "オート（タブごと）",
+    "description": "Image mode option label."
+  },
+  "ui_full_page": {
+    "message": "全ページ",
+    "description": "Extraction-mode option label."
+  },
+  "ui_article": {
+    "message": "記事",
+    "description": "Extraction-mode option label."
+  },
+  "ui_selection": {
+    "message": "セレクション",
+    "description": "Extraction-mode option label."
+  },
+  "ui_destination_obsidian_uri": {
+    "message": "オブシディアンURI",
+    "description": "Destination option label."
+  },
+  "ui_destination_fsa_vault": {
+    "message": "金融庁保管庫",
+    "description": "Destination option label."
+  },
+  "ui_destination_download": {
+    "message": "ダウンロード",
+    "description": "Destination option label."
+  },
+  "ui_destination_copy": {
+    "message": "コピー",
+    "description": "Destination option label."
+  },
+  "ui_template_article": {
+    "message": "記事（内蔵）",
+    "description": "Template picker option label."
+  },
+  "ui_template_arxiv": {
+    "message": "arXiv（組み込み）",
+    "description": "Template picker option label."
+  },
+  "ui_template_ai_chat": {
+    "message": "AIチャット（内蔵）",
+    "description": "Template picker option label."
+  },
+  "ui_template_auto_pick": {
+    "message": "オート（テンプレート自動選択）",
+    "description": "Template picker option label."
+  },
+  "ui_add_rule": {
+    "message": "+ ルールを追加する",
+    "description": "Site Rules add button."
+  },
+  "ui_edit_rule": {
+    "message": "編集ルール",
+    "description": "Site Rules edit button label."
+  },
+  "ui_add_template": {
+    "message": "+ テンプレートの追加",
+    "description": "Templates add button."
+  },
+  "ui_import_template": {
+    "message": "テンプレートのインポート",
+    "description": "Templates import button label."
+  },
+  "ui_remove_selectors": {
+    "message": "セレクタの削除",
+    "description": "Site Rules editor field label."
+  },
+  "ui_template_json": {
+    "message": "テンプレートJSON",
+    "description": "Template editor field label."
+  },
+  "ui_yaml_frontmatter_editor": {
+    "message": "YAMLフロントマター・エディター",
+    "description": "ARIA label for YAML frontmatter CodeMirror editor."
+  },
+  "ui_toggle_frontmatter_section": {
+    "message": "フロントマターセクションの切り替え",
+    "description": "ARIA label for frontmatter section toggle."
+  },
+  "ui_include_frontmatter_this_session": {
+    "message": "フロントマターを含む（このセッション）",
+    "description": "Frontmatter inclusion toggle label."
+  },
+  "ui_live_preview": {
+    "message": "ライブ・プレビュー",
+    "description": "Editor live-preview toggle label."
+  },
+  "ui_pick_folder": {
+    "message": "ピックフォルダー...",
+    "description": "FSA folder-picker button label."
+  },
+  "ui_open_in_obsidian": {
+    "message": "オブシディアンで開く",
+    "description": "Action button label."
+  },
+  "ui_re_capture": {
+    "message": "再逮捕",
+    "description": "Re-capture button label."
+  },
+  "ui_copy_to_clipboard": {
+    "message": "クリップボードにコピー",
+    "description": "Copy-to-clipboard button label."
+  },
+  "ui_download_as_md": {
+    "message": ".md形式でダウンロード",
+    "description": "Download .md button label."
+  },
+  "ui_clear_history": {
+    "message": "履歴を消去",
+    "description": "Clear-history button label."
+  },
+  "ui_skip": {
+    "message": "スキップ",
+    "description": "Generic Skip button label."
+  },
+  "ui_retry_failed": {
+    "message": "リトライ失敗",
+    "description": "Batch retry-failed button label."
+  },
+  "ui_import_anyway": {
+    "message": "とにかく輸入する",
+    "description": "Template-import override button label."
+  },
+  "ui_remember_on_this_computer": {
+    "message": "このコンピューターで覚えていること",
+    "description": "GitHub PAT remember-me checkbox label."
+  },
+  "ui_status_clipping": {
+    "message": "クリッピング",
+    "description": "Status badge label."
+  },
+  "ui_status_queued": {
+    "message": "キュー入り",
+    "description": "Status badge label."
+  },
+  "ui_status_saved": {
+    "message": "保存",
+    "description": "Status badge label."
+  },
+  "ui_status_failed": {
+    "message": "失敗",
+    "description": "Status badge label."
+  },
+  "ui_status_skipped": {
+    "message": "スキップ",
+    "description": "Status badge label."
+  },
+  "ui_status_cancelled": {
+    "message": "キャンセル",
+    "description": "Status badge label."
+  },
+  "ui_status_signed_in": {
+    "message": "サインイン",
+    "description": "GitHub Gist signed-in pill label."
+  },
+  "ui_status_loading": {
+    "message": "読み込み中...",
+    "description": "Generic loading indicator label."
+  },
+  "ui_visibility_public": {
+    "message": "パブリック",
+    "description": "Gist visibility option."
+  },
+  "ui_visibility_secret": {
+    "message": "シークレット",
+    "description": "Gist visibility option."
+  },
+  "ui_field_page_title": {
+    "message": "ページタイトル",
+    "description": "Form field label."
+  },
+  "ui_field_reference_url": {
+    "message": "参考URL",
+    "description": "Form field label."
+  },
+  "ui_field_github_pat": {
+    "message": "ギットハブPAT",
+    "description": "Form field label."
+  },
+  "ui_field_pat_helper": {
+    "message": "個人アクセストークン（最後の4文字を表示）",
+    "description": "Helper text under GitHub PAT input."
+  },
+  "ui_field_pat_placeholder": {
+    "message": "ghp_...",
+    "description": "Placeholder for GitHub PAT input."
+  },
+  "ui_reset_to_defaults": {
+    "message": "デフォルトにリセット",
+    "description": "Settings reset button label."
+  },
+  "ui_reset_to_defaults_confirm_title": {
+    "message": "デフォルトに戻すか？",
+    "description": "Reset-to-defaults confirmation dialog title."
+  },
+  "ui_reset_to_defaults_pending": {
+    "message": "デフォルトにリセット...",
+    "description": "Reset button label during pending state."
+  },
+  "ui_reset_token_label": {
+    "message": "タイプ RESET",
+    "description": "Reset confirmation prompt label."
+  },
+  "ui_reset_token_helper": {
+    "message": "RESET（大文字）をタイプして確定する。",
+    "description": "Reset confirmation helper text."
+  },
+  "ui_check_for_updates_disabled": {
+    "message": "アップデートのチェック（無効）",
+    "description": "Disabled update-checker button label (manual updates ship via CWS)."
+  },
+  "toast_rule_deleted": {
+    "message": "ルール削除",
+    "description": "Toast on Site Rule delete."
+  },
+  "toast_rule_saved": {
+    "message": "保存ルール",
+    "description": "Toast on Site Rule save."
+  },
+  "toast_rule_cloned": {
+    "message": "カスタムルールとしてクローン化",
+    "description": "Toast on Site Rule clone."
+  },
+  "toast_template_deleted": {
+    "message": "テンプレート削除",
+    "description": "Toast on Template delete."
+  },
+  "toast_template_saved": {
+    "message": "テンプレート保存",
+    "description": "Toast on Template save."
+  },
+  "toast_template_cloned": {
+    "message": "ユーザーテンプレートとしてクローン",
+    "description": "Toast on Template clone."
+  },
+  "toast_template_file_too_large": {
+    "message": "テンプレートファイルが1MBを超える",
+    "description": "Error toast on too-large template import."
+  },
+  "toast_template_built_in_readonly": {
+    "message": "内蔵テンプレートは読み取り専用です。",
+    "description": "Error toast on attempt to overwrite built-in template."
+  },
+  "toast_picker_cancelled": {
+    "message": "ピッカー中止",
+    "description": "Toast on FSA picker cancel."
+  },
+  "toast_vault_cleared": {
+    "message": "ヴォールトクリア",
+    "description": "Toast on vault disconnect."
+  },
+  "toast_vault_row_cleared": {
+    "message": "ヴォールト列クリア",
+    "description": "Toast on vault-row clear."
+  },
+  "toast_vault_re_selected": {
+    "message": "保管庫フォルダを選択し直し、保存。",
+    "description": "Toast on vault re-pick after permission revocation."
+  },
+  "toast_obsidian_vault_detected": {
+    "message": "オブシディアンボールト検出",
+    "description": "Toast on auto-detected Obsidian vault folder."
+  },
+  "toast_copied_to_clipboard": {
+    "message": "クリップボードにコピー",
+    "description": "Toast on copy-to-clipboard success."
+  },
+  "toast_re_copied_to_clipboard": {
+    "message": "クリップボードに再複写",
+    "description": "Toast on re-copy success."
+  },
+  "toast_re_opened_in_obsidian": {
+    "message": "オブシディアンで再オープン",
+    "description": "Toast on re-open success."
+  },
+  "toast_re_captured": {
+    "message": "再逮捕",
+    "description": "Toast on re-capture success."
+  },
+  "toast_log_copied": {
+    "message": "クリップボードにコピーされたログ",
+    "description": "Toast on debug-log copy success."
+  },
+  "toast_log_copy_failed": {
+    "message": "ログをクリップボードにコピーできませんでした",
+    "description": "Error toast on debug-log copy failure."
+  },
+  "toast_debug_logs_cleared": {
+    "message": "デバッグログクリア",
+    "description": "Toast on debug-log clear."
+  },
+  "toast_template_cache_cleared": {
+    "message": "テンプレート自動選択キャッシュクリア",
+    "description": "Toast on template-auto-pick cache clear."
+  },
+  "toast_settings_reset": {
+    "message": "すべてのクリッパー設定をデフォルトにリセット",
+    "description": "Toast on full settings reset."
+  },
+  "toast_long_clip_clipboard_obsidian_uri": {
+    "message": "長いクリップ - クリップボードにコピー。ObsidianのAdvanced URIで開く。",
+    "description": "Toast on long-clip clipboard fallback."
+  },
+  "toast_long_clip_saved_obsidian": {
+    "message": "長いクリップ - ヴォールトに保存し、オブシディアンで開く。",
+    "description": "Toast on long-clip vault-save + Obsidian-open success."
+  },
+  "toast_vault_access_denied": {
+    "message": "保管庫へのアクセスが拒否されました - 再保存をクリックして再試行してください。",
+    "description": "Toast on FSA permission-denied during save."
+  },
+  "toast_vault_not_configured": {
+    "message": "Vaultが設定されていない - Clipタブでフォルダを選び直してください。",
+    "description": "Toast on missing FSA vault configuration."
+  },
+  "toast_original_fsa_save_not_found": {
+    "message": "オリジナルのFSAセーブが見つかりません。",
+    "description": "Toast on missing original-save reference."
+  },
+  "toast_no_tabs_to_clip": {
+    "message": "現在のウィンドウにクリップするタブがない",
+    "description": "Toast on empty-tab-list batch attempt."
+  },
+  "toast_open_webpage_first": {
+    "message": "ウェブページを別のタブで開いてから、もう一度タブをクリックしてください。",
+    "description": "Toast on FSA pick attempt with no qualifying tab."
+  },
+  "toast_batch_stopped_revoked": {
+    "message": "バッチが停止 - マルチタブアクセスが取り消された。",
+    "description": "Toast on multi-tab access revocation during in-flight batch."
+  },
+  "toast_multi_tab_access_revoked": {
+    "message": "全サイトへのアクセスを取り消しました",
+    "description": "Toast on host-access (<all_urls>) revocation event."
+  },
+  "toast_stopping_after_in_flight": {
+    "message": "現在のタブが終了した後に停止 - 飛行中のタブは正常に保存されます。",
+    "description": "Toast on user-initiated batch stop."
+  },
+  "toast_defuddle_low_content": {
+    "message": "フルページモードに切り替えた。",
+    "description": "Toast on Defuddle fallback to full-page extraction."
+  },
+  "toast_cloud_sync_acknowledged": {
+    "message": "クラウドシンク",
+    "description": "Toast on cloud-sync warning ack."
+  },
+  "ui_no_log_entries_yet": {
+    "message": "ログエントリーはまだない。",
+    "description": "Empty-state copy in debug log viewer."
+  },
+  "ui_no_vault_configured": {
+    "message": "金庫は設定されていない。",
+    "description": "Empty-state copy when no FSA vault is set."
+  },
+  "ui_obsidian_uri_helper_long_clip_clipboard": {
+    "message": "ダウンロードによる保存 - 確認",
+    "description": "Helper text shown when destination is forced to Download for long clips."
+  },
+  "ui_obsidian_vault_warning": {
+    "message": "このフォルダはObsidianの保管庫ではありません。",
+    "description": "Warning text when picked FSA folder is not an Obsidian vault."
+  },
+  "ui_multi_tab_batch": {
+    "message": "全サイトへのアクセス（高度なキャプチャ）",
+    "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
+  },
+  "ui_tab_clip": {
+    "message": "クリップ",
+    "description": "Popup TabsTrigger label for the Clip tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_edit": {
+    "message": "編集",
+    "description": "Popup TabsTrigger label/aria for the Edit tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_settings": {
+    "message": "設定",
+    "description": "Popup TabsTrigger label for the Settings tab (entrypoints/popup/App.tsx). Distinct from `ui_settings` to allow translators a shorter form for tab strips."
+  },
+  "ui_opening_settings": {
+    "message": "設定を開く...",
+    "description": "Popup transient TabsContent body shown while window.close() dispatches (entrypoints/popup/App.tsx)."
+  },
+  "ui_status_extracting": {
+    "message": "抽出...",
+    "description": "Popup status line during page extraction (entrypoints/popup/components/StatusLine.tsx)."
+  },
+  "ui_status_converting": {
+    "message": "変換...",
+    "description": "Popup status line during HTML→Markdown conversion (StatusLine.tsx)."
+  },
+  "ui_status_saving": {
+    "message": "節約...",
+    "description": "Popup status line during save dispatch (StatusLine.tsx)."
+  },
+  "ui_status_clipping_ellipsis": {
+    "message": "クリッピング...",
+    "description": "Batch row status while a tab is being clipped (entrypoints/batch/App.tsx). Distinct from `ui_status_clipping` (Phase 1 status badge — no ellipsis)."
+  },
+  "ui_status_validating": {
+    "message": "検証...",
+    "description": "Status badge while a token / form value is validating (Destinations.tsx, similar)."
+  },
+  "ui_status_downloading_images": {
+    "message": "画像のダウンロード：$1 / $2…",
+    "description": "Popup status line during image-fetch phase (StatusLine.tsx). $1=current, $2=total.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "ui_status_rendering": {
+    "message": "(レンダリング...)",
+    "description": "Inline preview indicator while TemplateEditor renders the live preview (TemplateEditor.tsx)."
+  },
+  "ui_token_count_empty": {
+    "message": "- トークン",
+    "description": "TokenFooter empty-state copy before first clip (entrypoints/popup/components/TokenFooter.tsx). Em-dash is U+2014."
+  },
+  "ui_token_count_estimate": {
+    "message": "～$1トークン",
+    "description": "TokenFooter estimate format after a clip (TokenFooter.tsx). $1 is the locale-formatted token count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1,200"
+      }
+    }
+  },
+  "ui_path_chip_vault_aria": {
+    "message": "Vault：$1",
+    "description": "PathChip aria-label format (entrypoints/popup/components/PathChip.tsx). $1 is the vault folder name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_change_folder_ellipsis": {
+    "message": "フォルダを変更...",
+    "description": "PathChip / DestinationRow dropdown item to re-trigger the FSA picker (PathChip.tsx)."
+  },
+  "ui_change_folder": {
+    "message": "フォルダを変更する",
+    "description": "Settings → Destinations button label without ellipsis (Destinations.tsx)."
+  },
+  "ui_clear": {
+    "message": "クリア",
+    "description": "Generic Clear action label (PathChip dropdown destructive item; Destinations clear button)."
+  },
+  "ui_cloud_sync_alert_title": {
+    "message": "このフォルダは、$1 にあります。",
+    "description": "CloudSyncAlert dialog title (entrypoints/popup/components/CloudSyncAlert.tsx). $1 is the cloud-sync service name.",
+    "placeholders": {
+      "service": {
+        "content": "$1",
+        "example": "iCloud Drive"
+      }
+    }
+  },
+  "ui_cloud_sync_alert_body": {
+    "message": "同期の衝突は、ノートを書いている途中で破損する可能性があります。",
+    "description": "CloudSyncAlert dialog body (CloudSyncAlert.tsx)."
+  },
+  "ui_cloud_sync_alert_body_long": {
+    "message": "同期の衝突は、ノートを書いている途中で破損する可能性があります。次のプローブに進みます。",
+    "description": "Settings → Destinations cloud-sync long-form alert body (Destinations.tsx)."
+  },
+  "ui_pick_different_folder": {
+    "message": "別のフォルダを選ぶ",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — re-pick the FSA folder."
+  },
+  "ui_use_it_anyway": {
+    "message": "とにかく使う",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — proceed with the chosen folder."
+  },
+  "ui_obsidian_vault_warning_body": {
+    "message": "ここにファイルを保存することはできますが、「Obsidianで開く」では開くことができません。Obsidianの保存先を使用するには、代わりにObsidianの保管庫フォルダを選んでください。",
+    "description": "ObsidianBridgeAlert body explaining the vault mismatch (ObsidianBridgeAlert.tsx, Destinations.tsx)."
+  },
+  "ui_save_to_vault_tooltip": {
+    "message": "Vaultに保存 — $1",
+    "description": "DestinationRow vault button tooltip when configured (entrypoints/popup/components/DestinationRow.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_save_to_vault": {
+    "message": "保管庫に保存",
+    "description": "DestinationRow vault button aria-label when configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder_tooltip": {
+    "message": "保管庫フォルダを選択...",
+    "description": "DestinationRow vault button tooltip when not configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder": {
+    "message": "保管庫フォルダを選択",
+    "description": "DestinationRow vault button aria-label when not configured (DestinationRow.tsx)."
+  },
+  "ui_image_mode_skip": {
+    "message": "画像をスキップする",
+    "description": "ImageModeControl segment label — skip image fetching (entrypoints/popup/components/ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference": {
+    "message": "参考URL",
+    "description": "ImageModeControl segment label — keep image references as URLs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference_default": {
+    "message": "参照URL（デフォルト）",
+    "description": "ImageModeControl segment tooltip text for the default mode (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64": {
+    "message": "インラインbase64",
+    "description": "ImageModeControl segment label — inline images as base64 data URIs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64_tooltip": {
+    "message": "インラインbase64（各200KB以下）",
+    "description": "ImageModeControl segment tooltip explaining base64 size cap (ImageModeControl.tsx)."
+  },
+  "ui_frontmatter_section_header": {
+    "message": "$1 フロントマター（YAML、$2キー）",
+    "description": "FrontmatterSection collapsible header (entrypoints/popup/components/FrontmatterSection.tsx). $1=▸/▾ disclosure arrow, $2=key count.",
+    "placeholders": {
+      "arrow": {
+        "content": "$1",
+        "example": "▾"
+      },
+      "count": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "ui_include_frontmatter_this_session_aria": {
+    "message": "このセッションでフロントマターを含める",
+    "description": "FrontmatterSection toggle aria-label (FrontmatterSection.tsx). Distinct from `ui_include_frontmatter_this_session` (visible label has parens)."
+  },
+  "error_invalid_yaml_at_line": {
+    "message": "$1 行目で無効な YAML が検出されました: $2",
+    "description": "FrontmatterSection inline YAML parse-error (FrontmatterSection.tsx). $1=line number, $2=parser reason.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "missing colon"
+      }
+    }
+  },
+  "error_paste_token_to_continue": {
+    "message": "トークンを貼り付けて続行する",
+    "description": "GistPatPrompt + Destinations inline error when token field is empty (GistPatPrompt.tsx, Destinations.tsx)."
+  },
+  "ui_remember_pat_visible_label": {
+    "message": "このコンピュータに記憶させる（あまり安全ではない）",
+    "description": "GistPatPrompt visible label for the Remember toggle (GistPatPrompt.tsx). Distinct from `ui_remember_on_this_computer` (aria-label, no parens)."
+  },
+  "ui_remember_pat_local_storage": {
+    "message": "このPATをローカル・ストレージで覚えておく",
+    "description": "Settings → Destinations remember-token toggle label (Destinations.tsx)."
+  },
+  "ui_pat_helper_off_by_default": {
+    "message": "デフォルトではオフです。オンの場合、トークンはブラウザの再起動に耐えますが、ディスクにクリアテキストで保存されます。オフにすると、保存されたコピーは直ちに消去されます。",
+    "description": "Destinations Remember-PAT helper text (Destinations.tsx)."
+  },
+  "ui_sign_in": {
+    "message": "ログイン",
+    "description": "GistPatPrompt submit button label (GistPatPrompt.tsx)."
+  },
+  "ui_sign_out": {
+    "message": "サインアウト",
+    "description": "Settings → Destinations sign-out action (Destinations.tsx)."
+  },
+  "ui_get_a_token_link": {
+    "message": "トークンを取得する",
+    "description": "GistPatPrompt link to GitHub PAT creation (GistPatPrompt.tsx, Destinations.tsx). Arrow is U+2192."
+  },
+  "ui_add_token": {
+    "message": "トークンの追加",
+    "description": "Settings → Destinations action to add a new GitHub PAT (Destinations.tsx)."
+  },
+  "ui_update_token": {
+    "message": "更新トークン",
+    "description": "Settings → Destinations action to replace an existing PAT (Destinations.tsx)."
+  },
+  "ui_no_token_saved_helper": {
+    "message": "トークンが保存されていません。GitHub パーソナルアクセストークン (classic) を gist スコープに入力して、この送信先を有効にします。",
+    "description": "Settings → Destinations Gist-section helper when no PAT is configured (Destinations.tsx)."
+  },
+  "ui_loading_editor": {
+    "message": "エディターの読み込み中...",
+    "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
+  },
+  "ui_re_save_to_vault": {
+    "message": "ボールトに再保存",
+    "description": "EditTab Re-save button label (entrypoints/popup/components/EditTab.tsx)."
+  },
+  "ui_re_copy": {
+    "message": "再コピー",
+    "description": "EditTab Re-copy button label (EditTab.tsx)."
+  },
+  "ui_re_open_in_obsidian": {
+    "message": "オブシディアンで再オープン",
+    "description": "EditTab Re-open button label (EditTab.tsx). Distinct from `toast_re_opened_in_obsidian` (toast text — past tense)."
+  },
+  "ui_save_new_copy": {
+    "message": "新しいコピーを保存する",
+    "description": "EditTab Save-new-copy button label (EditTab.tsx)."
+  },
+  "toast_re_saved_as": {
+    "message": "「$1」として再保存",
+    "description": "EditTab toast on successful Re-save (EditTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_re_save_failed": {
+    "message": "再保存に失敗",
+    "description": "EditTab toast on Re-save error (EditTab.tsx)."
+  },
+  "toast_copy_failed": {
+    "message": "コピー失敗",
+    "description": "EditTab toast on Re-copy error (EditTab.tsx)."
+  },
+  "toast_download_failed": {
+    "message": "ダウンロード失敗",
+    "description": "EditTab + ClipTab toast on Download-as-md error (EditTab.tsx, ClipTab.tsx)."
+  },
+  "toast_obsidian_open_failed": {
+    "message": "黒曜石のオープンに失敗",
+    "description": "EditTab toast on Re-open-in-Obsidian error (EditTab.tsx)."
+  },
+  "toast_saved_new_copy": {
+    "message": "新しいコピーを保存しました $1",
+    "description": "EditTab toast on Save-new-copy success (EditTab.tsx). $1 = ' as <filename>.md' OR empty when filename absent.",
+    "placeholders": {
+      "filename_suffix": {
+        "content": "$1",
+        "example": " as note.md"
+      }
+    }
+  },
+  "error_no_active_tab": {
+    "message": "アクティブなタブがない",
+    "description": "ClipTab inline error when chrome.tabs.query returns no active tab (entrypoints/popup/components/ClipTab.tsx)."
+  },
+  "error_capture_returned_no_response": {
+    "message": "キャプチャから応答なし",
+    "description": "ClipTab inline error when content-script CLIP_TAB returns nothing (ClipTab.tsx)."
+  },
+  "error_sw_returned_no_response": {
+    "message": "SWは応答なし",
+    "description": "ClipTab inline error when SW message round-trip is empty (ClipTab.tsx)."
+  },
+  "error_unknown": {
+    "message": "不明なエラー",
+    "description": "ClipTab generic fallback for missing error message (ClipTab.tsx)."
+  },
+  "toast_couldnt_clip_this_page": {
+    "message": "このページをクリップできませんでした",
+    "description": "ClipTab error toast title (ClipTab.tsx)."
+  },
+  "toast_action_copy_debug_log": {
+    "message": "デバッグログをコピーする",
+    "description": "ClipTab error toast action label — copies the debug log to clipboard (ClipTab.tsx)."
+  },
+  "toast_could_not_open_folder_picker": {
+    "message": "フォルダピッカーを開けません：$1",
+    "description": "ClipTab + batch toast on FSA picker failure (ClipTab.tsx, batch/App.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "toast_image_cap_exceeded": {
+    "message": "$1 / $2 の画像を保存しました — ページが $3 -image の制限を超えました",
+    "description": "ClipTab success toast when image-cap warning fires (ClipTab.tsx). $1=saved, $2=requested, $3=cap.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "10"
+      },
+      "requested": {
+        "content": "$2",
+        "example": "12"
+      },
+      "cap": {
+        "content": "$3",
+        "example": "10"
+      }
+    }
+  },
+  "toast_images_kept_as_urls": {
+    "message": "保存済み — $1 の画像（$2）をURLとして保存しました",
+    "description": "ClipTab success toast when some images fell back to reference URLs (ClipTab.tsx). $1=kept, $2=total.",
+    "placeholders": {
+      "kept": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "toast_saved_to_vault_format": {
+    "message": "$1 / $2 に保存されました",
+    "description": "ClipTab vault-save success toast (ClipTab.tsx). $1=vault folder name, $2=filename.",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "MyVault"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_saved_as_filename": {
+    "message": "「$1」として保存",
+    "description": "ClipTab download-save success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_couldnt_save_file": {
+    "message": "ファイルを保存できませんでした",
+    "description": "ClipTab download-save error toast (ClipTab.tsx)."
+  },
+  "toast_vault_access_lost_mid_save": {
+    "message": "保管庫へのアクセスが保存の途中で失われました。",
+    "description": "ClipTab toast when FSA permission is lost during save (ClipTab.tsx)."
+  },
+  "toast_opened_in_obsidian_format": {
+    "message": "Obsidianで公開 — $1",
+    "description": "ClipTab Obsidian-open success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_action_learn_about_advanced_uri": {
+    "message": "アドバンスドURIについて",
+    "description": "ClipTab long-clip-clipboard toast action label (ClipTab.tsx)."
+  },
+  "toast_action_open": {
+    "message": "オープン",
+    "description": "Generic toast action label — open the just-created resource (e.g. Gist) (ClipTab.tsx)."
+  },
+  "toast_github_rate_limit_with_retry": {
+    "message": "GitHubのレート制限に達しました。約$1秒後に再試行してください",
+    "description": "ClipTab toast on Gist rate-limit with Retry-After (ClipTab.tsx). $1=seconds.",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "60"
+      }
+    }
+  },
+  "toast_github_rate_limit_no_retry": {
+    "message": "GitHub レートの上限に達しました。",
+    "description": "ClipTab toast on Gist rate-limit without Retry-After (ClipTab.tsx)."
+  },
+  "toast_action_open_privacy": {
+    "message": "オープン・プライバシー",
+    "description": "ClipTab toast action label — opens Settings → Privacy (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_clip_selected_tabs": {
+    "message": "選択したタブをクリップする",
+    "description": "ClipTab dropdown item — clip only highlighted tabs (ClipTab.tsx)."
+  },
+  "ui_enable_in_settings_privacy": {
+    "message": "設定 → プライバシー で有効にする",
+    "description": "ClipTab inline disabled-state hint when batch lacks all-urls permission (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_confirm_switching_templates_will_discard_yaml": {
+    "message": "テンプレートを切り替えると、編集したYAMLは破棄されます。",
+    "description": "ClipTab window.confirm() prompt when changing templates with unsaved YAML edits (ClipTab.tsx)."
+  },
+  "ui_badge_built_in": {
+    "message": "内蔵",
+    "description": "Badge label for built-in templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_badge_user": {
+    "message": "ユーザー",
+    "description": "Badge label for user-authored templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_extraction_mode_auto": {
+    "message": "オート",
+    "description": "ClipTab + Settings → General extraction-mode segment label (ClipTab.tsx, General.tsx). Distinct from `ui_image_mode_auto` and `ui_template_auto_pick` — translators may localize differently per context."
+  },
+  "ui_anonymous_error_reports": {
+    "message": "匿名でエラーレポートを送信（オプトイン・セントリー）",
+    "description": "Settings → Privacy Switch label (entrypoints/options/sections/Privacy.tsx)."
+  },
+  "ui_anonymous_error_reports_helper": {
+    "message": "デフォルトではオフ。有効にすると、クラッシュレポートにはエラースタックとエクステンションバージョンのみが含まれ、ページコンテンツ、URL、ユーザーが作成したテキストは含まれません。",
+    "description": "Settings → Privacy helper text under the Sentry switch (Privacy.tsx). LEGAL-adjacent — verbatim per RESEARCH §3.1."
+  },
+  "ui_check_for_updates_disabled_v1": {
+    "message": "アップデートのチェック（v1では無効）",
+    "description": "Settings → Privacy visible Switch label (Privacy.tsx). Distinct from `ui_check_for_updates_disabled` (aria-label without ' in v1')."
+  },
+  "ui_chrome_auto_updates_helper": {
+    "message": "Chromeは拡張機能を自動更新します。v1にはリモート通話インフラがありません（PRIV-02 - リモート通話ポリシーがありません）。",
+    "description": "Settings → Privacy helper text under the disabled-update switch (Privacy.tsx)."
+  },
+  "ui_status_label": {
+    "message": "ステータス",
+    "description": "Settings → Privacy multi-tab batch status row label prefix (Privacy.tsx)."
+  },
+  "ui_status_granted": {
+    "message": "✓付与",
+    "description": "Settings → Privacy multi-tab status when permission is granted (Privacy.tsx)."
+  },
+  "ui_status_not_granted": {
+    "message": "付与されない",
+    "description": "Settings → Privacy multi-tab status when permission is not granted (Privacy.tsx)."
+  },
+  "ui_action_revoke": {
+    "message": "取り消す",
+    "description": "Settings → Privacy revoke-permission button (Privacy.tsx)."
+  },
+  "ui_action_grant": {
+    "message": "グラント",
+    "description": "Settings → Privacy grant-permission button (Privacy.tsx)."
+  },
+  "ui_multi_tab_capture_rationale": {
+    "message": "動的ページやシングルページアプリの高度なキャプチャには、Chromeの「すべてのWebサイトでデータを読み取る」パーミッションが必要です。既定ではオフで、なくても表示中のページのクリッピングは引き続き機能します。",
+    "description": "Settings → Privacy <all_urls> host-access rationale (Privacy.tsx). LEGAL-adjacent."
+  },
+  "ui_clear_history_helper": {
+    "message": "各ボタンは1つの保存領域をクリアします。これらのアクションはいずれもテンプレートやサイトルールには触れません。完全な消去には、Advancedセクションの「デフォルトにリセット」を使用してください。",
+    "description": "Settings → Privacy clear-history helper paragraph (Privacy.tsx). NOTE: source has &rsquo; / &ldquo; / &rdquo; HTML entities; this catalog stores decoded forms ('/\")."
+  },
+  "ui_clear_fsa_vault_row": {
+    "message": "クリアFSAボールトロー",
+    "description": "Settings → Privacy clear-vault button (Privacy.tsx)."
+  },
+  "ui_clear_last_used_destinations_modes": {
+    "message": "最後に使用した目的地とモードを消去",
+    "description": "Settings → Privacy clear-destinations button (Privacy.tsx)."
+  },
+  "ui_clear_template_auto_pick_cache": {
+    "message": "テンプレート自動ピックキャッシュのクリア",
+    "description": "Settings → Privacy clear-cache button (Privacy.tsx)."
+  },
+  "ui_clear_debug_logs": {
+    "message": "デバッグ・ログを消去する",
+    "description": "Settings → Privacy clear-logs button (Privacy.tsx)."
+  },
+  "toast_failed_to_clear_vault": {
+    "message": "Vaultのクリアに失敗しました：$1",
+    "description": "Settings → Privacy clear-vault error toast (Privacy.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "toast_last_used_preferences_cleared": {
+    "message": "最後に使用した設定がクリアされました（$1のオリジン）",
+    "description": "Settings → Privacy clear-destinations success toast (Privacy.tsx). $1=number of origins cleared.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "toast_generic_failure": {
+    "message": "失敗：$1",
+    "description": "Generic operation-failed toast (Destinations.tsx, Privacy.tsx, batch/App.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "unknown error"
+      }
+    }
+  },
+  "ui_theme_system": {
+    "message": "システム",
+    "description": "Settings → General theme RadioGroup option (entrypoints/options/sections/General.tsx)."
+  },
+  "ui_theme_light": {
+    "message": "ライト",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_theme_dark": {
+    "message": "暗い",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_default_destination_label": {
+    "message": "デフォルトの目的地",
+    "description": "Settings → General default-destination Select label (General.tsx)."
+  },
+  "ui_default_destination_helper": {
+    "message": "デフォルトクリップをトリガーしたら、ここに保存します。",
+    "description": "Settings → General default-destination helper text (General.tsx)."
+  },
+  "ui_default_template_label": {
+    "message": "デフォルトテンプレート",
+    "description": "Settings → General default-template Select label (General.tsx)."
+  },
+  "ui_default_template_helper": {
+    "message": "サイト・ルールやオート・ピックがマッチしない場合に使用される。Plan-07はここにユーザーテンプレートを追加します。",
+    "description": "Settings → General default-template helper text (General.tsx)."
+  },
+  "ui_default_note_name_format": {
+    "message": "デフォルトのノート名フォーマット",
+    "description": "Settings → General default-note-name-format Input label (General.tsx)."
+  },
+  "ui_include_frontmatter_by_default": {
+    "message": "デフォルトでフロントマターを含める",
+    "description": "Settings → General Switch label (General.tsx)."
+  },
+  "ui_include_frontmatter_helper": {
+    "message": "オンにすると、新しいクリップに YAML frontmatter ブロックが自動的に含まれます。ポップアップでクリップごとに切り替えることもできます。",
+    "description": "Settings → General include-frontmatter helper text (General.tsx)."
+  },
+  "ui_loading_shortcuts": {
+    "message": "ショートカットの読み込み...",
+    "description": "Settings → Shortcuts loading placeholder (entrypoints/options/sections/Shortcuts.tsx)."
+  },
+  "ui_no_binding": {
+    "message": "バインディングなし",
+    "description": "Settings → Shortcuts row text when no key is bound (Shortcuts.tsx)."
+  },
+  "ui_rebind_in_chrome": {
+    "message": "クロームでリバインド",
+    "description": "Settings → Shortcuts row button (Shortcuts.tsx)."
+  },
+  "ui_shortcuts_helper": {
+    "message": "Chromeはショートカットの再バインドを自身の設定ページで行う必要があります。どの行でも「Chromeで再バインド」をクリックして開いてください。変更はすぐに反映され、拡張機能の再起動は必要ありません。",
+    "description": "Settings → Shortcuts helper paragraph (Shortcuts.tsx)."
+  },
+  "ui_action_save": {
+    "message": "セーブ",
+    "description": "Generic Save button label (TemplateEditor.tsx, SiteRuleEditor.tsx)."
+  },
+  "ui_action_cancel": {
+    "message": "キャンセル",
+    "description": "Generic Cancel button label (Advanced.tsx, Destinations.tsx, Templates.tsx)."
+  },
+  "ui_action_delete": {
+    "message": "削除",
+    "description": "Generic Delete button label (SiteRules.tsx, Templates.tsx)."
+  },
+  "ui_action_export": {
+    "message": "輸出",
+    "description": "Generic Export button label (Templates.tsx)."
+  },
+  "ui_action_import": {
+    "message": "輸入",
+    "description": "Generic Import button label (Templates.tsx)."
+  },
+  "ui_action_remove": {
+    "message": "削除",
+    "description": "Generic Remove button label (SiteRuleEditor.tsx)."
+  },
+  "ui_action_refresh": {
+    "message": "リフレッシュ",
+    "description": "Settings → Advanced refresh button (Advanced.tsx)."
+  },
+  "ui_back_to_templates": {
+    "message": "← テンプレートに戻る",
+    "description": "Settings → Templates editor breadcrumb (TemplateEditor.tsx). Arrow is U+2190."
+  },
+  "ui_back_to_site_rules": {
+    "message": "← サイトのルールに戻る",
+    "description": "Settings → Site Rules editor breadcrumb (SiteRuleEditor.tsx). Arrow is U+2190."
+  },
+  "ui_save_as_user_template": {
+    "message": "ユーザーテンプレートとして保存",
+    "description": "TemplateEditor save action when editing a built-in (TemplateEditor.tsx)."
+  },
+  "ui_save_as_new_user_template": {
+    "message": "新規ユーザーテンプレートとして保存",
+    "description": "TemplateEditor clone action (TemplateEditor.tsx)."
+  },
+  "ui_save_as_custom_rule": {
+    "message": "カスタムルールとして保存",
+    "description": "SiteRuleEditor save action when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_save_as_new_custom_rule": {
+    "message": "新しいカスタムルールとして保存する",
+    "description": "SiteRuleEditor clone action (SiteRuleEditor.tsx)."
+  },
+  "ui_test_on_current_tab": {
+    "message": "現在のタブでのテスト",
+    "description": "SiteRuleEditor test-rule button (SiteRuleEditor.tsx)."
+  },
+  "ui_pick_on_tab": {
+    "message": "タブを選ぶ",
+    "description": "SiteRuleEditor pick-selector-on-page button (SiteRuleEditor.tsx)."
+  },
+  "ui_url_pattern_glob_label": {
+    "message": "URLパターン（Chromeのマッチパターングロブ）",
+    "description": "SiteRuleEditor URL-pattern Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_content_selector_label": {
+    "message": "コンテンツ・セレクター",
+    "description": "SiteRuleEditor content-selector Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_when_set_defuddle_helper": {
+    "message": "設定すると、Defuddle は抽出をこの要素にスコープします。Defuddle が自動的に選択するようにするには、空のままにします。",
+    "description": "SiteRuleEditor content-selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_no_remove_selectors_helper": {
+    "message": "セレクタを削除しない。抽出前に除去すべき要素（広告枠やサイドバーなど）を追加する。",
+    "description": "SiteRuleEditor empty-state for remove-selectors (SiteRuleEditor.tsx)."
+  },
+  "ui_add_remove_selector": {
+    "message": "+ セレクタの追加と削除",
+    "description": "SiteRuleEditor add-remove-selector button (SiteRuleEditor.tsx)."
+  },
+  "ui_template_binding_label": {
+    "message": "テンプレート・バインディング",
+    "description": "SiteRuleEditor template-binding selector label (SiteRuleEditor.tsx)."
+  },
+  "ui_built_in_rule_read_only": {
+    "message": "内蔵ルール - 読み取り専用。",
+    "description": "SiteRuleEditor banner when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_read_only_override_helper": {
+    "message": "読み取り専用。同じURLパターンのカスタムルールを追加して上書きするか、組み込みをクリックしてクローンします。",
+    "description": "SiteRules built-in card helper (SiteRules.tsx)."
+  },
+  "ui_rule_not_found": {
+    "message": "ルールが見つかりません。削除された可能性があります。",
+    "description": "SiteRuleEditor missing-rule message (SiteRuleEditor.tsx)."
+  },
+  "ui_template_not_found": {
+    "message": "テンプレートが見つかりません。削除された可能性があります。",
+    "description": "TemplateEditor missing-template message (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_read_only": {
+    "message": "内蔵テンプレートは読み取り専用です。",
+    "description": "TemplateEditor read-only banner (TemplateEditor.tsx)."
+  },
+  "ui_sample_article_title": {
+    "message": "記事のタイトル例",
+    "description": "TemplateEditor preview-fixture title (TemplateEditor.tsx)."
+  },
+  "ui_sample_description_for_preview": {
+    "message": "プレビュー用のサンプル説明。",
+    "description": "TemplateEditor preview-fixture description (TemplateEditor.tsx)."
+  },
+  "ui_preview_uses_last_clipped_helper": {
+    "message": "プレビューは最後に切り取ったページがあればそれを使い、なければフィクスチャを使う。",
+    "description": "TemplateEditor preview helper (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_ship_helper": {
+    "message": "ビルトインテンプレートはクリッパーに同梱され、URLパターンがマッチすると自動的に適用されます。ユーザーテンプレートはビルトインテンプレートよりも優先されます。",
+    "description": "Templates section helper paragraph (Templates.tsx)."
+  },
+  "ui_site_rules_helper": {
+    "message": "サイト・ルールは、サイトごとの抽出（Defuddle）とオプションのテンプレート・バインディングをピン留めします。ユーザー・ルールはビルトインよりも優先されます。同じ URL パターンでは、最も固有なグロブが優先され、次に最も最近編集されたものが優先されます。",
+    "description": "Site Rules section helper paragraph (SiteRules.tsx)."
+  },
+  "ui_dialog_delete_user_template": {
+    "message": "ユーザーテンプレート「$1」を削除しますか？",
+    "description": "Templates section confirm() prompt (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "ui_dialog_delete_custom_rule": {
+    "message": "「$1」のカスタムルールを削除しますか？",
+    "description": "SiteRules confirm() prompt (SiteRules.tsx). $1=URL pattern.",
+    "placeholders": {
+      "pattern": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "toast_imported_format": {
+    "message": "輸入版『$1』",
+    "description": "Templates import success toast (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "toast_imported_with_unsupported": {
+    "message": "インポートされた「$1」 — $2 の未サポート機能は空に解決されます",
+    "description": "Templates import-with-unsupported toast (Templates.tsx). $1=name, $2=unsupported count.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "toast_import_failed": {
+    "message": "インポートに失敗しました：$1",
+    "description": "Templates import error toast (Templates.tsx). $1=parser/validator reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_template": {
+    "message": "無効なテンプレート: $1",
+    "description": "TemplateEditor save-validation error (TemplateEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_rule": {
+    "message": "無効なルール：$1",
+    "description": "SiteRuleEditor save-validation error (SiteRuleEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "URL pattern must contain ://"
+      }
+    }
+  },
+  "toast_json_parse_error": {
+    "message": "JSONの解析エラー：$1",
+    "description": "TemplateEditor JSON-mode parse error (TemplateEditor.tsx). $1=parser message.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "Unexpected token } in JSON at position 42"
+      }
+    }
+  },
+  "toast_added_remove_selector": {
+    "message": "セレクタの削除機能を追加しました：$1",
+    "description": "SiteRuleEditor add-selector toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": ".ad-slot"
+      }
+    }
+  },
+  "toast_captured_content_selector": {
+    "message": "キャプチャされたコンテンツセレクター：$1",
+    "description": "SiteRuleEditor capture-on-tab success toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": "main > article"
+      }
+    }
+  },
+  "toast_picker_failed_format": {
+    "message": "ピッカーの処理に失敗しました：$1",
+    "description": "Settings → Destinations FSA picker error toast (Destinations.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "ui_picker_failed": {
+    "message": "ピッカー失敗",
+    "description": "SiteRuleEditor picker-failed inline label (SiteRuleEditor.tsx)."
+  },
+  "ui_switch_to_and_click_format": {
+    "message": "$1 に切り替えて、要素をクリックしてください（Esc キーでキャンセル）",
+    "description": "SiteRuleEditor pick-on-tab in-progress hint (SiteRuleEditor.tsx). $1=target tab URL.",
+    "placeholders": {
+      "tab": {
+        "content": "$1",
+        "example": "https://example.com"
+      }
+    }
+  },
+  "ui_notes_subfolder": {
+    "message": "ノートサブフォルダ",
+    "description": "Settings → Destinations notes-subfolder Input label (entrypoints/options/sections/Destinations.tsx)."
+  },
+  "ui_attachments_subfolder": {
+    "message": "添付ファイルのサブフォルダ",
+    "description": "Settings → Destinations attachments-subfolder Input label (Destinations.tsx)."
+  },
+  "ui_default_clippings_placeholder": {
+    "message": "デフォルト切り抜き",
+    "description": "Settings → Destinations notes-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_default_attachments_placeholder": {
+    "message": "デフォルト：添付ファイル",
+    "description": "Settings → Destinations attachments-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_obsidian_uri_threshold_chars": {
+    "message": "オブシディアンURIの閾値（文字数）",
+    "description": "Settings → Destinations Obsidian-URI threshold Input label (Destinations.tsx)."
+  },
+  "ui_clear_fsa_vault_row_confirm": {
+    "message": "FSAボールトの行をクリアしますか？フォルダを選択し直す必要があります。",
+    "description": "Settings → Destinations clear-vault confirm() prompt (Destinations.tsx)."
+  },
+  "toast_vault_set_to": {
+    "message": "Vaultの設定を「$1」に変更",
+    "description": "Settings → Destinations vault-pick success toast (Destinations.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_vault_folder_set": {
+    "message": "Vaultフォルダセット：$1",
+    "description": "Batch FSA pick success toast (batch/App.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_failed_to_persist": {
+    "message": "保存に失敗しました：$1",
+    "description": "Settings → Destinations IDB write error toast (Destinations.tsx). $1=DB error.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "QuotaExceededError"
+      }
+    }
+  },
+  "error_invalid_character_in_segment": {
+    "message": "セグメント「$1」に無効な文字が含まれています",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx). $1=offending segment.",
+    "placeholders": {
+      "segment": {
+        "content": "$1",
+        "example": "foo:bar"
+      }
+    }
+  },
+  "error_path_may_not_contain_dotdot": {
+    "message": "パスには.",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "error_path_may_not_start_with_slash": {
+    "message": "パスは / で始まらない。",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "ui_concurrent_image_fetches_label": {
+    "message": "同時画像フェッチ",
+    "description": "Settings → Image Handling Input label (entrypoints/options/sections/ImageHandling.tsx)."
+  },
+  "ui_concurrent_image_fetches_helper": {
+    "message": "一度にダウンロードする画像の数（1〜8）。値を大きくすると、遅いサーバを圧迫する可能性があります。デフォルト：4。",
+    "description": "Settings → Image Handling concurrent-fetches helper (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_kb": {
+    "message": "インラインbase64サイズキャップ（KB）",
+    "description": "Settings → Image Handling Input label (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_helper": {
+    "message": "これより大きな画像は参照URLにフォールバックされます。デフォルト：200KB。",
+    "description": "Settings → Image Handling base64-cap helper (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page": {
+    "message": "ページあたりの画像の上限（100枚まで）",
+    "description": "Settings → Image Handling Switch label (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page_helper": {
+    "message": "有効にすると、100枚以上の画像を含むページでは、すべての画像を取得する代わりに警告が表示されます。(D-28)",
+    "description": "Settings → Image Handling cap-images helper (ImageHandling.tsx)."
+  },
+  "ui_advanced_reset_helper": {
+    "message": "すべての設定、テンプレート、サイトルール、データ保管庫の行、および履歴をクリアします。元に戻すことはできません。",
+    "description": "Settings → Advanced reset helper text (entrypoints/options/sections/Advanced.tsx)."
+  },
+  "ui_reset_keyword_token": {
+    "message": "リセット",
+    "description": "Settings → Advanced literal token user must type to confirm reset (Advanced.tsx). Translators MAY localize but the keyword the user types must match this string in the chosen locale; coordinate with locale team before changing."
+  },
+  "ui_reset_confirm_helper": {
+    "message": "(大文字）で確定します。これにより、すべてのクリッパーのストレージがクリアされ、FSA vault の行が削除され、デバッグログが消去されます。",
+    "description": "Settings → Advanced reset-dialog helper text (after the inline RESET token) (Advanced.tsx)."
+  },
+  "ui_action_reset_everything": {
+    "message": "すべてをリセットする",
+    "description": "Settings → Advanced reset-everything dialog action (Advanced.tsx)."
+  },
+  "toast_reset_failed": {
+    "message": "リセットに失敗しました：$1",
+    "description": "Settings → Advanced reset error toast (Advanced.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "ui_manifest_and_permissions": {
+    "message": "マニフェスト＆パーミッション",
+    "description": "Settings → Advanced section heading (Advanced.tsx)."
+  },
+  "ui_debug_logs_count": {
+    "message": "デバッグログ（$1）",
+    "description": "Settings → Advanced debug-log section heading with row count (Advanced.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "ui_debug_logs_helper": {
+    "message": "エントリーの上限は200（オーバーフロー時に最も古いエントリーは削除される）。内部のトースト・ハンドラによって記録される。",
+    "description": "Settings → Advanced debug-log helper text (Advanced.tsx)."
+  },
+  "ui_template_count_format": {
+    "message": "カスタム ($1)",
+    "description": "Site Rules custom-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_built_in_count_format": {
+    "message": "組み込み（$1）",
+    "description": "Site Rules built-in-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_template_pattern_format": {
+    "message": "テンプレート: $1",
+    "description": "SiteRules row template-binding indicator (SiteRules.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Article (built-in)"
+      }
+    }
+  },
+  "ui_batch_tab_format": {
+    "message": "タブ「$1」",
+    "description": "Batch row fallback label when tab title is unknown (entrypoints/batch/App.tsx). $1=tab number.",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_batch_tabs_queued_format": {
+    "message": "キューに登録されたタブ ($1)",
+    "description": "Batch tabs-queued section heading (batch/App.tsx). $1=queued count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_batch_failed_count_format": {
+    "message": "失敗しました ($1)",
+    "description": "Batch failed section heading (batch/App.tsx). $1=failed count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "ui_batch_skipped_no_content": {
+    "message": "スキップ（内容なし）",
+    "description": "Batch row label when Defuddle returns no content (batch/App.tsx)."
+  },
+  "ui_batch_skipped_restricted_page": {
+    "message": "スキップ（制限ページ）",
+    "description": "Batch row label when page is chrome:// / extension:// (batch/App.tsx)."
+  },
+  "ui_batch_stopped": {
+    "message": "バッチが停止した。",
+    "description": "Batch overall-status text after user stops the run (batch/App.tsx)."
+  },
+  "ui_batch_no_tabs_to_clip": {
+    "message": "このウィンドウにはクリップするタブがない。",
+    "description": "Batch empty-state copy (batch/App.tsx). Distinct from `toast_no_tabs_to_clip` (popup-driven toast wording)."
+  },
+  "ui_batch_pick_a_vault_folder": {
+    "message": "これらのクリップを保存する保管庫フォルダを選ぶ",
+    "description": "Batch FSA-pick prompt (batch/App.tsx)."
+  },
+  "ui_batch_choose_where_helper": {
+    "message": "Clipperが$1ファイルを保存するディスク上の場所を選択してください。このフォルダは次回も記憶されます。",
+    "description": "Batch FSA-pick helper (batch/App.tsx). $1=tab count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_action_pick_folder": {
+    "message": "ピックフォルダー",
+    "description": "Batch pick-folder button without ellipsis (batch/App.tsx). Distinct from `ui_pick_folder` (Phase 1 picker variant with ellipsis)."
+  },
+  "ui_action_use_download_instead": {
+    "message": "代わりにダウンロードを使用する",
+    "description": "Batch fallback action when FSA is unavailable (batch/App.tsx)."
+  },
+  "ui_action_stop_batch": {
+    "message": "バッチ停止",
+    "description": "Batch stop button (batch/App.tsx)."
+  },
+  "ui_action_copy_log": {
+    "message": "コピーログ",
+    "description": "Batch copy-log button (batch/App.tsx)."
+  },
+  "toast_batch_complete_format": {
+    "message": "バッチ処理完了：$1 は保存されました、$2 は失敗しました、$3 はスキップされました",
+    "description": "Batch finished toast (batch/App.tsx). $1=saved, $2=failed, $3=skipped.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "3"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      },
+      "skipped": {
+        "content": "$3",
+        "example": "1"
+      }
+    }
+  },
+  "ui_batch_saving_via_download_helper": {
+    "message": "ダウンロードで保存する - Chromeのプロンプトが表示されたら、「複数のダウンロードを許可する」を確認します。",
+    "description": "Batch Download-fallback helper (batch/App.tsx)."
+  },
+  "ui_glob_label": {
+    "message": "グローブ",
+    "description": "SiteRuleEditor URL-pattern hint label (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_defuddle": {
+    "message": "デファドル",
+    "description": "SiteRuleEditor extractor selector option (SiteRuleEditor.tsx). v1 ships only Defuddle."
+  },
+  "ui_extractor_only_option_in_v1": {
+    "message": "(v1のオプションのみ）",
+    "description": "SiteRuleEditor extractor selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_auto_marker": {
+    "message": "(自動)",
+    "description": "SiteRules row marker for auto-detected extraction (SiteRules.tsx)."
+  },
+  "ui_field_pat_masked_format": {
+    "message": "gh_····$1",
+    "description": "Settings → Destinations PAT masked-display format (Destinations.tsx). $1=last 4 chars of token.",
+    "placeholders": {
+      "last4": {
+        "content": "$1",
+        "example": "abcd"
+      }
+    }
+  },
+  "ui_template_image_mode_label": {
+    "message": "イメージモード",
+    "description": "Settings → Image Handling fallback-mode internal label rendered in helper text (ImageHandling.tsx). User-visible because it appears verbatim in the helper paragraph; matches the JSON field name to disambiguate."
+  },
+  "ui_template_image_mode_fallback_helper": {
+    "message": "を省略したテンプレートのフォールバック",
+    "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  }
+}

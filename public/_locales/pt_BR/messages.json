@@ -1,0 +1,1630 @@
+{
+  "appName": {
+    "message": "Markdown Web Clipper — Salvar páginas no Obsidian",
+    "description": "Extension display name (D-01). 45 chars; em-dash is U+2014. Comfortably under the 75-char per-locale CWS limit."
+  },
+  "appDesc": {
+    "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
+    "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
+  },
+  "ui_pro": {
+    "message": "Profissional",
+    "description": "Settings sidebar slot 0 label (UI-SPEC line 120)."
+  },
+  "ui_advanced": {
+    "message": "Avançado",
+    "description": "Settings sidebar section label."
+  },
+  "ui_general": {
+    "message": "Geral",
+    "description": "Settings sidebar section label."
+  },
+  "ui_destinations": {
+    "message": "Destinos",
+    "description": "Settings sidebar section label."
+  },
+  "ui_image_handling": {
+    "message": "Manuseio de imagens",
+    "description": "Settings sidebar section label."
+  },
+  "ui_privacy": {
+    "message": "Privacidade",
+    "description": "Settings sidebar section label."
+  },
+  "ui_shortcuts": {
+    "message": "Atalhos",
+    "description": "Settings sidebar section label."
+  },
+  "ui_site_rules": {
+    "message": "Regras do site",
+    "description": "Settings sidebar section label."
+  },
+  "ui_templates": {
+    "message": "Modelos",
+    "description": "Settings sidebar section label."
+  },
+  "ui_settings": {
+    "message": "Configurações",
+    "description": "Generic 'Settings' label."
+  },
+  "ui_settings_sections": {
+    "message": "Seções de configurações",
+    "description": "ARIA label for the Settings sidebar."
+  },
+  "ui_clipper_settings": {
+    "message": "Configurações do Clipper",
+    "description": "Options page heading."
+  },
+  "ui_clipper_batch": {
+    "message": "Clipper - Lote",
+    "description": "Batch entrypoint page title."
+  },
+  "ui_clip_all_tabs": {
+    "message": "Prenda todas as guias",
+    "description": "Popup batch button label."
+  },
+  "ui_more_clip_actions": {
+    "message": "Mais ações de clipe",
+    "description": "Popup overflow-menu button label."
+  },
+  "ui_destination": {
+    "message": "Destino",
+    "description": "Generic Destination label."
+  },
+  "ui_template": {
+    "message": "Modelo",
+    "description": "Generic Template label."
+  },
+  "ui_extractor": {
+    "message": "Extrator",
+    "description": "Generic Extractor label."
+  },
+  "ui_visibility": {
+    "message": "Visibilidade",
+    "description": "Gist visibility label."
+  },
+  "ui_theme": {
+    "message": "Tema",
+    "description": "Theme picker label."
+  },
+  "ui_default": {
+    "message": "Padrão",
+    "description": "Generic Default badge."
+  },
+  "ui_optional": {
+    "message": "(opcional)",
+    "description": "Inline form-label suffix for optional fields."
+  },
+  "ui_default_extraction_mode": {
+    "message": "Modo de extração padrão",
+    "description": "Settings → General label."
+  },
+  "ui_default_image_mode": {
+    "message": "Modo de imagem padrão",
+    "description": "Settings → Image Handling label."
+  },
+  "ui_image_mode_base64_inline": {
+    "message": "Base64 em linha",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto": {
+    "message": "Automotivo",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto_per_tab": {
+    "message": "Automático (por guia)",
+    "description": "Image mode option label."
+  },
+  "ui_full_page": {
+    "message": "Página inteira",
+    "description": "Extraction-mode option label."
+  },
+  "ui_article": {
+    "message": "Artigo",
+    "description": "Extraction-mode option label."
+  },
+  "ui_selection": {
+    "message": "Seleção",
+    "description": "Extraction-mode option label."
+  },
+  "ui_destination_obsidian_uri": {
+    "message": "URI da Obsidiana",
+    "description": "Destination option label."
+  },
+  "ui_destination_fsa_vault": {
+    "message": "Cofre da FSA",
+    "description": "Destination option label."
+  },
+  "ui_destination_download": {
+    "message": "Baixar",
+    "description": "Destination option label."
+  },
+  "ui_destination_copy": {
+    "message": "Cópia",
+    "description": "Destination option label."
+  },
+  "ui_template_article": {
+    "message": "Artigo (incorporado)",
+    "description": "Template picker option label."
+  },
+  "ui_template_arxiv": {
+    "message": "arXiv (incorporado)",
+    "description": "Template picker option label."
+  },
+  "ui_template_ai_chat": {
+    "message": "Bate-papo com IA (integrado)",
+    "description": "Template picker option label."
+  },
+  "ui_template_auto_pick": {
+    "message": "Auto (seleção automática de modelos)",
+    "description": "Template picker option label."
+  },
+  "ui_add_rule": {
+    "message": "+ Adicionar regra",
+    "description": "Site Rules add button."
+  },
+  "ui_edit_rule": {
+    "message": "Editar regra",
+    "description": "Site Rules edit button label."
+  },
+  "ui_add_template": {
+    "message": "+ Adicionar modelo",
+    "description": "Templates add button."
+  },
+  "ui_import_template": {
+    "message": "Importar modelo",
+    "description": "Templates import button label."
+  },
+  "ui_remove_selectors": {
+    "message": "Remover seletores",
+    "description": "Site Rules editor field label."
+  },
+  "ui_template_json": {
+    "message": "Modelo JSON",
+    "description": "Template editor field label."
+  },
+  "ui_yaml_frontmatter_editor": {
+    "message": "Editor de matéria frontal YAML",
+    "description": "ARIA label for YAML frontmatter CodeMirror editor."
+  },
+  "ui_toggle_frontmatter_section": {
+    "message": "Alternar seção de frontmatter",
+    "description": "ARIA label for frontmatter section toggle."
+  },
+  "ui_include_frontmatter_this_session": {
+    "message": "Incluir o frontmatter (esta sessão)",
+    "description": "Frontmatter inclusion toggle label."
+  },
+  "ui_live_preview": {
+    "message": "Visualização ao vivo",
+    "description": "Editor live-preview toggle label."
+  },
+  "ui_pick_folder": {
+    "message": "Escolha a pasta...",
+    "description": "FSA folder-picker button label."
+  },
+  "ui_open_in_obsidian": {
+    "message": "Aberto em Obsidian",
+    "description": "Action button label."
+  },
+  "ui_re_capture": {
+    "message": "Re-captura",
+    "description": "Re-capture button label."
+  },
+  "ui_copy_to_clipboard": {
+    "message": "Copiar para a área de transferência",
+    "description": "Copy-to-clipboard button label."
+  },
+  "ui_download_as_md": {
+    "message": "Baixar como .md",
+    "description": "Download .md button label."
+  },
+  "ui_clear_history": {
+    "message": "Limpar histórico",
+    "description": "Clear-history button label."
+  },
+  "ui_skip": {
+    "message": "Pular",
+    "description": "Generic Skip button label."
+  },
+  "ui_retry_failed": {
+    "message": "Falha na tentativa",
+    "description": "Batch retry-failed button label."
+  },
+  "ui_import_anyway": {
+    "message": "Importar de qualquer forma",
+    "description": "Template-import override button label."
+  },
+  "ui_remember_on_this_computer": {
+    "message": "Lembre-se, neste computador",
+    "description": "GitHub PAT remember-me checkbox label."
+  },
+  "ui_status_clipping": {
+    "message": "Clipping",
+    "description": "Status badge label."
+  },
+  "ui_status_queued": {
+    "message": "Em fila",
+    "description": "Status badge label."
+  },
+  "ui_status_saved": {
+    "message": "Salvo",
+    "description": "Status badge label."
+  },
+  "ui_status_failed": {
+    "message": "Falha",
+    "description": "Status badge label."
+  },
+  "ui_status_skipped": {
+    "message": "Ignorado",
+    "description": "Status badge label."
+  },
+  "ui_status_cancelled": {
+    "message": "Cancelado",
+    "description": "Status badge label."
+  },
+  "ui_status_signed_in": {
+    "message": "Assinado em",
+    "description": "GitHub Gist signed-in pill label."
+  },
+  "ui_status_loading": {
+    "message": "Carregando...",
+    "description": "Generic loading indicator label."
+  },
+  "ui_visibility_public": {
+    "message": "Público",
+    "description": "Gist visibility option."
+  },
+  "ui_visibility_secret": {
+    "message": "Secreto",
+    "description": "Gist visibility option."
+  },
+  "ui_field_page_title": {
+    "message": "Título da página",
+    "description": "Form field label."
+  },
+  "ui_field_reference_url": {
+    "message": "URL de referência",
+    "description": "Form field label."
+  },
+  "ui_field_github_pat": {
+    "message": "GitHub PAT",
+    "description": "Form field label."
+  },
+  "ui_field_pat_helper": {
+    "message": "Token de acesso pessoal (os últimos 4 caracteres são exibidos)",
+    "description": "Helper text under GitHub PAT input."
+  },
+  "ui_field_pat_placeholder": {
+    "message": "ghp_...",
+    "description": "Placeholder for GitHub PAT input."
+  },
+  "ui_reset_to_defaults": {
+    "message": "Redefinir para os padrões",
+    "description": "Settings reset button label."
+  },
+  "ui_reset_to_defaults_confirm_title": {
+    "message": "Redefinir para os padrões?",
+    "description": "Reset-to-defaults confirmation dialog title."
+  },
+  "ui_reset_to_defaults_pending": {
+    "message": "Redefinir para os padrões...",
+    "description": "Reset button label during pending state."
+  },
+  "ui_reset_token_label": {
+    "message": "Tipo RESET",
+    "description": "Reset confirmation prompt label."
+  },
+  "ui_reset_token_helper": {
+    "message": "Digite RESET (letras maiúsculas) para confirmar",
+    "description": "Reset confirmation helper text."
+  },
+  "ui_check_for_updates_disabled": {
+    "message": "Verificar se há atualizações (desativado)",
+    "description": "Disabled update-checker button label (manual updates ship via CWS)."
+  },
+  "toast_rule_deleted": {
+    "message": "Regra excluída",
+    "description": "Toast on Site Rule delete."
+  },
+  "toast_rule_saved": {
+    "message": "Regra salva",
+    "description": "Toast on Site Rule save."
+  },
+  "toast_rule_cloned": {
+    "message": "Clonado como regra personalizada",
+    "description": "Toast on Site Rule clone."
+  },
+  "toast_template_deleted": {
+    "message": "Gabarito excluído",
+    "description": "Toast on Template delete."
+  },
+  "toast_template_saved": {
+    "message": "Modelo salvo",
+    "description": "Toast on Template save."
+  },
+  "toast_template_cloned": {
+    "message": "Clonado como modelo de usuário",
+    "description": "Toast on Template clone."
+  },
+  "toast_template_file_too_large": {
+    "message": "O arquivo de modelo excede o limite de 1 MB",
+    "description": "Error toast on too-large template import."
+  },
+  "toast_template_built_in_readonly": {
+    "message": "Os modelos incorporados são somente de leitura - use Salvar como novo modelo de usuário",
+    "description": "Error toast on attempt to overwrite built-in template."
+  },
+  "toast_picker_cancelled": {
+    "message": "Cancelamento do selecionador",
+    "description": "Toast on FSA picker cancel."
+  },
+  "toast_vault_cleared": {
+    "message": "Cofre liberado",
+    "description": "Toast on vault disconnect."
+  },
+  "toast_vault_row_cleared": {
+    "message": "Linha do cofre liberada",
+    "description": "Toast on vault-row clear."
+  },
+  "toast_vault_re_selected": {
+    "message": "Selecionei novamente a pasta do cofre - salvo.",
+    "description": "Toast on vault re-pick after permission revocation."
+  },
+  "toast_obsidian_vault_detected": {
+    "message": "cofre de obsidiana detectado",
+    "description": "Toast on auto-detected Obsidian vault folder."
+  },
+  "toast_copied_to_clipboard": {
+    "message": "Copiado para a área de transferência",
+    "description": "Toast on copy-to-clipboard success."
+  },
+  "toast_re_copied_to_clipboard": {
+    "message": "Recopiado para a área de transferência",
+    "description": "Toast on re-copy success."
+  },
+  "toast_re_opened_in_obsidian": {
+    "message": "Reaberto em Obsidian",
+    "description": "Toast on re-open success."
+  },
+  "toast_re_captured": {
+    "message": "Capturado novamente",
+    "description": "Toast on re-capture success."
+  },
+  "toast_log_copied": {
+    "message": "Registro copiado para a área de transferência",
+    "description": "Toast on debug-log copy success."
+  },
+  "toast_log_copy_failed": {
+    "message": "Não foi possível copiar o registro para a área de transferência",
+    "description": "Error toast on debug-log copy failure."
+  },
+  "toast_debug_logs_cleared": {
+    "message": "Limpeza dos registros de depuração",
+    "description": "Toast on debug-log clear."
+  },
+  "toast_template_cache_cleared": {
+    "message": "Limpeza do cache de seleção automática de modelos",
+    "description": "Toast on template-auto-pick cache clear."
+  },
+  "toast_settings_reset": {
+    "message": "Todas as configurações do Clipper são redefinidas para os padrões",
+    "description": "Toast on full settings reset."
+  },
+  "toast_long_clip_clipboard_obsidian_uri": {
+    "message": "Clipe longo - copiado para a área de transferência. Abrir via URI avançado na Obsidian.",
+    "description": "Toast on long-clip clipboard fallback."
+  },
+  "toast_long_clip_saved_obsidian": {
+    "message": "Clipe longo - salvo no cofre e aberto na Obsidian.",
+    "description": "Toast on long-clip vault-save + Obsidian-open success."
+  },
+  "toast_vault_access_denied": {
+    "message": "Acesso ao cofre negado - clique em Salvar novamente para tentar de novo",
+    "description": "Toast on FSA permission-denied during save."
+  },
+  "toast_vault_not_configured": {
+    "message": "Cofre não configurado - selecione novamente a pasta na guia Clipe",
+    "description": "Toast on missing FSA vault configuration."
+  },
+  "toast_original_fsa_save_not_found": {
+    "message": "O salvamento original do FSA não foi encontrado - recoloque o clipe para reiniciar",
+    "description": "Toast on missing original-save reference."
+  },
+  "toast_no_tabs_to_clip": {
+    "message": "Não há guias para recortar na janela atual",
+    "description": "Toast on empty-tab-list batch attempt."
+  },
+  "toast_open_webpage_first": {
+    "message": "Abra uma página da Web em outra guia primeiro e, em seguida, tente escolher a guia novamente",
+    "description": "Toast on FSA pick attempt with no qualifying tab."
+  },
+  "toast_batch_stopped_revoked": {
+    "message": "O lote foi interrompido - o acesso a várias guias foi revogado.",
+    "description": "Toast on multi-tab access revocation during in-flight batch."
+  },
+  "toast_multi_tab_access_revoked": {
+    "message": "Acesso a todos os sites revogado",
+    "description": "Toast on host-access (<all_urls>) revocation event."
+  },
+  "toast_stopping_after_in_flight": {
+    "message": "Parar após o término das guias atuais - as guias em voo serão salvas normalmente.",
+    "description": "Toast on user-initiated batch stop."
+  },
+  "toast_defuddle_low_content": {
+    "message": "O Defuddle encontrou pouco conteúdo - alternando para o modo de página inteira.",
+    "description": "Toast on Defuddle fallback to full-page extraction."
+  },
+  "toast_cloud_sync_acknowledged": {
+    "message": "sincronização em nuvem reconhecida",
+    "description": "Toast on cloud-sync warning ack."
+  },
+  "ui_no_log_entries_yet": {
+    "message": "Ainda não há registros de log.",
+    "description": "Empty-state copy in debug log viewer."
+  },
+  "ui_no_vault_configured": {
+    "message": "Nenhum cofre configurado.",
+    "description": "Empty-state copy when no FSA vault is set."
+  },
+  "ui_obsidian_uri_helper_long_clip_clipboard": {
+    "message": "Salvar via download - confirmar",
+    "description": "Helper text shown when destination is forced to Download for long clips."
+  },
+  "ui_obsidian_vault_warning": {
+    "message": "Essa pasta não é um cofre da Obsidian.",
+    "description": "Warning text when picked FSA folder is not an Obsidian vault."
+  },
+  "ui_multi_tab_batch": {
+    "message": "Acesso a todos os sites (captura avançada)",
+    "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
+  },
+  "ui_tab_clip": {
+    "message": "Clipe",
+    "description": "Popup TabsTrigger label for the Clip tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_edit": {
+    "message": "Editar",
+    "description": "Popup TabsTrigger label/aria for the Edit tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_settings": {
+    "message": "Configurações",
+    "description": "Popup TabsTrigger label for the Settings tab (entrypoints/popup/App.tsx). Distinct from `ui_settings` to allow translators a shorter form for tab strips."
+  },
+  "ui_opening_settings": {
+    "message": "Configurações de abertura...",
+    "description": "Popup transient TabsContent body shown while window.close() dispatches (entrypoints/popup/App.tsx)."
+  },
+  "ui_status_extracting": {
+    "message": "Extração de...",
+    "description": "Popup status line during page extraction (entrypoints/popup/components/StatusLine.tsx)."
+  },
+  "ui_status_converting": {
+    "message": "Conversão...",
+    "description": "Popup status line during HTML→Markdown conversion (StatusLine.tsx)."
+  },
+  "ui_status_saving": {
+    "message": "Salvando...",
+    "description": "Popup status line during save dispatch (StatusLine.tsx)."
+  },
+  "ui_status_clipping_ellipsis": {
+    "message": "Clipping...",
+    "description": "Batch row status while a tab is being clipped (entrypoints/batch/App.tsx). Distinct from `ui_status_clipping` (Phase 1 status badge — no ellipsis)."
+  },
+  "ui_status_validating": {
+    "message": "Validando...",
+    "description": "Status badge while a token / form value is validating (Destinations.tsx, similar)."
+  },
+  "ui_status_downloading_images": {
+    "message": "Download de imagens: $1 / $2…",
+    "description": "Popup status line during image-fetch phase (StatusLine.tsx). $1=current, $2=total.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "ui_status_rendering": {
+    "message": "(renderização...)",
+    "description": "Inline preview indicator while TemplateEditor renders the live preview (TemplateEditor.tsx)."
+  },
+  "ui_token_count_empty": {
+    "message": "- tokens",
+    "description": "TokenFooter empty-state copy before first clip (entrypoints/popup/components/TokenFooter.tsx). Em-dash is U+2014."
+  },
+  "ui_token_count_estimate": {
+    "message": "~ Fichas do $1",
+    "description": "TokenFooter estimate format after a clip (TokenFooter.tsx). $1 is the locale-formatted token count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1,200"
+      }
+    }
+  },
+  "ui_path_chip_vault_aria": {
+    "message": "Vault: $1",
+    "description": "PathChip aria-label format (entrypoints/popup/components/PathChip.tsx). $1 is the vault folder name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_change_folder_ellipsis": {
+    "message": "Alterar pasta...",
+    "description": "PathChip / DestinationRow dropdown item to re-trigger the FSA picker (PathChip.tsx)."
+  },
+  "ui_change_folder": {
+    "message": "Alterar pasta",
+    "description": "Settings → Destinations button label without ellipsis (Destinations.tsx)."
+  },
+  "ui_clear": {
+    "message": "Limpo",
+    "description": "Generic Clear action label (PathChip dropdown destructive item; Destinations clear button)."
+  },
+  "ui_cloud_sync_alert_title": {
+    "message": "Esta pasta está localizada em $1.",
+    "description": "CloudSyncAlert dialog title (entrypoints/popup/components/CloudSyncAlert.tsx). $1 is the cloud-sync service name.",
+    "placeholders": {
+      "service": {
+        "content": "$1",
+        "example": "iCloud Drive"
+      }
+    }
+  },
+  "ui_cloud_sync_alert_body": {
+    "message": "Os conflitos de sincronização podem corromper as anotações durante a gravação.",
+    "description": "CloudSyncAlert dialog body (CloudSyncAlert.tsx)."
+  },
+  "ui_cloud_sync_alert_body_long": {
+    "message": "Os conflitos de sincronização podem corromper as anotações durante a gravação. Se você prosseguir, continuaremos com a próxima sonda.",
+    "description": "Settings → Destinations cloud-sync long-form alert body (Destinations.tsx)."
+  },
+  "ui_pick_different_folder": {
+    "message": "Escolha uma pasta diferente",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — re-pick the FSA folder."
+  },
+  "ui_use_it_anyway": {
+    "message": "Use-o de qualquer maneira",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — proceed with the chosen folder."
+  },
+  "ui_obsidian_vault_warning_body": {
+    "message": "Você pode salvar arquivos aqui, mas o \"Open in Obsidian\" não poderá abri-los. Para usar o destino da Obsidian, escolha a pasta do cofre da Obsidian.",
+    "description": "ObsidianBridgeAlert body explaining the vault mismatch (ObsidianBridgeAlert.tsx, Destinations.tsx)."
+  },
+  "ui_save_to_vault_tooltip": {
+    "message": "Salvar no cofre — $1",
+    "description": "DestinationRow vault button tooltip when configured (entrypoints/popup/components/DestinationRow.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_save_to_vault": {
+    "message": "Salvar no cofre",
+    "description": "DestinationRow vault button aria-label when configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder_tooltip": {
+    "message": "Escolha a pasta do cofre...",
+    "description": "DestinationRow vault button tooltip when not configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder": {
+    "message": "Escolha a pasta do vault",
+    "description": "DestinationRow vault button aria-label when not configured (DestinationRow.tsx)."
+  },
+  "ui_image_mode_skip": {
+    "message": "Pular imagens",
+    "description": "ImageModeControl segment label — skip image fetching (entrypoints/popup/components/ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference": {
+    "message": "URLs de referência",
+    "description": "ImageModeControl segment label — keep image references as URLs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference_default": {
+    "message": "URLs de referência (padrão)",
+    "description": "ImageModeControl segment tooltip text for the default mode (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64": {
+    "message": "Base64 em linha",
+    "description": "ImageModeControl segment label — inline images as base64 data URIs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64_tooltip": {
+    "message": "Base64 em linha (≤200 KB cada)",
+    "description": "ImageModeControl segment tooltip explaining base64 size cap (ImageModeControl.tsx)."
+  },
+  "ui_frontmatter_section_header": {
+    "message": "$1 Frontmatter (YAML, chaves $2)",
+    "description": "FrontmatterSection collapsible header (entrypoints/popup/components/FrontmatterSection.tsx). $1=▸/▾ disclosure arrow, $2=key count.",
+    "placeholders": {
+      "arrow": {
+        "content": "$1",
+        "example": "▾"
+      },
+      "count": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "ui_include_frontmatter_this_session_aria": {
+    "message": "Incluir o frontmatter nesta sessão",
+    "description": "FrontmatterSection toggle aria-label (FrontmatterSection.tsx). Distinct from `ui_include_frontmatter_this_session` (visible label has parens)."
+  },
+  "error_invalid_yaml_at_line": {
+    "message": "YAML inválido na linha $1: $2",
+    "description": "FrontmatterSection inline YAML parse-error (FrontmatterSection.tsx). $1=line number, $2=parser reason.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "missing colon"
+      }
+    }
+  },
+  "error_paste_token_to_continue": {
+    "message": "Cole seu token para continuar",
+    "description": "GistPatPrompt + Destinations inline error when token field is empty (GistPatPrompt.tsx, Destinations.tsx)."
+  },
+  "ui_remember_pat_visible_label": {
+    "message": "Lembrar neste computador (menos seguro)",
+    "description": "GistPatPrompt visible label for the Remember toggle (GistPatPrompt.tsx). Distinct from `ui_remember_on_this_computer` (aria-label, no parens)."
+  },
+  "ui_remember_pat_local_storage": {
+    "message": "Lembre-se desse PAT no armazenamento local",
+    "description": "Settings → Destinations remember-token toggle label (Destinations.tsx)."
+  },
+  "ui_pat_helper_off_by_default": {
+    "message": "Desligado por padrão. Quando LIGADO, seu token sobrevive às reinicializações do navegador, mas é armazenado no disco em texto não criptografado. Desligue para limpar a cópia salva imediatamente.",
+    "description": "Destinations Remember-PAT helper text (Destinations.tsx)."
+  },
+  "ui_sign_in": {
+    "message": "Fazer login",
+    "description": "GistPatPrompt submit button label (GistPatPrompt.tsx)."
+  },
+  "ui_sign_out": {
+    "message": "Sair do sistema",
+    "description": "Settings → Destinations sign-out action (Destinations.tsx)."
+  },
+  "ui_get_a_token_link": {
+    "message": "Obter um token →",
+    "description": "GistPatPrompt link to GitHub PAT creation (GistPatPrompt.tsx, Destinations.tsx). Arrow is U+2192."
+  },
+  "ui_add_token": {
+    "message": "Adicionar token",
+    "description": "Settings → Destinations action to add a new GitHub PAT (Destinations.tsx)."
+  },
+  "ui_update_token": {
+    "message": "Atualizar token",
+    "description": "Settings → Destinations action to replace an existing PAT (Destinations.tsx)."
+  },
+  "ui_no_token_saved_helper": {
+    "message": "Nenhum token foi salvo. Insira um token de acesso pessoal do GitHub (clássico) com o escopo do gist para ativar esse destino.",
+    "description": "Settings → Destinations Gist-section helper when no PAT is configured (Destinations.tsx)."
+  },
+  "ui_loading_editor": {
+    "message": "Carregando o editor...",
+    "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
+  },
+  "ui_re_save_to_vault": {
+    "message": "Salvar novamente no Vault",
+    "description": "EditTab Re-save button label (entrypoints/popup/components/EditTab.tsx)."
+  },
+  "ui_re_copy": {
+    "message": "Re-cópia",
+    "description": "EditTab Re-copy button label (EditTab.tsx)."
+  },
+  "ui_re_open_in_obsidian": {
+    "message": "Reabertura na Obsidian",
+    "description": "EditTab Re-open button label (EditTab.tsx). Distinct from `toast_re_opened_in_obsidian` (toast text — past tense)."
+  },
+  "ui_save_new_copy": {
+    "message": "Salvar nova cópia",
+    "description": "EditTab Save-new-copy button label (EditTab.tsx)."
+  },
+  "toast_re_saved_as": {
+    "message": "Salvo novamente como $1",
+    "description": "EditTab toast on successful Re-save (EditTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_re_save_failed": {
+    "message": "Falha ao salvar novamente",
+    "description": "EditTab toast on Re-save error (EditTab.tsx)."
+  },
+  "toast_copy_failed": {
+    "message": "Falha na cópia",
+    "description": "EditTab toast on Re-copy error (EditTab.tsx)."
+  },
+  "toast_download_failed": {
+    "message": "Falha no download",
+    "description": "EditTab + ClipTab toast on Download-as-md error (EditTab.tsx, ClipTab.tsx)."
+  },
+  "toast_obsidian_open_failed": {
+    "message": "Obsidian open failed",
+    "description": "EditTab toast on Re-open-in-Obsidian error (EditTab.tsx)."
+  },
+  "toast_saved_new_copy": {
+    "message": "Salvei uma nova cópia em $1",
+    "description": "EditTab toast on Save-new-copy success (EditTab.tsx). $1 = ' as <filename>.md' OR empty when filename absent.",
+    "placeholders": {
+      "filename_suffix": {
+        "content": "$1",
+        "example": " as note.md"
+      }
+    }
+  },
+  "error_no_active_tab": {
+    "message": "Nenhuma guia ativa",
+    "description": "ClipTab inline error when chrome.tabs.query returns no active tab (entrypoints/popup/components/ClipTab.tsx)."
+  },
+  "error_capture_returned_no_response": {
+    "message": "A captura não retornou nenhuma resposta",
+    "description": "ClipTab inline error when content-script CLIP_TAB returns nothing (ClipTab.tsx)."
+  },
+  "error_sw_returned_no_response": {
+    "message": "O SW não retornou nenhuma resposta",
+    "description": "ClipTab inline error when SW message round-trip is empty (ClipTab.tsx)."
+  },
+  "error_unknown": {
+    "message": "Erro desconhecido",
+    "description": "ClipTab generic fallback for missing error message (ClipTab.tsx)."
+  },
+  "toast_couldnt_clip_this_page": {
+    "message": "Não foi possível recortar esta página",
+    "description": "ClipTab error toast title (ClipTab.tsx)."
+  },
+  "toast_action_copy_debug_log": {
+    "message": "Copiar o registro de depuração",
+    "description": "ClipTab error toast action label — copies the debug log to clipboard (ClipTab.tsx)."
+  },
+  "toast_could_not_open_folder_picker": {
+    "message": "Não foi possível abrir o seletor de pastas: $1",
+    "description": "ClipTab + batch toast on FSA picker failure (ClipTab.tsx, batch/App.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "toast_image_cap_exceeded": {
+    "message": "Imagens salvas em $1 / $2 — a página ultrapassou o limite de imagens em $3",
+    "description": "ClipTab success toast when image-cap warning fires (ClipTab.tsx). $1=saved, $2=requested, $3=cap.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "10"
+      },
+      "requested": {
+        "content": "$2",
+        "example": "12"
+      },
+      "cap": {
+        "content": "$3",
+        "example": "10"
+      }
+    }
+  },
+  "toast_images_kept_as_urls": {
+    "message": "Salvo — $1 de $2 imagens guardadas como URLs",
+    "description": "ClipTab success toast when some images fell back to reference URLs (ClipTab.tsx). $1=kept, $2=total.",
+    "placeholders": {
+      "kept": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "toast_saved_to_vault_format": {
+    "message": "Salvo em $1 / $2",
+    "description": "ClipTab vault-save success toast (ClipTab.tsx). $1=vault folder name, $2=filename.",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "MyVault"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_saved_as_filename": {
+    "message": "Salvo como $1",
+    "description": "ClipTab download-save success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_couldnt_save_file": {
+    "message": "Não foi possível salvar o arquivo",
+    "description": "ClipTab download-save error toast (ClipTab.tsx)."
+  },
+  "toast_vault_access_lost_mid_save": {
+    "message": "Acesso ao cofre perdido no meio do salvamento - clique novamente no cofre para tentar novamente.",
+    "description": "ClipTab toast when FSA permission is lost during save (ClipTab.tsx)."
+  },
+  "toast_opened_in_obsidian_format": {
+    "message": "Publicado no Obsidian — $1",
+    "description": "ClipTab Obsidian-open success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_action_learn_about_advanced_uri": {
+    "message": "Saiba mais sobre o URI avançado",
+    "description": "ClipTab long-clip-clipboard toast action label (ClipTab.tsx)."
+  },
+  "toast_action_open": {
+    "message": "Aberto",
+    "description": "Generic toast action label — open the just-created resource (e.g. Gist) (ClipTab.tsx)."
+  },
+  "toast_github_rate_limit_with_retry": {
+    "message": "Limite de solicitações do GitHub atingido — tente novamente em cerca de $1s",
+    "description": "ClipTab toast on Gist rate-limit with Retry-After (ClipTab.tsx). $1=seconds.",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "60"
+      }
+    }
+  },
+  "toast_github_rate_limit_no_retry": {
+    "message": "Limite de taxa do GitHub atingido - tente novamente mais tarde",
+    "description": "ClipTab toast on Gist rate-limit without Retry-After (ClipTab.tsx)."
+  },
+  "toast_action_open_privacy": {
+    "message": "Privacidade aberta →",
+    "description": "ClipTab toast action label — opens Settings → Privacy (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_clip_selected_tabs": {
+    "message": "Recortar guias selecionadas",
+    "description": "ClipTab dropdown item — clip only highlighted tabs (ClipTab.tsx)."
+  },
+  "ui_enable_in_settings_privacy": {
+    "message": "Ativar em Configurações → Privacidade",
+    "description": "ClipTab inline disabled-state hint when batch lacks all-urls permission (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_confirm_switching_templates_will_discard_yaml": {
+    "message": "A troca de modelos descartará suas edições YAML - Continuar?",
+    "description": "ClipTab window.confirm() prompt when changing templates with unsaved YAML edits (ClipTab.tsx)."
+  },
+  "ui_badge_built_in": {
+    "message": "embutido",
+    "description": "Badge label for built-in templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_badge_user": {
+    "message": "usuário",
+    "description": "Badge label for user-authored templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_extraction_mode_auto": {
+    "message": "Automotivo",
+    "description": "ClipTab + Settings → General extraction-mode segment label (ClipTab.tsx, General.tsx). Distinct from `ui_image_mode_auto` and `ui_template_auto_pick` — translators may localize differently per context."
+  },
+  "ui_anonymous_error_reports": {
+    "message": "Envie relatórios de erros anônimos (opt-in Sentry)",
+    "description": "Settings → Privacy Switch label (entrypoints/options/sections/Privacy.tsx)."
+  },
+  "ui_anonymous_error_reports_helper": {
+    "message": "Desativado por padrão. Quando ativado, os relatórios de falhas incluem apenas a pilha de erros + versão da extensão - sem conteúdo de página, URLs ou texto de autoria do usuário.",
+    "description": "Settings → Privacy helper text under the Sentry switch (Privacy.tsx). LEGAL-adjacent — verbatim per RESEARCH §3.1."
+  },
+  "ui_check_for_updates_disabled_v1": {
+    "message": "Verificar se há atualizações (desativado na v1)",
+    "description": "Settings → Privacy visible Switch label (Privacy.tsx). Distinct from `ui_check_for_updates_disabled` (aria-label without ' in v1')."
+  },
+  "ui_chrome_auto_updates_helper": {
+    "message": "O Chrome atualiza automaticamente a extensão. O v1 não envia nenhuma infraestrutura de chamadas remotas (PRIV-02 - nenhuma política de chamadas remotas).",
+    "description": "Settings → Privacy helper text under the disabled-update switch (Privacy.tsx)."
+  },
+  "ui_status_label": {
+    "message": "Status:",
+    "description": "Settings → Privacy multi-tab batch status row label prefix (Privacy.tsx)."
+  },
+  "ui_status_granted": {
+    "message": "✓ Concedido",
+    "description": "Settings → Privacy multi-tab status when permission is granted (Privacy.tsx)."
+  },
+  "ui_status_not_granted": {
+    "message": "Não concedido",
+    "description": "Settings → Privacy multi-tab status when permission is not granted (Privacy.tsx)."
+  },
+  "ui_action_revoke": {
+    "message": "Revogar",
+    "description": "Settings → Privacy revoke-permission button (Privacy.tsx)."
+  },
+  "ui_action_grant": {
+    "message": "Concessão",
+    "description": "Settings → Privacy grant-permission button (Privacy.tsx)."
+  },
+  "ui_multi_tab_capture_rationale": {
+    "message": "A captura avançada de páginas dinâmicas e aplicativos de página única precisa da permissão \"Ler seus dados em todos os sites\" do Chrome. Ela fica desativada por padrão; sem ela, o recorte continua funcionando na página que você está visualizando.",
+    "description": "Settings → Privacy <all_urls> host-access rationale (Privacy.tsx). LEGAL-adjacent."
+  },
+  "ui_clear_history_helper": {
+    "message": "Cada botão limpa uma área de armazenamento. Nenhuma dessas ações afeta os modelos ou as regras do site - use a seção Advanced (Avançado) \"Reset to defaults\" (Redefinir padrões) para uma limpeza completa.",
+    "description": "Settings → Privacy clear-history helper paragraph (Privacy.tsx). NOTE: source has &rsquo; / &ldquo; / &rdquo; HTML entities; this catalog stores decoded forms ('/\")."
+  },
+  "ui_clear_fsa_vault_row": {
+    "message": "Limpar a linha do cofre da FSA",
+    "description": "Settings → Privacy clear-vault button (Privacy.tsx)."
+  },
+  "ui_clear_last_used_destinations_modes": {
+    "message": "Limpar os últimos destinos e modos usados",
+    "description": "Settings → Privacy clear-destinations button (Privacy.tsx)."
+  },
+  "ui_clear_template_auto_pick_cache": {
+    "message": "Limpar o cache de seleção automática de modelos",
+    "description": "Settings → Privacy clear-cache button (Privacy.tsx)."
+  },
+  "ui_clear_debug_logs": {
+    "message": "Limpar registros de depuração",
+    "description": "Settings → Privacy clear-logs button (Privacy.tsx)."
+  },
+  "toast_failed_to_clear_vault": {
+    "message": "Falha ao limpar o cofre: $1",
+    "description": "Settings → Privacy clear-vault error toast (Privacy.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "toast_last_used_preferences_cleared": {
+    "message": "Preferências usadas mais recentemente foram apagadas (origem(ns) do $1)",
+    "description": "Settings → Privacy clear-destinations success toast (Privacy.tsx). $1=number of origins cleared.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "toast_generic_failure": {
+    "message": "Falha: $1",
+    "description": "Generic operation-failed toast (Destinations.tsx, Privacy.tsx, batch/App.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "unknown error"
+      }
+    }
+  },
+  "ui_theme_system": {
+    "message": "Sistema",
+    "description": "Settings → General theme RadioGroup option (entrypoints/options/sections/General.tsx)."
+  },
+  "ui_theme_light": {
+    "message": "Luz",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_theme_dark": {
+    "message": "Escuro",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_default_destination_label": {
+    "message": "Destino padrão",
+    "description": "Settings → General default-destination Select label (General.tsx)."
+  },
+  "ui_default_destination_helper": {
+    "message": "Quando você acionar o clipe padrão, salve aqui.",
+    "description": "Settings → General default-destination helper text (General.tsx)."
+  },
+  "ui_default_template_label": {
+    "message": "Modelo padrão",
+    "description": "Settings → General default-template Select label (General.tsx)."
+  },
+  "ui_default_template_helper": {
+    "message": "Usado quando nenhuma regra de site ou seleção automática corresponde. O Plan-07 adiciona modelos de usuário aqui.",
+    "description": "Settings → General default-template helper text (General.tsx)."
+  },
+  "ui_default_note_name_format": {
+    "message": "Formato padrão do nome da nota",
+    "description": "Settings → General default-note-name-format Input label (General.tsx)."
+  },
+  "ui_include_frontmatter_by_default": {
+    "message": "Incluir o frontmatter por padrão",
+    "description": "Settings → General Switch label (General.tsx)."
+  },
+  "ui_include_frontmatter_helper": {
+    "message": "Quando ativado, os novos clipes incluem automaticamente o bloco YAML frontmatter. Você ainda pode alternar isso por clipe no pop-up.",
+    "description": "Settings → General include-frontmatter helper text (General.tsx)."
+  },
+  "ui_loading_shortcuts": {
+    "message": "Carregando atalhos...",
+    "description": "Settings → Shortcuts loading placeholder (entrypoints/options/sections/Shortcuts.tsx)."
+  },
+  "ui_no_binding": {
+    "message": "Sem vinculação",
+    "description": "Settings → Shortcuts row text when no key is bound (Shortcuts.tsx)."
+  },
+  "ui_rebind_in_chrome": {
+    "message": "Rebind no Chrome",
+    "description": "Settings → Shortcuts row button (Shortcuts.tsx)."
+  },
+  "ui_shortcuts_helper": {
+    "message": "O Chrome exige a associação de atalhos em sua própria página de configurações. Clique em \"Rebind in Chrome\" em qualquer linha para abri-la - as alterações entram em vigor imediatamente, sem necessidade de reiniciar a extensão.",
+    "description": "Settings → Shortcuts helper paragraph (Shortcuts.tsx)."
+  },
+  "ui_action_save": {
+    "message": "Salvar",
+    "description": "Generic Save button label (TemplateEditor.tsx, SiteRuleEditor.tsx)."
+  },
+  "ui_action_cancel": {
+    "message": "Cancelar",
+    "description": "Generic Cancel button label (Advanced.tsx, Destinations.tsx, Templates.tsx)."
+  },
+  "ui_action_delete": {
+    "message": "Excluir",
+    "description": "Generic Delete button label (SiteRules.tsx, Templates.tsx)."
+  },
+  "ui_action_export": {
+    "message": "Exportação",
+    "description": "Generic Export button label (Templates.tsx)."
+  },
+  "ui_action_import": {
+    "message": "Importação",
+    "description": "Generic Import button label (Templates.tsx)."
+  },
+  "ui_action_remove": {
+    "message": "Remover",
+    "description": "Generic Remove button label (SiteRuleEditor.tsx)."
+  },
+  "ui_action_refresh": {
+    "message": "Atualizar",
+    "description": "Settings → Advanced refresh button (Advanced.tsx)."
+  },
+  "ui_back_to_templates": {
+    "message": "← Voltar aos modelos",
+    "description": "Settings → Templates editor breadcrumb (TemplateEditor.tsx). Arrow is U+2190."
+  },
+  "ui_back_to_site_rules": {
+    "message": "← Voltar às regras do site",
+    "description": "Settings → Site Rules editor breadcrumb (SiteRuleEditor.tsx). Arrow is U+2190."
+  },
+  "ui_save_as_user_template": {
+    "message": "Salvar como modelo de usuário",
+    "description": "TemplateEditor save action when editing a built-in (TemplateEditor.tsx)."
+  },
+  "ui_save_as_new_user_template": {
+    "message": "Salvar como novo modelo de usuário",
+    "description": "TemplateEditor clone action (TemplateEditor.tsx)."
+  },
+  "ui_save_as_custom_rule": {
+    "message": "Salvar como regra personalizada",
+    "description": "SiteRuleEditor save action when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_save_as_new_custom_rule": {
+    "message": "Salvar como nova regra personalizada",
+    "description": "SiteRuleEditor clone action (SiteRuleEditor.tsx)."
+  },
+  "ui_test_on_current_tab": {
+    "message": "Teste na guia atual",
+    "description": "SiteRuleEditor test-rule button (SiteRuleEditor.tsx)."
+  },
+  "ui_pick_on_tab": {
+    "message": "Pegar na guia",
+    "description": "SiteRuleEditor pick-selector-on-page button (SiteRuleEditor.tsx)."
+  },
+  "ui_url_pattern_glob_label": {
+    "message": "Padrão de URL (glob de padrão de correspondência do Chrome)",
+    "description": "SiteRuleEditor URL-pattern Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_content_selector_label": {
+    "message": "Seletor de conteúdo",
+    "description": "SiteRuleEditor content-selector Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_when_set_defuddle_helper": {
+    "message": "Quando definido, o Defuddle define o escopo de extração para esse elemento. Deixe em branco para permitir que o Defuddle escolha automaticamente.",
+    "description": "SiteRuleEditor content-selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_no_remove_selectors_helper": {
+    "message": "Não há seletores de remoção. Adicione elementos (por exemplo, espaços de anúncios, barras laterais) que devem ser removidos antes da extração.",
+    "description": "SiteRuleEditor empty-state for remove-selectors (SiteRuleEditor.tsx)."
+  },
+  "ui_add_remove_selector": {
+    "message": "+ Adicionar seletor de remoção",
+    "description": "SiteRuleEditor add-remove-selector button (SiteRuleEditor.tsx)."
+  },
+  "ui_template_binding_label": {
+    "message": "Vinculação de modelos",
+    "description": "SiteRuleEditor template-binding selector label (SiteRuleEditor.tsx)."
+  },
+  "ui_built_in_rule_read_only": {
+    "message": "Regra incorporada - somente leitura.",
+    "description": "SiteRuleEditor banner when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_read_only_override_helper": {
+    "message": "Somente leitura. Substitua adicionando uma regra personalizada com o mesmo padrão de URL ou clique em uma regra incorporada para clonar.",
+    "description": "SiteRules built-in card helper (SiteRules.tsx)."
+  },
+  "ui_rule_not_found": {
+    "message": "Regra não encontrada. Ela pode ter sido excluída.",
+    "description": "SiteRuleEditor missing-rule message (SiteRuleEditor.tsx)."
+  },
+  "ui_template_not_found": {
+    "message": "O modelo não foi encontrado. Ele pode ter sido excluído.",
+    "description": "TemplateEditor missing-template message (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_read_only": {
+    "message": "Os modelos incorporados são somente de leitura.",
+    "description": "TemplateEditor read-only banner (TemplateEditor.tsx)."
+  },
+  "ui_sample_article_title": {
+    "message": "Exemplo de título de artigo",
+    "description": "TemplateEditor preview-fixture title (TemplateEditor.tsx)."
+  },
+  "ui_sample_description_for_preview": {
+    "message": "Exemplo de descrição para visualização.",
+    "description": "TemplateEditor preview-fixture description (TemplateEditor.tsx)."
+  },
+  "ui_preview_uses_last_clipped_helper": {
+    "message": "A visualização usa sua última página recortada, se disponível; caso contrário, usa uma fixação.",
+    "description": "TemplateEditor preview helper (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_ship_helper": {
+    "message": "Os modelos incorporados vêm com o Clipper e são aplicados automaticamente quando o padrão de URL corresponde. Os modelos do usuário têm prioridade sobre os modelos incorporados.",
+    "description": "Templates section helper paragraph (Templates.tsx)."
+  },
+  "ui_site_rules_helper": {
+    "message": "As regras do site fixam a extração por site (Defuddle) e uma vinculação de modelo opcional. As regras do usuário têm prioridade sobre os built-ins; para o mesmo padrão de URL, o glob mais específico vence e, em seguida, o mais recentemente editado.",
+    "description": "Site Rules section helper paragraph (SiteRules.tsx)."
+  },
+  "ui_dialog_delete_user_template": {
+    "message": "Deseja excluir o modelo de usuário “$1”?",
+    "description": "Templates section confirm() prompt (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "ui_dialog_delete_custom_rule": {
+    "message": "Excluir a regra personalizada para “$1”?",
+    "description": "SiteRules confirm() prompt (SiteRules.tsx). $1=URL pattern.",
+    "placeholders": {
+      "pattern": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "toast_imported_format": {
+    "message": "Importado: “$1”",
+    "description": "Templates import success toast (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "toast_imported_with_unsupported": {
+    "message": "Importado \"$1\" — $2: recursos não suportados serão substituídos por um valor vazio",
+    "description": "Templates import-with-unsupported toast (Templates.tsx). $1=name, $2=unsupported count.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "toast_import_failed": {
+    "message": "Falha na importação: $1",
+    "description": "Templates import error toast (Templates.tsx). $1=parser/validator reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_template": {
+    "message": "Modelo inválido: $1",
+    "description": "TemplateEditor save-validation error (TemplateEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_rule": {
+    "message": "Regra inválida: $1",
+    "description": "SiteRuleEditor save-validation error (SiteRuleEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "URL pattern must contain ://"
+      }
+    }
+  },
+  "toast_json_parse_error": {
+    "message": "Erro ao analisar JSON: $1",
+    "description": "TemplateEditor JSON-mode parse error (TemplateEditor.tsx). $1=parser message.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "Unexpected token } in JSON at position 42"
+      }
+    }
+  },
+  "toast_added_remove_selector": {
+    "message": "Adicionado seletor de remoção: $1",
+    "description": "SiteRuleEditor add-selector toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": ".ad-slot"
+      }
+    }
+  },
+  "toast_captured_content_selector": {
+    "message": "Seletor de conteúdo capturado: $1",
+    "description": "SiteRuleEditor capture-on-tab success toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": "main > article"
+      }
+    }
+  },
+  "toast_picker_failed_format": {
+    "message": "Falha no seletor: $1",
+    "description": "Settings → Destinations FSA picker error toast (Destinations.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "ui_picker_failed": {
+    "message": "Falha no selecionador",
+    "description": "SiteRuleEditor picker-failed inline label (SiteRuleEditor.tsx)."
+  },
+  "ui_switch_to_and_click_format": {
+    "message": "Mude para a visualização \"$1\" e clique em um elemento (Esc para cancelar)",
+    "description": "SiteRuleEditor pick-on-tab in-progress hint (SiteRuleEditor.tsx). $1=target tab URL.",
+    "placeholders": {
+      "tab": {
+        "content": "$1",
+        "example": "https://example.com"
+      }
+    }
+  },
+  "ui_notes_subfolder": {
+    "message": "Subpasta de notas",
+    "description": "Settings → Destinations notes-subfolder Input label (entrypoints/options/sections/Destinations.tsx)."
+  },
+  "ui_attachments_subfolder": {
+    "message": "Subpasta de anexos",
+    "description": "Settings → Destinations attachments-subfolder Input label (Destinations.tsx)."
+  },
+  "ui_default_clippings_placeholder": {
+    "message": "Padrão: Clippings",
+    "description": "Settings → Destinations notes-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_default_attachments_placeholder": {
+    "message": "Padrão: anexos",
+    "description": "Settings → Destinations attachments-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_obsidian_uri_threshold_chars": {
+    "message": "Limite de URI da Obsidian (caracteres)",
+    "description": "Settings → Destinations Obsidian-URI threshold Input label (Destinations.tsx)."
+  },
+  "ui_clear_fsa_vault_row_confirm": {
+    "message": "Limpar a linha do cofre do FSA? Você precisará selecionar a pasta novamente.",
+    "description": "Settings → Destinations clear-vault confirm() prompt (Destinations.tsx)."
+  },
+  "toast_vault_set_to": {
+    "message": "O Vault está configurado como “$1”",
+    "description": "Settings → Destinations vault-pick success toast (Destinations.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_vault_folder_set": {
+    "message": "Conjunto de pastas do Vault: $1",
+    "description": "Batch FSA pick success toast (batch/App.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_failed_to_persist": {
+    "message": "Falha ao salvar: $1",
+    "description": "Settings → Destinations IDB write error toast (Destinations.tsx). $1=DB error.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "QuotaExceededError"
+      }
+    }
+  },
+  "error_invalid_character_in_segment": {
+    "message": "Caractere inválido no segmento “$1”",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx). $1=offending segment.",
+    "placeholders": {
+      "segment": {
+        "content": "$1",
+        "example": "foo:bar"
+      }
+    }
+  },
+  "error_path_may_not_contain_dotdot": {
+    "message": "O caminho pode não conter ...",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "error_path_may_not_start_with_slash": {
+    "message": "O caminho não pode começar com /",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "ui_concurrent_image_fetches_label": {
+    "message": "Obtenção de imagens simultâneas",
+    "description": "Settings → Image Handling Input label (entrypoints/options/sections/ImageHandling.tsx)."
+  },
+  "ui_concurrent_image_fetches_helper": {
+    "message": "Quantas imagens devem ser baixadas de uma vez (1-8). Valores mais altos podem sobrecarregar servidores lentos. Padrão: 4.",
+    "description": "Settings → Image Handling concurrent-fetches helper (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_kb": {
+    "message": "Limite de tamanho da base64 em linha (KB)",
+    "description": "Settings → Image Handling Input label (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_helper": {
+    "message": "Imagens maiores do que isso retornam ao URL de referência. Padrão: 200 KB.",
+    "description": "Settings → Image Handling base64-cap helper (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page": {
+    "message": "Limite de imagens por página (limite de 100)",
+    "description": "Settings → Image Handling Switch label (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page_helper": {
+    "message": "Quando ativado, as páginas com mais de 100 imagens exibem um aviso em vez de buscar todas elas. (D-28)",
+    "description": "Settings → Image Handling cap-images helper (ImageHandling.tsx)."
+  },
+  "ui_advanced_reset_helper": {
+    "message": "Limpa todas as configurações, modelos, regras do site, linhas do vault e histórico. Não pode ser desfeito.",
+    "description": "Settings → Advanced reset helper text (entrypoints/options/sections/Advanced.tsx)."
+  },
+  "ui_reset_keyword_token": {
+    "message": "REINICIAR",
+    "description": "Settings → Advanced literal token user must type to confirm reset (Advanced.tsx). Translators MAY localize but the keyword the user types must match this string in the chosen locale; coordinate with locale team before changing."
+  },
+  "ui_reset_confirm_helper": {
+    "message": "(letras maiúsculas) para confirmar. Isso limpa todo o armazenamento do Clipper, remove a linha do cofre do FSA e limpa os registros de depuração.",
+    "description": "Settings → Advanced reset-dialog helper text (after the inline RESET token) (Advanced.tsx)."
+  },
+  "ui_action_reset_everything": {
+    "message": "Redefinir tudo",
+    "description": "Settings → Advanced reset-everything dialog action (Advanced.tsx)."
+  },
+  "toast_reset_failed": {
+    "message": "Falha na reinicialização: $1",
+    "description": "Settings → Advanced reset error toast (Advanced.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "ui_manifest_and_permissions": {
+    "message": "Manifesto e permissões",
+    "description": "Settings → Advanced section heading (Advanced.tsx)."
+  },
+  "ui_debug_logs_count": {
+    "message": "Registros de depuração ($1)",
+    "description": "Settings → Advanced debug-log section heading with row count (Advanced.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "ui_debug_logs_helper": {
+    "message": "Limitado a 200 entradas (as mais antigas são descartadas em caso de estouro). Registrado por manipuladores internos de torradas; nunca contém texto de página ou PII.",
+    "description": "Settings → Advanced debug-log helper text (Advanced.tsx)."
+  },
+  "ui_template_count_format": {
+    "message": "Personalizado ($1)",
+    "description": "Site Rules custom-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_built_in_count_format": {
+    "message": "Integrado ($1)",
+    "description": "Site Rules built-in-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_template_pattern_format": {
+    "message": "Modelo: $1",
+    "description": "SiteRules row template-binding indicator (SiteRules.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Article (built-in)"
+      }
+    }
+  },
+  "ui_batch_tab_format": {
+    "message": "Guia $1",
+    "description": "Batch row fallback label when tab title is unknown (entrypoints/batch/App.tsx). $1=tab number.",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_batch_tabs_queued_format": {
+    "message": "Guias na fila ($1)",
+    "description": "Batch tabs-queued section heading (batch/App.tsx). $1=queued count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_batch_failed_count_format": {
+    "message": "Falha ($1)",
+    "description": "Batch failed section heading (batch/App.tsx). $1=failed count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "ui_batch_skipped_no_content": {
+    "message": "Ignorado (sem conteúdo)",
+    "description": "Batch row label when Defuddle returns no content (batch/App.tsx)."
+  },
+  "ui_batch_skipped_restricted_page": {
+    "message": "Ignorado (página restrita)",
+    "description": "Batch row label when page is chrome:// / extension:// (batch/App.tsx)."
+  },
+  "ui_batch_stopped": {
+    "message": "O lote foi interrompido.",
+    "description": "Batch overall-status text after user stops the run (batch/App.tsx)."
+  },
+  "ui_batch_no_tabs_to_clip": {
+    "message": "Não há guias para recortar nessa janela.",
+    "description": "Batch empty-state copy (batch/App.tsx). Distinct from `toast_no_tabs_to_clip` (popup-driven toast wording)."
+  },
+  "ui_batch_pick_a_vault_folder": {
+    "message": "Escolha uma pasta do vault para salvar esses clipes",
+    "description": "Batch FSA-pick prompt (batch/App.tsx)."
+  },
+  "ui_batch_choose_where_helper": {
+    "message": "Escolha onde no disco o Clipper deve salvar os arquivos de \"$1\". Vamos salvar essa pasta para a próxima vez.",
+    "description": "Batch FSA-pick helper (batch/App.tsx). $1=tab count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_action_pick_folder": {
+    "message": "Pasta de seleção",
+    "description": "Batch pick-folder button without ellipsis (batch/App.tsx). Distinct from `ui_pick_folder` (Phase 1 picker variant with ellipsis)."
+  },
+  "ui_action_use_download_instead": {
+    "message": "Em vez disso, use Download",
+    "description": "Batch fallback action when FSA is unavailable (batch/App.tsx)."
+  },
+  "ui_action_stop_batch": {
+    "message": "Parar lote",
+    "description": "Batch stop button (batch/App.tsx)."
+  },
+  "ui_action_copy_log": {
+    "message": "Registro de cópias",
+    "description": "Batch copy-log button (batch/App.tsx)."
+  },
+  "toast_batch_complete_format": {
+    "message": "Lote concluído: $1 salvo, $2 falha, $3 ignorado",
+    "description": "Batch finished toast (batch/App.tsx). $1=saved, $2=failed, $3=skipped.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "3"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      },
+      "skipped": {
+        "content": "$3",
+        "example": "1"
+      }
+    }
+  },
+  "ui_batch_saving_via_download_helper": {
+    "message": "Salvar via download - confirme \"Permitir vários downloads\" se o Chrome solicitar.",
+    "description": "Batch Download-fallback helper (batch/App.tsx)."
+  },
+  "ui_glob_label": {
+    "message": "Glob:",
+    "description": "SiteRuleEditor URL-pattern hint label (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_defuddle": {
+    "message": "Defudar",
+    "description": "SiteRuleEditor extractor selector option (SiteRuleEditor.tsx). v1 ships only Defuddle."
+  },
+  "ui_extractor_only_option_in_v1": {
+    "message": "(única opção na v1)",
+    "description": "SiteRuleEditor extractor selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_auto_marker": {
+    "message": "(automático)",
+    "description": "SiteRules row marker for auto-detected extraction (SiteRules.tsx)."
+  },
+  "ui_field_pat_masked_format": {
+    "message": "gh_····$1",
+    "description": "Settings → Destinations PAT masked-display format (Destinations.tsx). $1=last 4 chars of token.",
+    "placeholders": {
+      "last4": {
+        "content": "$1",
+        "example": "abcd"
+      }
+    }
+  },
+  "ui_template_image_mode_label": {
+    "message": "imageMode",
+    "description": "Settings → Image Handling fallback-mode internal label rendered in helper text (ImageHandling.tsx). User-visible because it appears verbatim in the helper paragraph; matches the JSON field name to disambiguate."
+  },
+  "ui_template_image_mode_fallback_helper": {
+    "message": "Substituto para modelos que omitem",
+    "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  }
+}

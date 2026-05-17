@@ -1,0 +1,1970 @@
+[
+  {
+    "status": "NEW",
+    "key": "1_frontmatter_yaml_2_keys",
+    "message": "$1 Frontmatter (YAML, $2 keys)"
+  },
+  {
+    "status": "NEW",
+    "key": "1_of_1_file_was_truncated_by_github_view_the_gist",
+    "message": "$1 of 1 file was truncated by GitHub — view the gist to see what arrived"
+  },
+  {
+    "status": "NEW",
+    "key": "1_tokens",
+    "message": "~$1 tokens"
+  },
+  {
+    "status": "NEW",
+    "key": "above_this_length_fall_back_to_fsa_write",
+    "message": "Above this length, fall back to FSA-write +"
+  },
+  {
+    "status": "NEW",
+    "key": "add_remove_selector",
+    "message": "+ Add remove selector"
+  },
+  {
+    "status": "MATCH",
+    "key": "add_rule",
+    "message": "+ Add rule",
+    "existing": "ui_add_rule"
+  },
+  {
+    "status": "MATCH",
+    "key": "add_template",
+    "message": "+ Add template",
+    "existing": "ui_add_template"
+  },
+  {
+    "status": "NEW",
+    "key": "add_token",
+    "message": "Add token"
+  },
+  {
+    "status": "NEW",
+    "key": "added_remove_selector_1",
+    "message": "Added remove selector: $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "advanced",
+    "message": "Advanced",
+    "existing": "ui_advanced"
+  },
+  {
+    "status": "NEW",
+    "key": "ai_chat",
+    "message": "AI chat"
+  },
+  {
+    "status": "MATCH",
+    "key": "ai_chat_built_in",
+    "message": "AI chat (built-in)",
+    "existing": "ui_template_ai_chat"
+  },
+  {
+    "status": "MATCH",
+    "key": "all_clipper_settings_reset_to_defaults",
+    "message": "All Clipper settings reset to defaults",
+    "existing": "toast_settings_reset"
+  },
+  {
+    "status": "MATCH",
+    "key": "article",
+    "message": "Article",
+    "existing": "ui_article"
+  },
+  {
+    "status": "MATCH",
+    "key": "article_built_in",
+    "message": "Article (built-in)",
+    "existing": "ui_template_article"
+  },
+  {
+    "status": "NEW",
+    "key": "arxiv",
+    "message": "arXiv"
+  },
+  {
+    "status": "MATCH",
+    "key": "arxiv_built_in",
+    "message": "arXiv (built-in)",
+    "existing": "ui_template_arxiv"
+  },
+  {
+    "status": "NEW",
+    "key": "attachments_subfolder",
+    "message": "Attachments subfolder"
+  },
+  {
+    "status": "MATCH",
+    "key": "auto",
+    "message": "Auto",
+    "existing": "ui_image_mode_auto"
+  },
+  {
+    "status": "NEW",
+    "key": "auto_2",
+    "message": "(auto)"
+  },
+  {
+    "status": "MATCH",
+    "key": "auto_per_tab",
+    "message": "Auto (per-tab)",
+    "existing": "ui_image_mode_auto_per_tab"
+  },
+  {
+    "status": "MATCH",
+    "key": "auto_template_auto_pick",
+    "message": "Auto (template auto-pick)",
+    "existing": "ui_template_auto_pick"
+  },
+  {
+    "status": "NEW",
+    "key": "back_to_site_rules",
+    "message": "← Back to site rules"
+  },
+  {
+    "status": "NEW",
+    "key": "back_to_templates",
+    "message": "← Back to templates"
+  },
+  {
+    "status": "MATCH",
+    "key": "base64_inline",
+    "message": "Base64 inline",
+    "existing": "ui_image_mode_base64_inline"
+  },
+  {
+    "status": "NEW",
+    "key": "batch_complete_1_saved_2_failed_3_skipped",
+    "message": "Batch complete: $1 saved, $2 failed, $3 skipped"
+  },
+  {
+    "status": "NEW",
+    "key": "batch_stopped",
+    "message": "Batch stopped."
+  },
+  {
+    "status": "MATCH",
+    "key": "batch_stopped_multi_tab_access_was_revoked",
+    "message": "Batch stopped — multi-tab access was revoked.",
+    "existing": "toast_batch_stopped_revoked"
+  },
+  {
+    "status": "NEW",
+    "key": "built_in",
+    "message": "built-in"
+  },
+  {
+    "status": "NEW",
+    "key": "built_in_1",
+    "message": "Built-in ($1)"
+  },
+  {
+    "status": "NEW",
+    "key": "built_in_rule_read_only",
+    "message": "Built-in rule — read-only."
+  },
+  {
+    "status": "NEW",
+    "key": "built_in_templates_are_read_only",
+    "message": "Built-in templates are read-only."
+  },
+  {
+    "status": "MATCH",
+    "key": "built_in_templates_are_read_only_use_save_as_new_u",
+    "message": "Built-in templates are read-only — use Save as new user template",
+    "existing": "toast_template_built_in_readonly"
+  },
+  {
+    "status": "NEW",
+    "key": "built_in_templates_ship_with_clipper_and_apply_aut",
+    "message": "Built-in templates ship with Clipper and apply automatically when their URL pattern matches. User templates take priority over built-ins."
+  },
+  {
+    "status": "NEW",
+    "key": "cancel",
+    "message": "Cancel"
+  },
+  {
+    "status": "MATCH",
+    "key": "cancelled",
+    "message": "Cancelled",
+    "existing": "ui_status_cancelled"
+  },
+  {
+    "status": "NEW",
+    "key": "cap_images_per_page_limit_to_100",
+    "message": "Cap images per page (limit to 100)"
+  },
+  {
+    "status": "NEW",
+    "key": "capped_at_200_entries_oldest_dropped_on_overflow_l",
+    "message": "Capped at 200 entries (oldest dropped on overflow). Logged by internal toast handlers; never contains page text or PII."
+  },
+  {
+    "status": "NEW",
+    "key": "capture_returned_no_response",
+    "message": "Capture returned no response"
+  },
+  {
+    "status": "NEW",
+    "key": "captured_content_selector_1",
+    "message": "Captured content selector: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "change_folder",
+    "message": "Change folder…"
+  },
+  {
+    "status": "NEW",
+    "key": "change_folder_2",
+    "message": "Change folder"
+  },
+  {
+    "status": "NEW",
+    "key": "change_folder_3",
+    "message": "Change folder"
+  },
+  {
+    "status": "MATCH",
+    "key": "check_for_updates_disabled",
+    "message": "Check for updates (disabled)",
+    "existing": "ui_check_for_updates_disabled"
+  },
+  {
+    "status": "NEW",
+    "key": "check_for_updates_disabled_in_v1",
+    "message": "Check for updates (disabled in v1)"
+  },
+  {
+    "status": "NEW",
+    "key": "choose_vault_folder",
+    "message": "Choose vault folder…"
+  },
+  {
+    "status": "NEW",
+    "key": "choose_vault_folder_2",
+    "message": "Choose vault folder"
+  },
+  {
+    "status": "NEW",
+    "key": "choose_where_on_disk_clipper_should_save_the_1_fil",
+    "message": "Choose where on disk Clipper should save the $1 files. We'll remember this folder for next time."
+  },
+  {
+    "status": "NEW",
+    "key": "chrome_auto_updates_the_extension_v1_ships_no_remo",
+    "message": "Chrome auto-updates the extension. v1 ships no remote-call infrastructure (PRIV-02 — no remote calls policy)."
+  },
+  {
+    "status": "NEW",
+    "key": "chrome_requires_shortcut_rebinds_in_its_own_settin",
+    "message": "Chrome requires shortcut rebinds in its own settings page. Click \"Rebind in Chrome\" on any row to open it — changes take effect immediately, no extension restart needed."
+  },
+  {
+    "status": "NEW",
+    "key": "clear",
+    "message": "Clear"
+  },
+  {
+    "status": "NEW",
+    "key": "clear_debug_logs",
+    "message": "Clear debug logs"
+  },
+  {
+    "status": "NEW",
+    "key": "clear_fsa_vault_row",
+    "message": "Clear FSA vault row"
+  },
+  {
+    "status": "NEW",
+    "key": "clear_fsa_vault_row_you_will_need_to_re_pick_the_f",
+    "message": "Clear FSA vault row? You will need to re-pick the folder."
+  },
+  {
+    "status": "MATCH",
+    "key": "clear_history",
+    "message": "Clear history",
+    "existing": "ui_clear_history"
+  },
+  {
+    "status": "NEW",
+    "key": "clear_last_used_destinations_modes",
+    "message": "Clear last-used destinations & modes"
+  },
+  {
+    "status": "NEW",
+    "key": "clear_template_auto_pick_cache",
+    "message": "Clear template auto-pick cache"
+  },
+  {
+    "status": "NEW",
+    "key": "clears_all_settings_templates_site_rules_vault_row",
+    "message": "Clears all settings, templates, site rules, vault row, and history. Cannot be undone."
+  },
+  {
+    "status": "NEW",
+    "key": "clip",
+    "message": "Clip"
+  },
+  {
+    "status": "MATCH",
+    "key": "clip_all_tabs",
+    "message": "Clip all tabs",
+    "existing": "ui_clip_all_tabs"
+  },
+  {
+    "status": "NEW",
+    "key": "clip_selected_tabs",
+    "message": "Clip selected tabs"
+  },
+  {
+    "status": "NEW",
+    "key": "clipped_via_clipper",
+    "message": "Clipped via Clipper"
+  },
+  {
+    "status": "MATCH",
+    "key": "clipper_batch",
+    "message": "Clipper — Batch",
+    "existing": "ui_clipper_batch"
+  },
+  {
+    "status": "NEW",
+    "key": "clipper_batch_1_tabs_2",
+    "message": "Clipper batch ($1 tabs) — $2"
+  },
+  {
+    "status": "MATCH",
+    "key": "clipper_settings",
+    "message": "Clipper Settings",
+    "existing": "ui_clipper_settings"
+  },
+  {
+    "status": "MATCH",
+    "key": "clipping",
+    "message": "Clipping",
+    "existing": "ui_status_clipping"
+  },
+  {
+    "status": "NEW",
+    "key": "clipping_2",
+    "message": "Clipping…"
+  },
+  {
+    "status": "MATCH",
+    "key": "cloned_as_custom_rule",
+    "message": "Cloned as custom rule",
+    "existing": "toast_rule_cloned"
+  },
+  {
+    "status": "MATCH",
+    "key": "cloned_as_user_template",
+    "message": "Cloned as user template",
+    "existing": "toast_template_cloned"
+  },
+  {
+    "status": "MATCH",
+    "key": "cloud_sync_acknowledged",
+    "message": "cloud-sync acknowledged",
+    "existing": "toast_cloud_sync_acknowledged"
+  },
+  {
+    "status": "MATCH",
+    "key": "co_located",
+    "message": "Co-located",
+    "existing": "ui_image_mode_co_located"
+  },
+  {
+    "status": "NEW",
+    "key": "co_located_images_mode_active",
+    "message": "Co-located images mode active"
+  },
+  {
+    "status": "NEW",
+    "key": "co_located_in_vault",
+    "message": "Co-located in vault"
+  },
+  {
+    "status": "NEW",
+    "key": "concurrent_image_fetches",
+    "message": "Concurrent image fetches"
+  },
+  {
+    "status": "NEW",
+    "key": "content_selector",
+    "message": "Content selector"
+  },
+  {
+    "status": "NEW",
+    "key": "converting",
+    "message": "Converting…"
+  },
+  {
+    "status": "MATCH",
+    "key": "copied_to_clipboard",
+    "message": "Copied to clipboard",
+    "existing": "toast_copied_to_clipboard"
+  },
+  {
+    "status": "MATCH",
+    "key": "copy",
+    "message": "Copy",
+    "existing": "ui_destination_copy"
+  },
+  {
+    "status": "NEW",
+    "key": "copy_debug_log",
+    "message": "Copy debug log"
+  },
+  {
+    "status": "NEW",
+    "key": "copy_failed",
+    "message": "Copy failed"
+  },
+  {
+    "status": "NEW",
+    "key": "copy_log",
+    "message": "Copy log"
+  },
+  {
+    "status": "MATCH",
+    "key": "copy_to_clipboard",
+    "message": "Copy to clipboard",
+    "existing": "ui_copy_to_clipboard"
+  },
+  {
+    "status": "MATCH",
+    "key": "could_not_copy_log_to_clipboard",
+    "message": "Could not copy log to clipboard",
+    "existing": "toast_log_copy_failed"
+  },
+  {
+    "status": "NEW",
+    "key": "could_not_open_folder_picker_1",
+    "message": "Could not open folder picker: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "couldn_t_clip_this_page",
+    "message": "Couldn't clip this page"
+  },
+  {
+    "status": "NEW",
+    "key": "couldn_t_save_file",
+    "message": "Couldn't save file"
+  },
+  {
+    "status": "NEW",
+    "key": "custom_1",
+    "message": "Custom ($1)"
+  },
+  {
+    "status": "NEW",
+    "key": "dark",
+    "message": "Dark"
+  },
+  {
+    "status": "NEW",
+    "key": "debug_logs_1",
+    "message": "Debug logs ($1)"
+  },
+  {
+    "status": "MATCH",
+    "key": "debug_logs_cleared",
+    "message": "Debug logs cleared",
+    "existing": "toast_debug_logs_cleared"
+  },
+  {
+    "status": "MATCH",
+    "key": "default",
+    "message": "Default",
+    "existing": "ui_default"
+  },
+  {
+    "status": "NEW",
+    "key": "default_8000",
+    "message": ". Default: 8000."
+  },
+  {
+    "status": "NEW",
+    "key": "default_attachments",
+    "message": "Default: attachments"
+  },
+  {
+    "status": "NEW",
+    "key": "default_clippings",
+    "message": "Default: Clippings"
+  },
+  {
+    "status": "NEW",
+    "key": "default_destination",
+    "message": "Default destination"
+  },
+  {
+    "status": "MATCH",
+    "key": "default_extraction_mode",
+    "message": "Default extraction mode",
+    "existing": "ui_default_extraction_mode"
+  },
+  {
+    "status": "MATCH",
+    "key": "default_image_mode",
+    "message": "Default image mode",
+    "existing": "ui_default_image_mode"
+  },
+  {
+    "status": "NEW",
+    "key": "default_note_name_format",
+    "message": "Default note name format"
+  },
+  {
+    "status": "NEW",
+    "key": "default_template",
+    "message": "Default template"
+  },
+  {
+    "status": "MATCH",
+    "key": "default_visibility_for_new_gists",
+    "message": "Default visibility for new gists",
+    "existing": "ui_default_visibility_for_new_gists"
+  },
+  {
+    "status": "NEW",
+    "key": "defuddle",
+    "message": "Defuddle"
+  },
+  {
+    "status": "MATCH",
+    "key": "defuddle_found_little_content_switching_to_full_pa",
+    "message": "Defuddle found little content — switching to Full Page mode.",
+    "existing": "toast_defuddle_low_content"
+  },
+  {
+    "status": "NEW",
+    "key": "delete",
+    "message": "Delete"
+  },
+  {
+    "status": "NEW",
+    "key": "delete_custom_rule_for_1",
+    "message": "Delete custom rule for \"$1\"?"
+  },
+  {
+    "status": "NEW",
+    "key": "delete_user_template_1",
+    "message": "Delete user template \"$1\"?"
+  },
+  {
+    "status": "MATCH",
+    "key": "destination",
+    "message": "Destination",
+    "existing": "ui_destination"
+  },
+  {
+    "status": "MATCH",
+    "key": "destinations",
+    "message": "Destinations",
+    "existing": "ui_destinations"
+  },
+  {
+    "status": "MATCH",
+    "key": "download",
+    "message": "Download",
+    "existing": "ui_destination_download"
+  },
+  {
+    "status": "MATCH",
+    "key": "download_as_md",
+    "message": "Download as .md",
+    "existing": "ui_download_as_md"
+  },
+  {
+    "status": "NEW",
+    "key": "download_failed",
+    "message": "Download failed"
+  },
+  {
+    "status": "NEW",
+    "key": "downloading_images_1_2",
+    "message": "Downloading images: $1/$2…"
+  },
+  {
+    "status": "NEW",
+    "key": "each_button_clears_one_storage_area_none_of_these",
+    "message": "Each button clears one storage area. None of these actions touch your Templates or Site Rules — use the Advanced section&rsquo;s &ldquo;Reset to defaults&rdquo; for a full wipe."
+  },
+  {
+    "status": "NEW",
+    "key": "edit",
+    "message": "Edit"
+  },
+  {
+    "status": "MATCH",
+    "key": "edit_rule",
+    "message": "Edit rule",
+    "existing": "ui_edit_rule"
+  },
+  {
+    "status": "NEW",
+    "key": "enable_in_settings_privacy",
+    "message": "Enable in Settings → Privacy"
+  },
+  {
+    "status": "NEW",
+    "key": "enable_multi_tab_batch_in_settings_privacy",
+    "message": "Enable multi-tab batch in Settings → Privacy"
+  },
+  {
+    "status": "NEW",
+    "key": "export",
+    "message": "Export"
+  },
+  {
+    "status": "NEW",
+    "key": "extracting",
+    "message": "Extracting…"
+  },
+  {
+    "status": "MATCH",
+    "key": "extractor",
+    "message": "Extractor",
+    "existing": "ui_extractor"
+  },
+  {
+    "status": "MATCH",
+    "key": "failed",
+    "message": "Failed",
+    "existing": "ui_status_failed"
+  },
+  {
+    "status": "NEW",
+    "key": "failed_1",
+    "message": "Failed: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "failed_1_2",
+    "message": "Failed ($1)"
+  },
+  {
+    "status": "NEW",
+    "key": "failed_to_clear_vault_1",
+    "message": "Failed to clear vault: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "failed_to_persist_1",
+    "message": "Failed to persist: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "fallback_for_templates_that_omit",
+    "message": "Fallback for templates that omit"
+  },
+  {
+    "status": "NEW",
+    "key": "feature_s_not_supported_in_v1",
+    "message": "feature(s) not supported in v1:"
+  },
+  {
+    "status": "MATCH",
+    "key": "fsa_vault",
+    "message": "FSA Vault",
+    "existing": "ui_destination_fsa_vault"
+  },
+  {
+    "status": "MATCH",
+    "key": "full_page",
+    "message": "Full Page",
+    "existing": "ui_full_page"
+  },
+  {
+    "status": "MATCH",
+    "key": "general",
+    "message": "General",
+    "existing": "ui_general"
+  },
+  {
+    "status": "NEW",
+    "key": "get_a_token",
+    "message": "Get a token →"
+  },
+  {
+    "status": "NEW",
+    "key": "gh_1",
+    "message": "gh_····$1"
+  },
+  {
+    "status": "MATCH",
+    "key": "ghp",
+    "message": "ghp_…",
+    "existing": "ui_field_pat_placeholder"
+  },
+  {
+    "status": "NEW",
+    "key": "gist",
+    "message": "Gist"
+  },
+  {
+    "status": "MATCH",
+    "key": "gist_created",
+    "message": "Gist created",
+    "existing": "toast_gist_created"
+  },
+  {
+    "status": "NEW",
+    "key": "gist_created_1_of_2_files_truncated_1mb",
+    "message": "Gist created — $1 of $2 files truncated (>1MB)"
+  },
+  {
+    "status": "NEW",
+    "key": "gist_failed_1",
+    "message": "Gist failed: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "gist_visibility",
+    "message": "Gist visibility"
+  },
+  {
+    "status": "MATCH",
+    "key": "github_gist",
+    "message": "GitHub Gist",
+    "existing": "ui_destination_github_gist"
+  },
+  {
+    "status": "MATCH",
+    "key": "github_pat",
+    "message": "GitHub PAT",
+    "existing": "ui_field_github_pat"
+  },
+  {
+    "status": "NEW",
+    "key": "github_rate_limit_reached_try_again_in_1s",
+    "message": "GitHub rate limit reached — try again in ~$1s"
+  },
+  {
+    "status": "NEW",
+    "key": "github_rate_limit_reached_try_again_later",
+    "message": "GitHub rate limit reached — try again later"
+  },
+  {
+    "status": "NEW",
+    "key": "glob",
+    "message": "Glob:"
+  },
+  {
+    "status": "NEW",
+    "key": "grant",
+    "message": "Grant"
+  },
+  {
+    "status": "NEW",
+    "key": "granted",
+    "message": "✓ Granted"
+  },
+  {
+    "status": "NEW",
+    "key": "how_many_images_to_download_at_once_1_8_higher_val",
+    "message": "How many images to download at once (1–8). Higher values may overwhelm slow servers. Default: 4."
+  },
+  {
+    "status": "MATCH",
+    "key": "image_handling",
+    "message": "Image Handling",
+    "existing": "ui_image_handling"
+  },
+  {
+    "status": "NEW",
+    "key": "imagemode",
+    "message": "imageMode"
+  },
+  {
+    "status": "NEW",
+    "key": "images_larger_than_this_fall_back_to_reference_url",
+    "message": "Images larger than this fall back to reference URL. Default: 200 KB."
+  },
+  {
+    "status": "NEW",
+    "key": "import",
+    "message": "Import"
+  },
+  {
+    "status": "MATCH",
+    "key": "import_anyway",
+    "message": "Import anyway",
+    "existing": "ui_import_anyway"
+  },
+  {
+    "status": "NEW",
+    "key": "import_failed_1",
+    "message": "Import failed: $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "import_template",
+    "message": "Import template",
+    "existing": "ui_import_template"
+  },
+  {
+    "status": "NEW",
+    "key": "imported_1",
+    "message": "Imported \"$1\""
+  },
+  {
+    "status": "NEW",
+    "key": "imported_1_2_unsupported_feature_s_will_resolve_to",
+    "message": "Imported \"$1\" — $2 unsupported feature(s) will resolve to empty"
+  },
+  {
+    "status": "NEW",
+    "key": "include_frontmatter_by_default",
+    "message": "Include frontmatter by default"
+  },
+  {
+    "status": "NEW",
+    "key": "include_frontmatter_this_session",
+    "message": "Include frontmatter this session"
+  },
+  {
+    "status": "MATCH",
+    "key": "include_frontmatter_this_session_2",
+    "message": "Include frontmatter (this session)",
+    "existing": "ui_include_frontmatter_this_session"
+  },
+  {
+    "status": "MATCH",
+    "key": "include_frontmatter_this_session_3",
+    "message": "Include frontmatter (this session)",
+    "existing": "ui_include_frontmatter_this_session"
+  },
+  {
+    "status": "NEW",
+    "key": "inline_base64",
+    "message": "Inline base64"
+  },
+  {
+    "status": "NEW",
+    "key": "inline_base64_200kb_each",
+    "message": "Inline base64 (≤200KB each)"
+  },
+  {
+    "status": "NEW",
+    "key": "inline_base64_size_cap_kb",
+    "message": "Inline base64 size cap (KB)"
+  },
+  {
+    "status": "NEW",
+    "key": "invalid_character_in_segment_1",
+    "message": "Invalid character in segment \"$1\""
+  },
+  {
+    "status": "NEW",
+    "key": "invalid_rule_1",
+    "message": "Invalid rule: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "invalid_template_1",
+    "message": "Invalid template: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "invalid_yaml_at_line_1_2",
+    "message": "Invalid YAML at line $1: $2"
+  },
+  {
+    "status": "NEW",
+    "key": "json_parse_error_1",
+    "message": "JSON parse error: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "last_used_preferences_cleared_1_origin_s",
+    "message": "Last-used preferences cleared ($1 origin(s))"
+  },
+  {
+    "status": "NEW",
+    "key": "learn_about_advanced_uri",
+    "message": "Learn about Advanced URI"
+  },
+  {
+    "status": "NEW",
+    "key": "light",
+    "message": "Light"
+  },
+  {
+    "status": "MATCH",
+    "key": "live_preview",
+    "message": "Live preview",
+    "existing": "ui_live_preview"
+  },
+  {
+    "status": "MATCH",
+    "key": "loading",
+    "message": "Loading…",
+    "existing": "ui_status_loading"
+  },
+  {
+    "status": "NEW",
+    "key": "loading_editor",
+    "message": "Loading editor…"
+  },
+  {
+    "status": "NEW",
+    "key": "loading_shortcuts",
+    "message": "Loading shortcuts…"
+  },
+  {
+    "status": "MATCH",
+    "key": "log_copied_to_clipboard",
+    "message": "Log copied to clipboard",
+    "existing": "toast_log_copied"
+  },
+  {
+    "status": "MATCH",
+    "key": "long_clip_copied_to_clipboard_open_via_advanced_ur",
+    "message": "Long clip — copied to clipboard. Open via Advanced URI in Obsidian.",
+    "existing": "toast_long_clip_clipboard_obsidian_uri"
+  },
+  {
+    "status": "MATCH",
+    "key": "long_clip_saved_to_vault_and_opened_in_obsidian",
+    "message": "Long clip — saved to vault and opened in Obsidian.",
+    "existing": "toast_long_clip_saved_obsidian"
+  },
+  {
+    "status": "NEW",
+    "key": "manifest_permissions",
+    "message": "Manifest & permissions"
+  },
+  {
+    "status": "NEW",
+    "key": "max_200_chars_must_start_with",
+    "message": ". Max 200 chars; must start with"
+  },
+  {
+    "status": "MATCH",
+    "key": "more_clip_actions",
+    "message": "More clip actions",
+    "existing": "ui_more_clip_actions"
+  },
+  {
+    "status": "MATCH",
+    "key": "multi_tab_batch",
+    "message": "Multi-tab batch",
+    "existing": "ui_multi_tab_batch"
+  },
+  {
+    "status": "MATCH",
+    "key": "multi_tab_batch_access_revoked",
+    "message": "Multi-tab batch access revoked",
+    "existing": "toast_multi_tab_access_revoked"
+  },
+  {
+    "status": "MATCH",
+    "key": "multi_tab_batch_needs_access_to_all_websites_enabl",
+    "message": "Multi-tab batch needs access to all websites — enable in Settings → Privacy when ready.",
+    "existing": "ui_multi_tab_batch_needs_access"
+  },
+  {
+    "status": "NEW",
+    "key": "multi_tab_capture_needs_chrome_s_read_your_data_on",
+    "message": "Multi-tab capture needs Chrome's \"Read your data on all websites\" permission to read the HTML of every open tab. Without it, the batch action falls back to single-tab clipping."
+  },
+  {
+    "status": "NEW",
+    "key": "no_active_tab",
+    "message": "No active tab"
+  },
+  {
+    "status": "NEW",
+    "key": "no_binding",
+    "message": "No binding"
+  },
+  {
+    "status": "NEW",
+    "key": "no_custom_rules_yet_click",
+    "message": "No custom rules yet. Click"
+  },
+  {
+    "status": "MATCH",
+    "key": "no_log_entries_yet",
+    "message": "No log entries yet.",
+    "existing": "ui_no_log_entries_yet"
+  },
+  {
+    "status": "NEW",
+    "key": "no_remove_selectors_add_elements_e_g_ad_slots_side",
+    "message": "No remove selectors. Add elements (e.g. ad slots, sidebars) that should be stripped before extraction."
+  },
+  {
+    "status": "MATCH",
+    "key": "no_tabs_to_clip_in_the_current_window",
+    "message": "No tabs to clip in the current window",
+    "existing": "toast_no_tabs_to_clip"
+  },
+  {
+    "status": "NEW",
+    "key": "no_tabs_to_clip_in_this_window",
+    "message": "No tabs to clip in this window."
+  },
+  {
+    "status": "NEW",
+    "key": "no_token_saved_enter_a_github_personal_access_toke",
+    "message": "No token saved. Enter a GitHub personal access token (classic) with the gist scope to enable this destination."
+  },
+  {
+    "status": "MATCH",
+    "key": "no_vault_configured",
+    "message": "No vault configured.",
+    "existing": "ui_no_vault_configured"
+  },
+  {
+    "status": "NEW",
+    "key": "not_granted",
+    "message": "✗ Not granted"
+  },
+  {
+    "status": "NEW",
+    "key": "notes_subfolder",
+    "message": "Notes subfolder"
+  },
+  {
+    "status": "NEW",
+    "key": "obsidian_open_failed",
+    "message": "Obsidian open failed"
+  },
+  {
+    "status": "MATCH",
+    "key": "obsidian_uri",
+    "message": "Obsidian URI",
+    "existing": "ui_destination_obsidian_uri"
+  },
+  {
+    "status": "NEW",
+    "key": "obsidian_uri_threshold_chars",
+    "message": "Obsidian URI threshold (chars)"
+  },
+  {
+    "status": "MATCH",
+    "key": "obsidian_vault_detected",
+    "message": "obsidian vault detected",
+    "existing": "toast_obsidian_vault_detected"
+  },
+  {
+    "status": "NEW",
+    "key": "off_by_default_when_enabled_crash_reports_include",
+    "message": "Off by default. When enabled, crash reports include error stack + extension version only — no page content, URLs, or user-authored text."
+  },
+  {
+    "status": "NEW",
+    "key": "off_by_default_when_on_your_token_survives_browser",
+    "message": "Off by default. When ON, your token survives browser restarts but is stored on disk in clear text. Turn OFF to purge the saved copy immediately."
+  },
+  {
+    "status": "NEW",
+    "key": "only_option_in_v1",
+    "message": "(only option in v1)"
+  },
+  {
+    "status": "NEW",
+    "key": "open",
+    "message": "Open"
+  },
+  {
+    "status": "MATCH",
+    "key": "open_a_webpage_in_another_tab_first_then_try_pick",
+    "message": "Open a webpage in another tab first, then try Pick on tab again",
+    "existing": "toast_open_webpage_first"
+  },
+  {
+    "status": "MATCH",
+    "key": "open_in_obsidian",
+    "message": "Open in Obsidian",
+    "existing": "ui_open_in_obsidian"
+  },
+  {
+    "status": "NEW",
+    "key": "open_privacy",
+    "message": "Open Privacy →"
+  },
+  {
+    "status": "NEW",
+    "key": "opened_in_obsidian_1",
+    "message": "Opened in Obsidian — $1"
+  },
+  {
+    "status": "NEW",
+    "key": "opening_settings",
+    "message": "Opening settings…"
+  },
+  {
+    "status": "MATCH",
+    "key": "optional",
+    "message": "(optional)",
+    "existing": "ui_optional"
+  },
+  {
+    "status": "NEW",
+    "key": "or",
+    "message": ", or"
+  },
+  {
+    "status": "MATCH",
+    "key": "original_fsa_save_not_found_re_clip_to_reset",
+    "message": "Original FSA save not found — re-clip to reset",
+    "existing": "toast_original_fsa_save_not_found"
+  },
+  {
+    "status": "MATCH",
+    "key": "page_title",
+    "message": "Page title",
+    "existing": "ui_field_page_title"
+  },
+  {
+    "status": "NEW",
+    "key": "paste_your_token_to_continue",
+    "message": "Paste your token to continue"
+  },
+  {
+    "status": "NEW",
+    "key": "path_may_not_contain",
+    "message": "Path may not contain .."
+  },
+  {
+    "status": "NEW",
+    "key": "path_may_not_start_with",
+    "message": "Path may not start with /"
+  },
+  {
+    "status": "NEW",
+    "key": "personal_access_token_classic",
+    "message": "Personal access token (classic)"
+  },
+  {
+    "status": "MATCH",
+    "key": "personal_access_token_last_4_chars_shown",
+    "message": "Personal access token (last 4 chars shown)",
+    "existing": "ui_field_pat_helper"
+  },
+  {
+    "status": "NEW",
+    "key": "pick_a_vault_folder_to_save_these_clips",
+    "message": "Pick a vault folder to save these clips"
+  },
+  {
+    "status": "NEW",
+    "key": "pick_different_folder",
+    "message": "Pick different folder"
+  },
+  {
+    "status": "MATCH",
+    "key": "pick_folder",
+    "message": "Pick folder…",
+    "existing": "ui_pick_folder"
+  },
+  {
+    "status": "NEW",
+    "key": "pick_folder_2",
+    "message": "Pick folder"
+  },
+  {
+    "status": "NEW",
+    "key": "pick_folder_3",
+    "message": "Pick folder"
+  },
+  {
+    "status": "NEW",
+    "key": "pick_on_tab",
+    "message": "Pick on tab"
+  },
+  {
+    "status": "MATCH",
+    "key": "picker_cancelled",
+    "message": "Picker cancelled",
+    "existing": "toast_picker_cancelled"
+  },
+  {
+    "status": "NEW",
+    "key": "picker_failed",
+    "message": "Picker failed"
+  },
+  {
+    "status": "NEW",
+    "key": "picker_failed_1",
+    "message": "Picker failed: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "preview_uses_your_last_clipped_page_if_available_o",
+    "message": "Preview uses your last clipped page if available, otherwise a fixture."
+  },
+  {
+    "status": "MATCH",
+    "key": "privacy",
+    "message": "Privacy",
+    "existing": "ui_privacy"
+  },
+  {
+    "status": "MATCH",
+    "key": "public",
+    "message": "Public",
+    "existing": "ui_visibility_public"
+  },
+  {
+    "status": "MATCH",
+    "key": "queued",
+    "message": "Queued",
+    "existing": "ui_status_queued"
+  },
+  {
+    "status": "MATCH",
+    "key": "re_capture",
+    "message": "Re-capture",
+    "existing": "ui_re_capture"
+  },
+  {
+    "status": "MATCH",
+    "key": "re_captured",
+    "message": "Re-captured",
+    "existing": "toast_re_captured"
+  },
+  {
+    "status": "MATCH",
+    "key": "re_copied_to_clipboard",
+    "message": "Re-copied to clipboard",
+    "existing": "toast_re_copied_to_clipboard"
+  },
+  {
+    "status": "NEW",
+    "key": "re_copy",
+    "message": "Re-copy"
+  },
+  {
+    "status": "NEW",
+    "key": "re_create_as_gist",
+    "message": "Re-create as Gist"
+  },
+  {
+    "status": "NEW",
+    "key": "re_open_in_obsidian",
+    "message": "Re-open in Obsidian"
+  },
+  {
+    "status": "MATCH",
+    "key": "re_opened_in_obsidian",
+    "message": "Re-opened in Obsidian",
+    "existing": "toast_re_opened_in_obsidian"
+  },
+  {
+    "status": "NEW",
+    "key": "re_save_failed",
+    "message": "Re-save failed"
+  },
+  {
+    "status": "NEW",
+    "key": "re_save_to_vault",
+    "message": "Re-save to Vault"
+  },
+  {
+    "status": "NEW",
+    "key": "re_saved_as_1",
+    "message": "Re-saved as $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "re_selected_vault_folder_saved",
+    "message": "Re-selected vault folder — saved.",
+    "existing": "toast_vault_re_selected"
+  },
+  {
+    "status": "NEW",
+    "key": "read_only_override_by_adding_a_custom_rule_with_th",
+    "message": "Read-only. Override by adding a custom rule with the same URL pattern, or click a built-in to clone."
+  },
+  {
+    "status": "NEW",
+    "key": "rebind_in_chrome",
+    "message": "Rebind in Chrome"
+  },
+  {
+    "status": "MATCH",
+    "key": "reference_url",
+    "message": "Reference URL",
+    "existing": "ui_field_reference_url"
+  },
+  {
+    "status": "NEW",
+    "key": "reference_urls",
+    "message": "Reference URLs"
+  },
+  {
+    "status": "NEW",
+    "key": "reference_urls_default",
+    "message": "Reference URLs (default)"
+  },
+  {
+    "status": "NEW",
+    "key": "refresh",
+    "message": "Refresh"
+  },
+  {
+    "status": "MATCH",
+    "key": "remember_on_this_computer",
+    "message": "Remember on this computer",
+    "existing": "ui_remember_on_this_computer"
+  },
+  {
+    "status": "NEW",
+    "key": "remember_on_this_computer_less_secure",
+    "message": "Remember on this computer (less secure)"
+  },
+  {
+    "status": "NEW",
+    "key": "remember_this_pat_in_local_storage",
+    "message": "Remember this PAT in local storage"
+  },
+  {
+    "status": "NEW",
+    "key": "remove",
+    "message": "Remove"
+  },
+  {
+    "status": "MATCH",
+    "key": "remove_selectors",
+    "message": "Remove selectors",
+    "existing": "ui_remove_selectors"
+  },
+  {
+    "status": "NEW",
+    "key": "rendering",
+    "message": "(rendering…)"
+  },
+  {
+    "status": "NEW",
+    "key": "reset",
+    "message": "RESET"
+  },
+  {
+    "status": "NEW",
+    "key": "reset_everything",
+    "message": "Reset everything"
+  },
+  {
+    "status": "NEW",
+    "key": "reset_failed_1",
+    "message": "Reset failed: $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "reset_to_defaults",
+    "message": "Reset to defaults",
+    "existing": "ui_reset_to_defaults"
+  },
+  {
+    "status": "MATCH",
+    "key": "reset_to_defaults_2",
+    "message": "Reset to defaults…",
+    "existing": "ui_reset_to_defaults_pending"
+  },
+  {
+    "status": "MATCH",
+    "key": "reset_to_defaults_3",
+    "message": "Reset to defaults…",
+    "existing": "ui_reset_to_defaults_pending"
+  },
+  {
+    "status": "MATCH",
+    "key": "reset_to_defaults_4",
+    "message": "Reset to defaults?",
+    "existing": "ui_reset_to_defaults_confirm_title"
+  },
+  {
+    "status": "MATCH",
+    "key": "reset_to_defaults_5",
+    "message": "Reset to defaults?",
+    "existing": "ui_reset_to_defaults_confirm_title"
+  },
+  {
+    "status": "MATCH",
+    "key": "retry_failed",
+    "message": "Retry failed",
+    "existing": "ui_retry_failed"
+  },
+  {
+    "status": "NEW",
+    "key": "revoke",
+    "message": "Revoke"
+  },
+  {
+    "status": "MATCH",
+    "key": "rule_deleted",
+    "message": "Rule deleted",
+    "existing": "toast_rule_deleted"
+  },
+  {
+    "status": "NEW",
+    "key": "rule_not_found_it_may_have_been_deleted",
+    "message": "Rule not found. It may have been deleted."
+  },
+  {
+    "status": "MATCH",
+    "key": "rule_saved",
+    "message": "Rule saved",
+    "existing": "toast_rule_saved"
+  },
+  {
+    "status": "NEW",
+    "key": "sample_article_title",
+    "message": "Sample article title"
+  },
+  {
+    "status": "NEW",
+    "key": "sample_description_for_preview",
+    "message": "Sample description for preview."
+  },
+  {
+    "status": "NEW",
+    "key": "save",
+    "message": "Save"
+  },
+  {
+    "status": "NEW",
+    "key": "save_as_custom_rule",
+    "message": "Save as custom rule"
+  },
+  {
+    "status": "NEW",
+    "key": "save_as_new_custom_rule",
+    "message": "Save as new custom rule"
+  },
+  {
+    "status": "NEW",
+    "key": "save_as_new_user_template",
+    "message": "Save as new user template"
+  },
+  {
+    "status": "NEW",
+    "key": "save_as_user_template",
+    "message": "Save as user template"
+  },
+  {
+    "status": "NEW",
+    "key": "save_new_copy",
+    "message": "Save new copy"
+  },
+  {
+    "status": "NEW",
+    "key": "save_to_gist",
+    "message": "Save to Gist"
+  },
+  {
+    "status": "NEW",
+    "key": "save_to_vault",
+    "message": "Save to vault"
+  },
+  {
+    "status": "NEW",
+    "key": "save_to_vault_1",
+    "message": "Save to vault — $1"
+  },
+  {
+    "status": "NEW",
+    "key": "save_to_vault_folder",
+    "message": "Save to vault folder"
+  },
+  {
+    "status": "MATCH",
+    "key": "saved",
+    "message": "Saved",
+    "existing": "ui_status_saved"
+  },
+  {
+    "status": "NEW",
+    "key": "saved_1_2_images_page_exceeded_the_3_image_cap",
+    "message": "Saved $1/$2 images — page exceeded the $3-image cap"
+  },
+  {
+    "status": "NEW",
+    "key": "saved_1_of_2_images_kept_as_urls",
+    "message": "Saved — $1 of $2 images kept as URLs"
+  },
+  {
+    "status": "NEW",
+    "key": "saved_as_1",
+    "message": "Saved as $1"
+  },
+  {
+    "status": "NEW",
+    "key": "saved_new_copy_1",
+    "message": "Saved new copy$1"
+  },
+  {
+    "status": "NEW",
+    "key": "saved_to_1_2",
+    "message": "Saved to $1/$2"
+  },
+  {
+    "status": "NEW",
+    "key": "saving",
+    "message": "Saving…"
+  },
+  {
+    "status": "NEW",
+    "key": "saving_via_download_confirm_allow_multiple_downloa",
+    "message": "Saving via Download — confirm 'Allow multiple downloads' if Chrome prompts."
+  },
+  {
+    "status": "MATCH",
+    "key": "scope_required_gist",
+    "message": "Scope required: gist",
+    "existing": "toast_gist_scope_required"
+  },
+  {
+    "status": "MATCH",
+    "key": "secret",
+    "message": "Secret",
+    "existing": "ui_visibility_secret"
+  },
+  {
+    "status": "MATCH",
+    "key": "selection",
+    "message": "Selection",
+    "existing": "ui_selection"
+  },
+  {
+    "status": "NEW",
+    "key": "send_anonymous_error_reports_opt_in_sentry",
+    "message": "Send anonymous error reports (opt-in Sentry)"
+  },
+  {
+    "status": "MATCH",
+    "key": "settings",
+    "message": "Settings",
+    "existing": "ui_settings"
+  },
+  {
+    "status": "MATCH",
+    "key": "settings_sections",
+    "message": "Settings sections",
+    "existing": "ui_settings_sections"
+  },
+  {
+    "status": "MATCH",
+    "key": "shortcuts",
+    "message": "Shortcuts",
+    "existing": "ui_shortcuts"
+  },
+  {
+    "status": "NEW",
+    "key": "sign_in",
+    "message": "Sign in"
+  },
+  {
+    "status": "MATCH",
+    "key": "sign_in_to_github_gist",
+    "message": "Sign in to GitHub Gist",
+    "existing": "ui_sign_in_to_github_gist"
+  },
+  {
+    "status": "NEW",
+    "key": "sign_out",
+    "message": "Sign out"
+  },
+  {
+    "status": "MATCH",
+    "key": "signed_in",
+    "message": "Signed in",
+    "existing": "ui_status_signed_in"
+  },
+  {
+    "status": "NEW",
+    "key": "signed_in_to_github_gist_as_1",
+    "message": "Signed in to GitHub Gist as @$1"
+  },
+  {
+    "status": "MATCH",
+    "key": "signed_out_of_github_gist",
+    "message": "Signed out of GitHub Gist",
+    "existing": "toast_signed_out_gist"
+  },
+  {
+    "status": "MATCH",
+    "key": "site_rules",
+    "message": "Site Rules",
+    "existing": "ui_site_rules"
+  },
+  {
+    "status": "NEW",
+    "key": "site_rules_pin_per_site_extraction_defuddle_and_an",
+    "message": "Site rules pin per-site extraction (Defuddle) and an optional template binding. User rules take priority over built-ins; for the same URL pattern, the most-specific glob wins, then most-recently-edited."
+  },
+  {
+    "status": "MATCH",
+    "key": "skip",
+    "message": "Skip",
+    "existing": "ui_skip"
+  },
+  {
+    "status": "NEW",
+    "key": "skip_images",
+    "message": "Skip images"
+  },
+  {
+    "status": "NEW",
+    "key": "skip_pinned_tabs_in_batch",
+    "message": "Skip pinned tabs in batch"
+  },
+  {
+    "status": "MATCH",
+    "key": "skipped",
+    "message": "Skipped",
+    "existing": "ui_status_skipped"
+  },
+  {
+    "status": "NEW",
+    "key": "skipped_no_content",
+    "message": "Skipped (no content)"
+  },
+  {
+    "status": "NEW",
+    "key": "skipped_restricted_page",
+    "message": "Skipped (restricted page)"
+  },
+  {
+    "status": "NEW",
+    "key": "status_1",
+    "message": "Status: $1"
+  },
+  {
+    "status": "NEW",
+    "key": "stop_batch",
+    "message": "Stop batch"
+  },
+  {
+    "status": "MATCH",
+    "key": "stopping_after_current_tabs_finish_in_flight_tabs",
+    "message": "Stopping after current tabs finish — in-flight tabs will save normally.",
+    "existing": "toast_stopping_after_in_flight"
+  },
+  {
+    "status": "NEW",
+    "key": "sw_returned_no_response",
+    "message": "SW returned no response"
+  },
+  {
+    "status": "NEW",
+    "key": "switch_to_1_and_click_an_element_esc_to_cancel",
+    "message": "Switch to $1 and click an element (Esc to cancel)"
+  },
+  {
+    "status": "NEW",
+    "key": "switching_templates_will_discard_your_yaml_edits_c",
+    "message": "Switching templates will discard your YAML edits — Continue?"
+  },
+  {
+    "status": "NEW",
+    "key": "sync_conflicts_can_corrupt_notes_mid_write",
+    "message": "Sync conflicts can corrupt notes mid-write."
+  },
+  {
+    "status": "NEW",
+    "key": "sync_conflicts_can_corrupt_notes_mid_write_we_ll_c",
+    "message": "Sync conflicts can corrupt notes mid-write. We'll continue with the next probe if you proceed."
+  },
+  {
+    "status": "NEW",
+    "key": "system",
+    "message": "System"
+  },
+  {
+    "status": "NEW",
+    "key": "tab_1",
+    "message": "Tab $1"
+  },
+  {
+    "status": "NEW",
+    "key": "tabs_queued_1",
+    "message": "Tabs queued ($1)"
+  },
+  {
+    "status": "MATCH",
+    "key": "template",
+    "message": "Template",
+    "existing": "ui_template"
+  },
+  {
+    "status": "NEW",
+    "key": "template_1",
+    "message": "Template: $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "template_auto_pick_cache_cleared",
+    "message": "Template auto-pick cache cleared",
+    "existing": "toast_template_cache_cleared"
+  },
+  {
+    "status": "NEW",
+    "key": "template_binding",
+    "message": "Template binding"
+  },
+  {
+    "status": "MATCH",
+    "key": "template_deleted",
+    "message": "Template deleted",
+    "existing": "toast_template_deleted"
+  },
+  {
+    "status": "MATCH",
+    "key": "template_file_exceeds_1mb_limit",
+    "message": "Template file exceeds 1MB limit",
+    "existing": "toast_template_file_too_large"
+  },
+  {
+    "status": "MATCH",
+    "key": "template_json",
+    "message": "Template JSON",
+    "existing": "ui_template_json"
+  },
+  {
+    "status": "NEW",
+    "key": "template_not_found_it_may_have_been_deleted",
+    "message": "Template not found. It may have been deleted."
+  },
+  {
+    "status": "MATCH",
+    "key": "template_saved",
+    "message": "Template saved",
+    "existing": "toast_template_saved"
+  },
+  {
+    "status": "MATCH",
+    "key": "templates",
+    "message": "Templates",
+    "existing": "ui_templates"
+  },
+  {
+    "status": "NEW",
+    "key": "test_on_current_tab",
+    "message": "Test on current tab"
+  },
+  {
+    "status": "NEW",
+    "key": "the_template_will_import_but_content_properties_us",
+    "message": ". The template will import, but content/properties using these features will resolve to empty strings."
+  },
+  {
+    "status": "MATCH",
+    "key": "theme",
+    "message": "Theme",
+    "existing": "ui_theme"
+  },
+  {
+    "status": "NEW",
+    "key": "this_folder_is_in_1",
+    "message": "This folder is in $1."
+  },
+  {
+    "status": "MATCH",
+    "key": "this_folder_isn_t_an_obsidian_vault",
+    "message": "This folder isn't an Obsidian vault.",
+    "existing": "ui_obsidian_vault_warning"
+  },
+  {
+    "status": "NEW",
+    "key": "this_template_uses",
+    "message": "This template uses"
+  },
+  {
+    "status": "NEW",
+    "key": "to_create_one",
+    "message": "to create one."
+  },
+  {
+    "status": "NEW",
+    "key": "to_customize",
+    "message": "to customize."
+  },
+  {
+    "status": "MATCH",
+    "key": "toggle_frontmatter_section",
+    "message": "Toggle frontmatter section",
+    "existing": "ui_toggle_frontmatter_section"
+  },
+  {
+    "status": "MATCH",
+    "key": "token_rejected_check_the_gist_scope_and_try_again",
+    "message": "Token rejected. Check the gist scope and try again.",
+    "existing": "toast_gist_token_rejected"
+  },
+  {
+    "status": "NEW",
+    "key": "tokens",
+    "message": "— tokens"
+  },
+  {
+    "status": "NEW",
+    "key": "type",
+    "message": "Type"
+  },
+  {
+    "status": "MATCH",
+    "key": "type_reset",
+    "message": "Type RESET",
+    "existing": "ui_reset_token_label"
+  },
+  {
+    "status": "MATCH",
+    "key": "type_reset_uppercase_to_confirm",
+    "message": "Type RESET (uppercase) to confirm",
+    "existing": "ui_reset_token_helper"
+  },
+  {
+    "status": "NEW",
+    "key": "unknown_error",
+    "message": "Unknown error"
+  },
+  {
+    "status": "NEW",
+    "key": "update_token",
+    "message": "Update token"
+  },
+  {
+    "status": "NEW",
+    "key": "uppercase_to_confirm_this_clears_all_clipper_stora",
+    "message": "(uppercase) to confirm. This clears all Clipper storage, removes the FSA vault row, and wipes debug logs."
+  },
+  {
+    "status": "NEW",
+    "key": "url_pattern_chrome_match_pattern_glob",
+    "message": "URL pattern (Chrome match-pattern glob)"
+  },
+  {
+    "status": "NEW",
+    "key": "use_download_instead",
+    "message": "Use Download instead"
+  },
+  {
+    "status": "NEW",
+    "key": "use_it_anyway",
+    "message": "Use it anyway"
+  },
+  {
+    "status": "NEW",
+    "key": "used_when_no_site_rule_or_auto_pick_matches_plan_0",
+    "message": "Used when no site rule or auto-pick matches. Plan-07 adds user templates here."
+  },
+  {
+    "status": "NEW",
+    "key": "user",
+    "message": "user"
+  },
+  {
+    "status": "NEW",
+    "key": "validating",
+    "message": "Validating…"
+  },
+  {
+    "status": "NEW",
+    "key": "vault",
+    "message": "vault"
+  },
+  {
+    "status": "NEW",
+    "key": "vault_1",
+    "message": "Vault: $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "vault_access_denied_click_re_save_again_to_retry",
+    "message": "Vault access denied — click Re-save again to retry",
+    "existing": "toast_vault_access_denied"
+  },
+  {
+    "status": "NEW",
+    "key": "vault_access_lost_mid_save_click_vault_again_to_re",
+    "message": "Vault access lost mid-save — click vault again to retry."
+  },
+  {
+    "status": "MATCH",
+    "key": "vault_cleared",
+    "message": "Vault cleared",
+    "existing": "toast_vault_cleared"
+  },
+  {
+    "status": "NEW",
+    "key": "vault_folder_set_1",
+    "message": "Vault folder set: $1"
+  },
+  {
+    "status": "MATCH",
+    "key": "vault_not_configured_re_pick_the_folder_in_the_cli",
+    "message": "Vault not configured — re-pick the folder in the Clip tab",
+    "existing": "toast_vault_not_configured"
+  },
+  {
+    "status": "MATCH",
+    "key": "vault_row_cleared",
+    "message": "Vault row cleared",
+    "existing": "toast_vault_row_cleared"
+  },
+  {
+    "status": "NEW",
+    "key": "vault_set_to_1",
+    "message": "Vault set to \"$1\""
+  },
+  {
+    "status": "MATCH",
+    "key": "visibility",
+    "message": "Visibility",
+    "existing": "ui_visibility"
+  },
+  {
+    "status": "NEW",
+    "key": "when_enabled_pages_with_more_than_100_images_surfa",
+    "message": "When enabled, pages with more than 100 images surface a warning instead of fetching them all. (D-28)"
+  },
+  {
+    "status": "NEW",
+    "key": "when_on_new_clips_include_the_yaml_frontmatter_blo",
+    "message": "When ON, new clips include the YAML frontmatter block automatically. You can still toggle it per clip in the popup."
+  },
+  {
+    "status": "NEW",
+    "key": "when_on_pinned_tabs_are_excluded_from_clip_all_tab",
+    "message": "When on, pinned tabs are excluded from \"Clip all tabs\". Useful for keeping pinned reference docs out of bulk runs."
+  },
+  {
+    "status": "NEW",
+    "key": "when_set_defuddle_scopes_extraction_to_this_elemen",
+    "message": "When set, Defuddle scopes extraction to this element. Leave empty to let Defuddle pick automatically."
+  },
+  {
+    "status": "NEW",
+    "key": "when_you_trigger_the_default_clip_save_here",
+    "message": "When you trigger the default clip, save here."
+  },
+  {
+    "status": "MATCH",
+    "key": "yaml_frontmatter_editor",
+    "message": "YAML frontmatter editor",
+    "existing": "ui_yaml_frontmatter_editor"
+  },
+  {
+    "status": "NEW",
+    "key": "you_can_save_files_here_but_open_in_obsidian_won_t",
+    "message": "You can save files here, but \"Open in Obsidian\" won't be able to open them. To use the Obsidian destination, pick your Obsidian vault folder instead."
+  },
+  {
+    "status": "NEW",
+    "key": "you_can_use_template_variables_try",
+    "message": "You can use template variables. Try"
+  }
+]

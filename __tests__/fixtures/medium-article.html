@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Medium-style article fixture</title>
+</head>
+<body>
+  <main>
+    <article>
+      <header>
+        <h1>Why I Switched From Vim to Helix After 12 Years</h1>
+        <p class="byline">
+          By <a href="/@author">Jane Doe</a> · 8 min read · 2026-04-15
+        </p>
+      </header>
+
+      <p>I have been a Vim user since college. My .vimrc is older than some
+      of my colleagues. Every key I press is muscle memory. So why am I
+      writing this from inside Helix?</p>
+
+      <h2>The straw that broke the camel's back</h2>
+
+      <p>It was a Tuesday. I was trying to set up LSP for a TypeScript
+      monorepo. Three plugins, four config files, and an evening later,
+      hover-docs still didn't render. That night I cloned Helix.</p>
+
+      <blockquote>
+        <p>The single biggest difference is that selection comes BEFORE
+        action in Helix's model — the opposite of Vim. After two days, this
+        flip felt natural; after a week, going back to Vim felt strange.</p>
+      </blockquote>
+
+      <h2>Things Helix does better</h2>
+
+      <ol>
+        <li>Tree-sitter is built in. No plugin install, no config.</li>
+        <li>LSP is built in. Configure once in <code>languages.toml</code>.</li>
+        <li>Multi-cursor primitives that don't feel like an afterthought.</li>
+        <li>Sane defaults — surrounds, comments, formatters all work day one.</li>
+      </ol>
+
+      <h2>Things I miss from Vim</h2>
+
+      <ul>
+        <li>The plugin ecosystem (vim-fugitive, vim-surround, etc.)</li>
+        <li>Macros recorded with <code>q</code> — Helix's are different.</li>
+        <li>The community wiki of arcane motions.</li>
+      </ul>
+
+      <h2>Should you switch?</h2>
+
+      <p>Probably not, if your Vim setup works. The cost of relearning
+      muscle memory is real and lasts roughly two weeks. But if you're
+      starting from scratch, or if your <code>.vimrc</code> has become a
+      maintenance burden, give Helix a serious look.</p>
+
+      <p>The single best resource for the transition is the Helix tutorial
+      built into the editor — run <code>:tutor</code> on first launch.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Math help — Claude</title>
+</head>
+<body>
+  <main>
+    <div class="font-claude-message">
+      <div data-testid="user-message">
+        <p>Can you explain the chain rule in calculus?</p>
+      </div>
+      <div data-testid="assistant-message">
+        <p>The chain rule is a formula for computing the derivative of a composite function.</p>
+        <p>If <code>y = f(g(x))</code>, then:</p>
+        <pre><code class="language-text">dy/dx = f'(g(x)) * g'(x)</code></pre>
+        <p>For example, if <code>y = sin(x²)</code>:</p>
+        <ol>
+          <li>Outer function: sin(u)</li>
+          <li>Inner function: u = x²</li>
+          <li>Chain rule: cos(x²) · 2x</li>
+        </ol>
+      </div>
+      <div data-testid="user-message">
+        <p>What about higher-order chains?</p>
+      </div>
+      <div data-testid="assistant-message">
+        <p>For nested compositions, apply the rule recursively.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

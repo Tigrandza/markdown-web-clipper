@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wikipedia article with multiple wikitables</title>
+</head>
+<body>
+  <main id="content">
+    <article>
+      <h1>Programming language comparison</h1>
+
+      <p>The article body contains three wikitables, plus surrounding prose
+      that the extractor must include in addition to the table contents.</p>
+
+      <h2>Year of first release</h2>
+      <table class="wikitable sortable">
+        <thead>
+          <tr><th>Language</th><th>Year</th><th>Designer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lisp</td><td>1958</td><td>John McCarthy</td></tr>
+          <tr><td>C</td><td>1972</td><td>Dennis Ritchie</td></tr>
+          <tr><td>Python</td><td>1991</td><td>Guido van Rossum</td></tr>
+          <tr><td>JavaScript</td><td>1995</td><td>Brendan Eich</td></tr>
+          <tr><td>Rust</td><td>2010</td><td>Graydon Hoare</td></tr>
+        </tbody>
+      </table>
+
+      <p>The above table sorts on Year by default; we expect the converter
+      to preserve cell order without acting on the sort metadata.</p>
+
+      <h2>Typing discipline</h2>
+      <table class="wikitable">
+        <thead>
+          <tr><th>Language</th><th>Static</th><th>Dynamic</th><th>Strong</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Haskell</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Python</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>JavaScript</td><td>No</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Memory management</h2>
+      <table class="wikitable">
+        <thead>
+          <tr><th>Language</th><th>Strategy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>C</td><td>Manual (malloc/free)</td></tr>
+          <tr><td>Java</td><td>Tracing GC</td></tr>
+          <tr><td>Rust</td><td>Compile-time ownership + borrow checker</td></tr>
+          <tr><td>Go</td><td>Concurrent tracing GC</td></tr>
+        </tbody>
+      </table>
+
+      <p>Three tables, each rendering as a valid GFM table in the Markdown
+      output.</p>
+    </article>
+  </main>
+</body>
+</html>

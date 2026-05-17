@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Strikethrough fixture</title>
+</head>
+<body>
+  <article>
+    <h1>Strikethrough variants</h1>
+    <p>HTML has three semi-equivalent strikethrough elements that all map to
+    GFM <code>~~text~~</code>: <code>&lt;del&gt;</code> (semantic deletion),
+    <code>&lt;s&gt;</code> (no longer relevant), and <code>&lt;strike&gt;</code>
+    (deprecated, but still appears in the wild). The Joplin GFM plugin
+    handles all three.</p>
+
+    <p>Using <code>&lt;del&gt;</code>: The <del>stable Promise.allSettled</del> is now baseline.</p>
+
+    <p>Using <code>&lt;s&gt;</code>: This price is <s>$99.99</s> $79.99 today only.</p>
+
+    <p>Using <code>&lt;strike&gt;</code>: We <strike>used to ship CommonJS</strike> now ship pure ESM.</p>
+
+    <p>Combined with other inline marks: <del><strong>Heavily revised</strong></del> draft now reads cleanly.</p>
+
+    <p>Expected: every variant becomes <code>~~text~~</code>; nested
+    formatting like <code>&lt;del&gt;&lt;strong&gt;X&lt;/strong&gt;&lt;/del&gt;</code>
+    becomes <code>~~**X**~~</code>.</p>
+  </article>
+</body>
+</html>

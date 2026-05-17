@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GitHub README rendered code block fixture</title>
+</head>
+<body>
+  <article>
+    <h1>GitHub-flavored rendered code block</h1>
+    <p>GitHub renders fenced code blocks from README.md into a structure that
+    wraps a <code>&lt;pre&gt;</code> with <code>class="notranslate"</code> and
+    a <code>&lt;code&gt;</code> inside that. The language is preserved as a
+    <code>language-*</code> class. There is typically a "Copy" button that
+    must NOT leak into the converted Markdown.</p>
+
+    <div class="highlight highlight-source-typescript notranslate position-relative overflow-auto" dir="auto">
+      <pre class="notranslate"><code class="language-typescript"><span class="pl-k">interface</span> <span class="pl-en">User</span> {
+  <span class="pl-c1">id</span>: <span class="pl-en">string</span>;
+  <span class="pl-c1">name</span>: <span class="pl-en">string</span>;
+}
+
+<span class="pl-k">export</span> <span class="pl-k">function</span> <span class="pl-en">greet</span>(user: <span class="pl-en">User</span>): <span class="pl-en">string</span> {
+  <span class="pl-k">return</span> <span class="pl-s">`Hello, <span class="pl-s1"><span class="pl-kos">${</span>user.name<span class="pl-kos">}</span></span>!`</span>;
+}
+</code></pre>
+      <button class="ClipboardButton" aria-label="Copy">Copy</button>
+    </div>
+
+    <p>Expected fenced output: <code>```typescript</code>; the Copy button text MUST be excluded.</p>
+  </article>
+</body>
+</html>

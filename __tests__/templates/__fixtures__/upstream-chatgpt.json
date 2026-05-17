@@ -1,0 +1,21 @@
+{
+  "id": "upstream:chatgpt",
+  "schemaVersion": "0.1.0",
+  "name": "ChatGPT (upstream)",
+  "behavior": "create",
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "AI chats",
+  "noteContentFormat": "{{selectorHtml:.markdown.prose|replace:\"<br>\":\"\\n\"|markdown}}",
+  "properties": [
+    { "name": "title", "value": "{{title}}", "type": "text" },
+    { "name": "conversation_url", "value": "{{url}}", "type": "text" },
+    { "name": "site", "value": "ChatGPT", "type": "text" },
+    { "name": "created", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+    { "name": "tags", "value": "ai-chat, chatgpt", "type": "multitext" }
+  ],
+  "triggers": [
+    "https://chatgpt.com/share",
+    "https://chatgpt.com/c",
+    "schema:@Conversation"
+  ]
+}

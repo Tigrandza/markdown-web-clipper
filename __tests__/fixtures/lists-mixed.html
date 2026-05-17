@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mixed lists fixture (ordered + unordered + tasks, deeply nested)</title>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Mixed and nested lists</h1>
+
+      <p>The Phase 1 release plan has both numbered milestones and
+      bulleted sub-items, plus task-list checkboxes for tracked work.</p>
+
+      <ol>
+        <li>
+          Wave 1 — Bootstrap
+          <ul>
+            <li>Install dependencies</li>
+            <li>Configure WXT</li>
+            <li>
+              Initialize shadcn/ui
+              <ol>
+                <li>Pick base color (zinc)</li>
+                <li>Generate components</li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Wave 2 — Test infrastructure
+          <ul>
+            <li>vitest.config.ts</li>
+            <li>30+ HTML fixtures</li>
+            <li>
+              Probe defuddle/node API shape
+              <ul class="task-list">
+                <li><input type="checkbox" disabled checked> Try async-function</li>
+                <li><input type="checkbox" disabled checked> Try class</li>
+                <li><input type="checkbox" disabled checked> Record outcome</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Wave 3 — Pipeline
+          <ol>
+            <li>Defuddle integration</li>
+            <li>Turndown integration</li>
+            <li>
+              Custom rules
+              <ul>
+                <li>math-rule.ts</li>
+                <li>code-rule.ts</li>
+              </ul>
+            </li>
+          </ol>
+        </li>
+      </ol>
+
+      <p>Expected output: the converter must preserve nesting depth
+      consistently across <code>ol</code> ↔ <code>ul</code> transitions
+      and produce GFM task list syntax for the inner checklist.</p>
+    </article>
+  </main>
+</body>
+</html>

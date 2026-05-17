@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Task lists fixture</title>
+</head>
+<body>
+  <article>
+    <h1>Task list (GFM checkbox syntax)</h1>
+    <p>GFM task lists are <code>&lt;ul&gt; &gt; &lt;li&gt; &gt; &lt;input
+    type="checkbox" disabled&gt;</code>. The Joplin GFM plugin converts each
+    <code>&lt;li&gt;</code> with a leading checkbox into <code>- [ ]</code>
+    or <code>- [x]</code> depending on the <code>checked</code> attribute.</p>
+
+    <ul class="task-list">
+      <li><input type="checkbox" disabled> Write the plan</li>
+      <li><input type="checkbox" disabled checked> Bootstrap WXT</li>
+      <li><input type="checkbox" disabled checked> Stand up vitest infra</li>
+      <li><input type="checkbox" disabled> Source 30+ HTML fixtures</li>
+      <li>
+        <input type="checkbox" disabled> Implement pipeline
+        <ul class="task-list">
+          <li><input type="checkbox" disabled checked> Defuddle integration</li>
+          <li><input type="checkbox" disabled> Turndown rules</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p>Expected output:</p>
+    <pre><code>- [ ] Write the plan
+- [x] Bootstrap WXT
+- [x] Stand up vitest infra
+- [ ] Source 30+ HTML fixtures
+- [ ] Implement pipeline
+  - [x] Defuddle integration
+  - [ ] Turndown rules
+</code></pre>
+  </article>
+</body>
+</html>

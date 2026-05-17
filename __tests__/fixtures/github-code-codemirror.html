@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CodeMirror rendered code block fixture</title>
+</head>
+<body>
+  <article>
+    <h1>CodeMirror 6 rendered output</h1>
+    <p>CodeMirror 6 wraps its rendered content in
+    <code>div.cm-editor &gt; div.cm-scroller &gt; div.cm-content</code>, and
+    EACH LINE is a separate <code>div.cm-line</code>. There is no
+    <code>&lt;pre&gt;</code> tag. The detector must reconstruct the textual
+    content by joining cm-line nodes with newlines, and language hints come
+    from a <code>data-language</code> attribute on <code>cm-editor</code>.</p>
+
+    <div class="cm-editor cm-focused" data-language="json">
+      <div class="cm-scroller">
+        <div class="cm-content" contenteditable="true">
+          <div class="cm-line">{</div>
+          <div class="cm-line">  "name": "clipper",</div>
+          <div class="cm-line">  "version": "0.1.0",</div>
+          <div class="cm-line">  "scripts": {</div>
+          <div class="cm-line">    "dev": "wxt"</div>
+          <div class="cm-line">  }</div>
+          <div class="cm-line">}</div>
+        </div>
+      </div>
+    </div>
+
+    <p>Expected fenced output: <code>```json</code> with newline-joined cm-line content.</p>
+  </article>
+</body>
+</html>

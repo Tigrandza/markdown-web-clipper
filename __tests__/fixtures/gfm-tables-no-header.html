@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GFM table — no thead</title>
+</head>
+<body>
+  <article>
+    <h1>Headerless table (no thead element)</h1>
+    <p>HTML tables without an explicit <code>&lt;thead&gt;</code> are common
+    on legacy sites and inside data dumps. GFM Markdown REQUIRES a header
+    row, so the converter MUST synthesize one — either by treating the
+    first <code>&lt;tr&gt;</code> as the header or by inserting an empty
+    header row above the body.</p>
+
+    <table>
+      <tr><td>apples</td><td>3</td><td>fruit</td></tr>
+      <tr><td>bread</td><td>1</td><td>bakery</td></tr>
+      <tr><td>milk</td><td>2</td><td>dairy</td></tr>
+    </table>
+
+    <p>Expected: a synthesized header row plus the
+    <code>|---|---|---|</code> separator so the GFM table parses as a
+    valid table downstream.</p>
+  </article>
+</body>
+</html>

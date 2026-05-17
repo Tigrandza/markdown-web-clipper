@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Native MathML fixture (no rendering library)</title>
+</head>
+<body>
+  <article>
+    <h1>Bare &lt;math&gt; element</h1>
+    <p>Modern browsers (Chrome 109+) render <code>&lt;math&gt;</code> natively
+    without any JavaScript library. The custom Turndown rule MUST detect a
+    bare <code>&lt;math&gt;</code> element and convert it to LaTeX via
+    temml / mathml-to-latex.</p>
+
+    <p>Mass-energy equivalence inline:
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup>
+      </math>
+      .</p>
+
+    <p>Block math (display attribute set to "block"):</p>
+    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+      <mrow>
+        <msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup>
+        <mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
+        <mo>d</mo><mi>x</mi>
+        <mo>=</mo>
+        <mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo>
+        <mo>−</mo>
+        <mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo>
+      </mrow>
+    </math>
+
+    <p>Expected: inline → <code>$E = mc^2$</code>; block →
+    <code>$$\int_a^b f(x)\,dx = F(b) - F(a)$$</code>. Detection key is
+    <code>&lt;math&gt;</code> with <code>display="block"</code> ⇒
+    <code>$$…$$</code>; otherwise <code>$…$</code>.</p>
+  </article>
+</body>
+</html>

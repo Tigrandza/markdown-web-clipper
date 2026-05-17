@@ -1,0 +1,23 @@
+{
+  "id": "upstream:arxiv",
+  "schemaVersion": "0.1.0",
+  "name": "arXiv (upstream)",
+  "behavior": "create",
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "Papers",
+  "noteContentFormat": "{{content}}",
+  "properties": [
+    { "name": "title", "value": "{{title}}", "type": "text" },
+    { "name": "authors", "value": "{{author}}", "type": "multitext" },
+    { "name": "url", "value": "{{url}}", "type": "text" },
+    { "name": "published", "value": "{{published|date:\"YYYY-MM-DD\"}}", "type": "date" },
+    { "name": "description", "value": "{{description}}", "type": "text" },
+    { "name": "tags", "value": "paper, arxiv", "type": "multitext" }
+  ],
+  "triggers": [
+    "https://arxiv.org/abs/",
+    "https://arxiv.org/pdf/",
+    "https://arxiv.org/html/",
+    "schema:@ScholarlyArticle"
+  ]
+}

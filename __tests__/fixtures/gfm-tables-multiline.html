@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GFM table — multiline cells</title>
+</head>
+<body>
+  <article>
+    <h1>Table with &lt;br&gt; producing multiline cell content</h1>
+    <p>GFM does not natively support newlines inside cells. The Joplin
+    plugin replaces <code>&lt;br&gt;</code> with <code>&lt;br&gt;</code>
+    HTML literal in the Markdown output (NOT a real newline) so that the
+    table remains a valid single-row block.</p>
+
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Name</td>
+          <td>Tigran<br>Davtyan<br>(extension author)</td>
+        </tr>
+        <tr>
+          <td>Address</td>
+          <td>123 Main St<br>Apt 4B<br>Yerevan</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Expected: each <code>&lt;br&gt;</code> becomes the literal HTML
+    <code>&lt;br&gt;</code> in the cell, NOT a newline.</p>
+  </article>
+</body>
+</html>

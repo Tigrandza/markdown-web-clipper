@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Photography — sample article with images</title>
+  <meta name="author" content="Clipper Test Suite">
+  <meta name="description" content="A media-bearing fixture article used by Clipper's Playwright e2e harness for image-mode coverage. The images use data: URIs so the harness doesn't depend on the public internet or generate real network fetches.">
+</head>
+<body>
+  <header><nav>Sidebar links the fixture should NOT include in the clip</nav></header>
+  <main>
+    <article>
+      <h1>Photography</h1>
+      <p class="byline">By Clipper Test Suite — published 2025-04-01</p>
+      <p>
+        Photography is the practice of capturing light, often using a camera,
+        to create durable images. The earliest surviving photograph dates to
+        the 1820s; the modern medium combines optics, chemistry, and now
+        computational imaging.
+      </p>
+
+      <h2>Composition</h2>
+      <p>
+        Compositional rules — rule of thirds, leading lines, framing — guide
+        the photographer's choice of where to point the lens and what to
+        exclude from the frame.
+      </p>
+
+      <!-- A handful of inline images. Real articles have JPEGs over HTTP;
+           we use 1×1 transparent GIFs as data URIs so:
+             (1) the fetch-image pipeline (createLimiter+fetcher) gets a real
+                 byte stream to chew on (data URLs are fetchable via fetch()),
+             (2) no public internet dependency,
+             (3) the byte payload stays tiny so the spec runs fast. -->
+      <!-- Use https:// image URLs (NOT data: URIs) so Defuddle keeps the
+           images in the cleaned DOM. The fetcher's SSRF guard will reject
+           the fetch (these example.com URLs aren't real images), so each
+           image lands in imageMap as `{error:'fetch'}` and the Turndown
+           rule's D-30 fall-back emits `![alt](src)` with the original URL.
+           That's enough to verify the image-mode pipeline contract: the
+           offscreen image pre-pass walked the DOM, the imageMap has entries,
+           and the markdown emits the original URL for failed ones.
+           Larger explicit width/height so Defuddle's <33px tracker-pixel
+           filter doesn't drop these images. -->
+      <p>
+        <img src="https://example.com/photography/composed-shot.png" alt="A composed shot" width="640" height="480">
+      </p>
+      <p>
+        <img src="https://example.com/photography/second-shot.png" alt="A second composed shot" width="640" height="480">
+      </p>
+      <p>
+        <img src="https://example.com/photography/third-shot.png" alt="A third image" width="800" height="600">
+      </p>
+
+      <h2>Lighting</h2>
+      <p>
+        Light is the raw material. Photographers learn to read its direction,
+        intensity, color temperature, and softness, and to shape it with
+        modifiers when the available light won't do.
+      </p>
+
+      <p>
+        And one final image so the article has more than three:
+        <img src="https://example.com/photography/fourth-shot.png" alt="A fourth image" width="640" height="480">
+      </p>
+    </article>
+  </main>
+  <aside>Sidebar that should be stripped</aside>
+  <footer>Footer noise</footer>
+</body>
+</html>

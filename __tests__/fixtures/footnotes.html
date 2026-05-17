@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Footnotes fixture</title>
+</head>
+<body>
+  <article>
+    <h1>Article with Wikipedia-style footnotes</h1>
+    <p>Defuddle's standardized footnote shape pairs a superscript reference
+    in body text (<code>sup &gt; a[href^="#fn"]</code>) with a list of
+    backlinked footnote definitions at the end (an
+    <code>&lt;ol class="footnotes"&gt;</code> or <code>&lt;section
+    role="doc-endnotes"&gt;</code>). The converter MUST emit
+    <code>[^1]</code> markers and a footnote definition block.</p>
+
+    <p>The Manhattan Project's first detonation was code-named Trinity<sup id="fnref:1"><a href="#fn:1" class="footnote-ref">[1]</a></sup>.
+    The yield was approximately 21 kilotons<sup id="fnref:2"><a href="#fn:2" class="footnote-ref">[2]</a></sup>,
+    surprising even Robert Oppenheimer<sup id="fnref:3"><a href="#fn:3" class="footnote-ref">[3]</a></sup>.</p>
+
+    <section class="footnotes" role="doc-endnotes">
+      <ol>
+        <li id="fn:1">Trinity was conducted on July 16, 1945, at the White Sands Proving Ground.<a href="#fnref:1" class="footnote-back">↩</a></li>
+        <li id="fn:2">Original estimates ranged from 5 to 10 kilotons; the actual figure was much higher.<a href="#fnref:2" class="footnote-back">↩</a></li>
+        <li id="fn:3">"Now I am become Death, the destroyer of worlds." — quoted from the Bhagavad Gita.<a href="#fnref:3" class="footnote-back">↩</a></li>
+      </ol>
+    </section>
+
+    <p>Expected output: body text contains <code>[^1]</code>, <code>[^2]</code>,
+    <code>[^3]</code>; a definitions section follows with
+    <code>[^1]: Trinity was conducted…</code> etc.</p>
+  </article>
+</body>
+</html>

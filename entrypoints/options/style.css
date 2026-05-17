@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Tailwind v4's @tailwindcss/vite plugin generates per-entrypoint CSS, so each
+   entrypoint imports the shared shadcn token sheet (assets/style.css) directly.
+   Same pattern as entrypoints/popup/style.css. */
+@import "../../assets/style.css";
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}

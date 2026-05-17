@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rouge code block fixture (Jekyll)</title>
+</head>
+<body>
+  <article>
+    <h1>Rouge dialect</h1>
+    <p>Rouge wraps the code in a <code>div.highlight</code> and uses a
+    <code>language-*</code> class on the wrapper rather than the inner
+    <code>&lt;code&gt;</code>. Some Jekyll themes also nest a <code>table.rouge-code</code>
+    for line numbers — the detector MUST climb the parent chain to find the
+    language token.</p>
+
+    <div class="language-ruby highlighter-rouge">
+      <div class="highlight">
+        <pre class="highlight"><code><span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="nb">name</span><span class="p">)</span>
+  <span class="s2">"Hello, </span><span class="si">#{</span><span class="nb">name</span><span class="si">}</span><span class="s2">!"</span>
+<span class="k">end</span>
+
+<span class="nb">puts</span> <span class="n">greet</span><span class="p">(</span><span class="s2">"world"</span><span class="p">)</span>
+</code></pre>
+      </div>
+    </div>
+
+    <p>Expected fenced output: <code>```ruby</code>.</p>
+  </article>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>highlight.js code block fixture</title>
+</head>
+<body>
+  <article>
+    <h1>highlight.js dialect</h1>
+    <p>highlight.js (hljs) tags both the wrapper class <code>hljs</code> and a
+    secondary <code>language-*</code> class. Detection MUST tolerate the
+    presence of the bare <code>hljs</code> class without confusing it for the
+    language token.</p>
+
+    <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fibonacci</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> n
+    a, b = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>):
+        a, b = b, a + b
+    <span class="hljs-keyword">return</span> b
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    <span class="hljs-built_in">print</span>(fibonacci(<span class="hljs-number">10</span>))
+</code></pre>
+
+    <p>Expected fenced output: <code>```python</code>.</p>
+  </article>
+</body>
+</html>

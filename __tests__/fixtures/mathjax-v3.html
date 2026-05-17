@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MathJax v3 rendered DOM fixture</title>
+</head>
+<body>
+  <article>
+    <h1>MathJax v3 rendered output</h1>
+    <p>MathJax v3 emits a custom element <code>&lt;mjx-container&gt;</code>
+    rather than a script tag. The original LaTeX is preserved in
+    <code>mjx-assistive-mml</code> as MathML, AND on the container's
+    <code>aria-label</code>, AND in the <code>data-original-source</code>
+    attribute (when configured). Defuddle full standardizes to MathML and
+    then to LaTeX via temml/mathml-to-latex.</p>
+
+    <p>Inline math: Euler's identity reads as
+      <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" tabindex="0">
+        <mjx-math class="MJX-TEX">
+          <mjx-msup>
+            <mjx-mi class="mjx-i"><mjx-c>e</mjx-c></mjx-mi>
+            <mjx-script><mjx-c>i</mjx-c><mjx-mi class="mjx-i"><mjx-c>π</mjx-c></mjx-mi></mjx-script>
+          </mjx-msup>
+          <mjx-mo><mjx-c>+</mjx-c></mjx-mo>
+          <mjx-mn><mjx-c>1</mjx-c></mjx-mn>
+          <mjx-mo><mjx-c>=</mjx-c></mjx-mo>
+          <mjx-mn><mjx-c>0</mjx-c></mjx-mn>
+        </mjx-math>
+        <mjx-assistive-mml unselectable="on" display="inline">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup>
+            <mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn>
+          </math>
+        </mjx-assistive-mml>
+      </mjx-container>
+    , which connects e, i, π, 1, and 0.</p>
+
+    <p>Block math:</p>
+    <mjx-container class="MathJax" jax="CHTML" display="true" tabindex="0">
+      <mjx-math display="true">∑_{n=1}^{∞} 1/n²</mjx-math>
+      <mjx-assistive-mml unselectable="on" display="block">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+          <munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mo>∞</mo></munderover>
+          <mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac>
+          <mo>=</mo>
+          <mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac>
+        </math>
+      </mjx-assistive-mml>
+    </mjx-container>
+
+    <p>Expected: inline as <code>$e^{i\pi} + 1 = 0$</code>, block as
+    <code>$$\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$$</code>.</p>
+  </article>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Plain pre/code fixture (no language indicator)</title>
+</head>
+<body>
+  <article>
+    <h1>Plain &lt;pre&gt;&lt;code&gt; with no language hint</h1>
+    <p>This is the worst-case fallback: no class, no data-attribute, no
+    syntax tokens. The detector must emit a fenced block with NO language
+    tag (i.e., a bare <code>```</code>) and preserve whitespace exactly.</p>
+
+    <pre><code>function add(a, b) {
+  return a + b;
+}
+
+const result = add(2, 3);
+console.log(result);
+</code></pre>
+
+    <p>Expected fenced output: bare <code>```</code> opener, content
+    preserved including trailing newline, and a closing <code>```</code>.</p>
+  </article>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shiki code block fixture</title>
+</head>
+<body>
+  <article>
+    <h1>Shiki dialect (Astro / Vue / VitePress)</h1>
+    <p>Shiki publishes the language as <code>data-lang</code> on the
+    <code>&lt;pre&gt;</code> element. There is typically NO
+    <code>language-*</code> class. The detection rule MUST consult
+    <code>data-lang</code> as a fallback signal.</p>
+
+    <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0" data-lang="rust"><code><span class="line"><span style="color:#F97583">fn</span> <span style="color:#B392F0">main</span>() {</span>
+<span class="line">    <span style="color:#6F42C1">println!</span>(<span style="color:#9ECBFF">"Hello, world!"</span>);</span>
+<span class="line">}</span></code></pre>
+
+    <p>Expected fenced output: <code>```rust</code>.</p>
+  </article>
+</body>
+</html>

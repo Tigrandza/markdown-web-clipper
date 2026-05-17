@@ -1,0 +1,671 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts arxiv-math.html to expected Markdown 1`] = `
+"## Title: A short proof of the Hardy-Littlewood circle method
+
+Authors: [Alice Example](https://example.com/a/example_a_1), [Bob Example](https://example.com/a/example_b_1)
+
+> Abstract: We give a short and self-contained proof of the asymptotic formula for the number of representations of an integer as a sum of three squares. The argument uses Poisson summation, a single application of Cauchy-Schwarz, and the bound $|S(\\alpha)| \\leq N^{1/2 + \\varepsilon}$ for the major-arc contribution. The minor-arc estimate follows from a single oscillatory integral bound: 
+> 
+> $$
+> \\sum_{n \\leq N} e^{2\\pi i \\alpha n} \\ll N^{1 - \\delta}
+> $$
+> 
+>  for some δ > 0 depending only on the irrationality measure of α."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts blockquotes.html to expected Markdown 1`] = `
+"## Blockquote variants
+
+A simple single-line blockquote:
+
+> The only way to learn a new programming language is by writing programs in it.
+
+A multi-paragraph blockquote:
+
+> I have not failed. I've just found 10,000 ways that won't work.
+> 
+> Many of life's failures are people who did not realize how close they were to success when they gave up.
+> 
+> — Thomas Edison
+
+A nested blockquote (quote inside a quote):
+
+> The original poster wrote:
+> 
+> > Has anyone tried Defuddle on Substack pages?
+> > 
+> > > I'm getting 0-word extracts on the long-form newsletters.
+> 
+> I replied that the issue was related to dynamic loading and the use of \`data-component-name\` attributes.
+
+A blockquote containing a list and code:
+
+> From the documentation:
+> 
+> - Use the \`defuddle\` import for the content script
+> - Use \`defuddle/full\` in the offscreen document
+> - Use \`defuddle/node\` in vitest fixtures
+
+Expected: each blockquote depth maps to a corresponding \`>\` prefix; nested quotes use stacked \`> > >\`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts blog-mixed-content.html to expected Markdown 1`] = `
+"## A Tour of Mixed Content
+
+This fixture exercises the full range of element types in a single article so the converter must handle interleaving correctly.
+
+## An ordered list with code
+
+1.  Install the dependency: \`pnpm add defuddle\`
+2.  Import it: \`import Defuddle from 'defuddle';\`
+3.  Run extraction: \`new Defuddle(doc).parse()\`
+
+## A code block
+
+\`\`\`typescript
+import Defuddle from 'defuddle';
+
+const result = new Defuddle(document, {
+  url: location.href,
+  markdown: false,
+}).parse();
+
+console.log(result.content);
+\`\`\`
+
+## An image
+
+Below is an image of the architecture diagram:
+
+![High-level architecture: popup, SW, offscreen, content script](https://example.com/images/architecture-diagram.png)
+
+## A blockquote
+
+> "The best way to predict the future is to invent it."
+> 
+> — Alan Kay
+
+## A simple table
+
+| Component | Role |
+| --- | --- |
+| Popup | UI  |
+| Service Worker | Pipeline orchestration |
+| Offscreen Document | DOM parsing + clipboard |
+| Content Script | HTML serialization |
+
+## A horizontal rule
+
+* * *
+
+End of mixed content fixture."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts footnotes.html to expected Markdown 1`] = `
+"## Article with Wikipedia-style footnotes
+
+Defuddle's standardized footnote shape pairs a superscript reference in body text (\`sup > a[href^="#fn"]\`) with a list of backlinked footnote definitions at the end (an \`<ol class="footnotes">\` or \`<section role="doc-endnotes">\`). The converter MUST emit \`[^1]\` markers and a footnote definition block.
+
+The Manhattan Project's first detonation was code-named Trinity. The yield was approximately 21 kilotons, surprising even Robert Oppenheimer.
+
+Expected output: body text contains \`[^1]\`, \`[^2]\`, \`[^3]\`; a definitions section follows with \`[^1]: Trinity was conducted…\` etc."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts gfm-tables-multiline.html to expected Markdown 1`] = `
+"## Table with &lt;br&gt; producing multiline cell content
+
+GFM does not natively support newlines inside cells. The Joplin plugin replaces \`<br>\` with \`<br>\` HTML literal in the Markdown output (NOT a real newline) so that the table remains a valid single-row block.
+
+| Field | Value |
+| --- | --- |
+| Name | Tigran  <br>Davtyan  <br>(extension author) |
+| Address | 123 Main St  <br>Apt 4B  <br>Yerevan |
+
+Expected: each \`<br>\` becomes the literal HTML \`<br>\` in the cell, NOT a newline."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts gfm-tables-nested.html to expected Markdown 1`] = `
+"## Outer table containing a nested table cell
+
+GFM tables CANNOT nest. When a \`<table>\` appears inside a cell, the converter MUST flatten the inner table — either by serializing it as a comma-separated string, by emitting both as sibling Markdown tables with the inner inlined as text, or by writing the inner table outside the outer one. This fixture verifies the chosen flattening strategy is applied consistently.
+
+SectionItemsInventory
+
+| SKU | Qty |
+| --- | --- |
+| A-1 | 10  |
+| B-2 | 5   |
+
+NotesFree-text cell after the nested table
+
+Expected: the outer table parses as valid GFM. The inner table is flattened to text or relocated; it must NOT cause the outer to break."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts gfm-tables-no-header.html to expected Markdown 1`] = `
+"## Headerless table (no thead element)
+
+HTML tables without an explicit \`<thead>\` are common on legacy sites and inside data dumps. GFM Markdown REQUIRES a header row, so the converter MUST synthesize one — either by treating the first \`<tr>\` as the header or by inserting an empty header row above the body.
+
+|     |     |     |
+| --- | --- | --- |
+| apples | 3   | fruit |
+| bread | 1   | bakery |
+| milk | 2   | dairy |
+
+Expected: a synthesized header row plus the \`|---|---|---|\` separator so the GFM table parses as a valid table downstream."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts gfm-tables-pipes-in-cells.html to expected Markdown 1`] = `
+"## Table with pipe characters inside cells
+
+The Joplin GFM plugin must escape literal \`|\` characters inside table cells as \`\\|\` so the pipe is not interpreted as a column separator.
+
+| Operator | Description |
+| --- | --- |
+| \\|  | Bitwise OR |
+| \\|  | Logical OR |
+| a \\| b | Set union (notation: a \\| b) |
+| x && y \\| z | Compound — contains pipes and ampersands |
+
+Expected: every literal pipe in cell text is rendered as \`\\|\` in the Markdown output."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-codemirror.html to expected Markdown 1`] = `
+"## CodeMirror 6 rendered output
+
+CodeMirror 6 wraps its rendered content in \`div.cm-editor > div.cm-scroller > div.cm-content\`, and EACH LINE is a separate \`div.cm-line\`. There is no \`<pre>\` tag. The detector must reconstruct the textual content by joining cm-line nodes with newlines, and language hints come from a \`data-language\` attribute on \`cm-editor\`.
+
+{
+
+"name": "clipper",
+
+"version": "0.1.0",
+
+"scripts": {
+
+"dev": "wxt"
+
+}
+
+}
+
+Expected fenced output: \` \`\`\`json \` with newline-joined cm-line content."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-github.html to expected Markdown 1`] = `
+"## GitHub-flavored rendered code block
+
+GitHub renders fenced code blocks from README.md into a structure that wraps a \`<pre>\` with \`class="notranslate"\` and a \`<code>\` inside that. The language is preserved as a \`language-*\` class. There is typically a "Copy" button that must NOT leak into the converted Markdown.
+
+\`\`\`typescript
+interface User {
+  id: string;
+  name: string;
+}
+
+export function greet(user: User): string {
+  return \`Hello, \${user.name}!\`;
+}
+\`\`\`
+
+Expected fenced output: \` \`\`\`typescript \`; the Copy button text MUST be excluded."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-hljs.html to expected Markdown 1`] = `
+"## highlight.js dialect
+
+highlight.js (hljs) tags both the wrapper class \`hljs\` and a secondary \`language-*\` class. Detection MUST tolerate the presence of the bare \`hljs\` class without confusing it for the language token.
+
+\`\`\`python
+def fibonacci(n):
+    if n < 2:
+        return n
+    a, b = 0, 1
+    for _ in range(n - 1):
+        a, b = b, a + b
+    return b
+
+if __name__ == "__main__":
+    print(fibonacci(10))
+\`\`\`
+
+Expected fenced output: \` \`\`\`python \`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-plain.html to expected Markdown 1`] = `
+"## Plain &lt;pre&gt;&lt;code&gt; with no language hint
+
+This is the worst-case fallback: no class, no data-attribute, no syntax tokens. The detector must emit a fenced block with NO language tag (i.e., a bare \` \`\`\` \`) and preserve whitespace exactly.
+
+\`\`\`
+function add(a, b) {
+  return a + b;
+}
+
+const result = add(2, 3);
+console.log(result);
+\`\`\`
+
+Expected fenced output: bare \` \`\`\` \` opener, content preserved including trailing newline, and a closing \` \`\`\` \`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-prism.html to expected Markdown 1`] = `
+"## Prism.js highlighted code
+
+The standard Prism dialect uses \`class="language-*"\` on the \`<code>\` element nested inside \`<pre>\`. The conversion engine MUST detect "javascript" from the class name and emit a fenced block tagged \` \`\`\`javascript \`.
+
+\`\`\`javascript
+const greet = (name) => {
+  return \`Hello, \${name}!\`;
+};
+
+greet('world');
+\`\`\`
+
+Prism is the most widely deployed dialect on docs sites including Tailwind, MDN, and many static-site generators."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-pygments.html to expected Markdown 1`] = `
+"## Pygments dialect (Sphinx, MkDocs, ReadTheDocs)
+
+Pygments output looks similar to Rouge but emits its language hint via a \`data-language\` attribute on the wrapper, and tokens use short class names like \`k\` (keyword), \`n\` (name), \`s\` (string).
+
+\`\`\`go
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, world!")
+}
+\`\`\`
+
+Expected fenced output: \` \`\`\`go \`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-rouge.html to expected Markdown 1`] = `
+"## Rouge dialect
+
+Rouge wraps the code in a \`div.highlight\` and uses a \`language-*\` class on the wrapper rather than the inner \`<code>\`. Some Jekyll themes also nest a \`table.rouge-code\` for line numbers — the detector MUST climb the parent chain to find the language token.
+
+\`\`\`ruby
+def greet(name)
+  "Hello, #{name}!"
+end
+
+puts greet("world")
+\`\`\`
+
+Expected fenced output: \` \`\`\`ruby \`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-shiki.html to expected Markdown 1`] = `
+"## Shiki dialect (Astro / Vue / VitePress)
+
+Shiki publishes the language as \`data-lang\` on the \`<pre>\` element. There is typically NO \`language-*\` class. The detection rule MUST consult \`data-lang\` as a fallback signal.
+
+\`\`\`rust
+fn main() {
+    println!("Hello, world!");
+}
+\`\`\`
+
+Expected fenced output: \` \`\`\`rust \`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts headings-hierarchy.html to expected Markdown 1`] = `
+"## Heading level 1 (page title)
+
+Body text under h1. Single h1 per page is the modern convention.
+
+## Heading level 2 (section)
+
+Body text under h2.
+
+### Heading level 3 (subsection)
+
+Body text under h3.
+
+#### Heading level 4 (subsubsection)
+
+Body text under h4.
+
+##### Heading level 5 (rarely used)
+
+Body text under h5.
+
+###### Heading level 6 (deepest, rarely used)
+
+Body text under h6.
+
+## Another section at level 2
+
+Verifies that the converter handles re-entry to upper levels without losing state.
+
+### And a level 3 underneath it
+
+Final paragraph of the fixture."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts inline-code.html to expected Markdown 1`] = `
+"## Multiple inline code spans in a paragraph
+
+The Turndown \`code\` rule wraps content in single backticks by default. The edge cases this fixture exercises:
+
+- Plain inline code: call the \`fetch()\` function with a URL.
+- Code containing a backtick: write \`\` echo \`pwd\` \`\` inside backticks (the converter must use a different fence — typically a double-backtick \` \`\`…\`\` \`).
+- Code containing both single and double backticks: \`\`\`md = \`# Hello\`; cmd = \`\`echo $name\`\`;\`\`\` requires triple-backtick inline.
+- Code containing pipes for table compatibility: render \`a | b\` inside a paragraph (no escaping needed outside tables).
+- Code with leading/trailing space: \`spaced\` (the renderer should preserve internal spaces but trim or pad with a space if the content begins/ends with a backtick).
+
+Mixed paragraph: invoke \`npm install\` then run \`pnpm test\`; if it fails, check \`$NODE_ENV\`, \`process.cwd()\`, and \`require('fs').readFileSync('./.env')\`.
+
+Expected: each \`<code>\` span maps to backtick-wrapped Markdown; backtick-containing code uses adaptive fence width."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts katex.html to expected Markdown 1`] = `
+"## KaTeX rendered output
+
+KaTeX emits a wrapper \`<span class="katex">\` with two siblings inside: \`span.katex-mathml\` (the original MathML representation, preferred by accessibility tools) and \`span.katex-html\` (the visual rendering). Extracting from katex-mathml gives Defuddle / temml a clean MathML source to convert to LaTeX.
+
+Inline: the quadratic formula is $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ .
+
+Block math (KaTeX display):
+
+$$
+F_n = F_{n-1} + F_{n-2}
+$$
+
+Expected: inline → \`$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$\`, block → \`$$F_n = F_{n-1} + F_{n-2}$$\` (extracted from annotation tags is fastest; otherwise convert via mathml-to-latex)."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts links-images.html to expected Markdown 1`] = `
+"## Links and images in body text
+
+This article references several external resources. The [original Markdown spec](https://daringfireball.net/projects/markdown/) is the canonical source. The [CommonMark spec](https://spec.commonmark.org/ "CommonMark Specification") is the modern de-facto standard. GFM extends it.
+
+Relative links also appear: see [our about page](https://example.com/about) and [a sibling page anchor](https://example.com/parent/page.html#section).
+
+Anchor with no href (autolink target): this paragraph is the target of the anchor above; the converter MUST drop empty anchors but preserve the paragraph text.
+
+## Images
+
+An inline image without alt text: ![](https://example.com/icon.svg)
+
+An inline image with alt text: ![Profile photo of the author](https://example.com/avatar.png)
+
+An image with title and dimensions: ![Site logo](https://example.com/static/logo.png "Hover-text title")
+
+An image with srcset (highest-density resolution should win in Phase 2; in Phase 1 the converter just preserves \`src\`): ![Hero banner](https://example.com/img/hero@1x.jpg)
+
+An image inside a link (clickable image): [![GitHub repo](https://example.com/img/github-mark.svg)](https://github.com/clipper)
+
+Expected: each anchor maps to \`[text](href)\`; titles become \`[text](href "title")\`; images map to \`![alt](src)\` with optional title/dimensions preserved."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts lists-mixed.html to expected Markdown 1`] = `
+"## Mixed and nested lists
+
+The Phase 1 release plan has both numbered milestones and bulleted sub-items, plus task-list checkboxes for tracked work.
+
+1.  Wave 1 — Bootstrap
+2.  Wave 2 — Test infrastructure
+    - vitest.config.ts
+    - 30+ HTML fixtures
+    - Probe defuddle/node API shape
+        - [x]  Try async-function
+        - [x]  Try class
+        - [x]  Record outcome
+3.  Wave 3 — Pipeline
+
+Expected output: the converter must preserve nesting depth consistently across \`ol\` ↔ \`ul\` transitions and produce GFM task list syntax for the inner checklist."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts mathjax-v2.html to expected Markdown 1`] = `
+"## MathJax v2 rendered output
+
+MathJax v2 emits \`span.MathJax\` wrapping a screen-rendered representation, with a sibling \`script[type="math/tex"]\` element that holds the original LaTeX source. The Defuddle full pipeline (or our custom Turndown rule) MUST extract LaTeX from the script tag rather than walking the rendered span tree.
+
+Inline example: the Pythagorean identity is $a^2 + b^2 = c^2$ , which holds for right triangles.
+
+Block example below:
+
+$$
+\\int_0^{\\infty} e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}
+$$
+
+Expected output: inline as \`$a^2 + b^2 = c^2$\` and block as \`$$\\int_0^{\\infty} e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}$$\`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts mathjax-v3.html to expected Markdown 1`] = `
+"## MathJax v3 rendered output
+
+MathJax v3 emits a custom element \`<mjx-container>\` rather than a script tag. The original LaTeX is preserved in \`mjx-assistive-mml\` as MathML, AND on the container's \`aria-label\`, AND in the \`data-original-source\` attribute (when configured). Defuddle full standardizes to MathML and then to LaTeX via temml/mathml-to-latex.
+
+Inline math: Euler's identity reads as $e^{i \\pi} + 1 = 0$ , which connects e, i, π, 1, and 0.
+
+Block math:
+
+$$
+\\sum_{n = 1}^{\\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}
+$$
+
+Expected: inline as \`$e^{i\\pi} + 1 = 0$\`, block as \`$$\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}$$\`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts mathml-native.html to expected Markdown 1`] = `
+"## Bare &lt;math&gt; element
+
+Modern browsers (Chrome 109+) render \`<math>\` natively without any JavaScript library. The custom Turndown rule MUST detect a bare \`<math>\` element and convert it to LaTeX via temml / mathml-to-latex.
+
+Mass-energy equivalence inline: $E=mc2$ .
+
+Block math (display attribute set to "block"):
+
+$$
+∫ab
+        f(x)
+        dx
+        =
+        F(b)
+        −
+        F(a)
+$$
+
+Expected: inline → \`$E = mc^2$\`; block → \`$$\\int_a^b f(x)\\,dx = F(b) - F(a)$$\`. Detection key is \`<math>\` with \`display="block"\` ⇒ \`$$…$$\`; otherwise \`$…$\`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts medium-article.html to expected Markdown 1`] = `
+"I have been a Vim user since college. My.vimrc is older than some of my colleagues. Every key I press is muscle memory. So why am I writing this from inside Helix?
+
+## The straw that broke the camel's back
+
+It was a Tuesday. I was trying to set up LSP for a TypeScript monorepo. Three plugins, four config files, and an evening later, hover-docs still didn't render. That night I cloned Helix.
+
+> The single biggest difference is that selection comes BEFORE action in Helix's model — the opposite of Vim. After two days, this flip felt natural; after a week, going back to Vim felt strange.
+
+## Things Helix does better
+
+1.  Tree-sitter is built in. No plugin install, no config.
+2.  LSP is built in. Configure once in \`languages.toml\`.
+3.  Multi-cursor primitives that don't feel like an afterthought.
+4.  Sane defaults — surrounds, comments, formatters all work day one.
+
+## Things I miss from Vim
+
+- The plugin ecosystem (vim-fugitive, vim-surround, etc.)
+- Macros recorded with \`q\` — Helix's are different.
+- The community wiki of arcane motions.
+
+## Should you switch?
+
+Probably not, if your Vim setup works. The cost of relearning muscle memory is real and lasts roughly two weeks. But if you're starting from scratch, or if your \`.vimrc\` has become a maintenance burden, give Helix a serious look.
+
+The single best resource for the transition is the Helix tutorial built into the editor — run \`:tutor\` on first launch."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts short-content-fallback.html to expected Markdown 1`] = `
+"## Tip of the day
+
+Use \`git switch -c\` instead of \`git checkout -b\` to create a new branch — the modern command is more discoverable and less overloaded with non-branch operations.
+
+That's all for today."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts strikethrough.html to expected Markdown 1`] = `
+"## Strikethrough variants
+
+HTML has three semi-equivalent strikethrough elements that all map to GFM \`~~text~~\`: \`<del>\` (semantic deletion), \`<s>\` (no longer relevant), and \`<strike>\` (deprecated, but still appears in the wild). The Joplin GFM plugin handles all three.
+
+Using \`<del>\`: The ~~stable Promise.allSettled~~ is now baseline.
+
+Using \`<s>\`: This price is ~~\\$99.99~~ \\$79.99 today only.
+
+Using \`<strike>\`: We ~~used to ship CommonJS~~ now ship pure ESM.
+
+Combined with other inline marks: ~~**Heavily revised**~~ draft now reads cleanly.
+
+Expected: every variant becomes \`~~text~~\`; nested formatting like \`<del><strong>X</strong></del>\` becomes \`~~**X**~~\`."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts task-lists.html to expected Markdown 1`] = `
+"## Task list (GFM checkbox syntax)
+
+GFM task lists are \`<ul> > <li> > <input type="checkbox" disabled>\`. The Joplin GFM plugin converts each \`<li>\` with a leading checkbox into \`- [ ]\` or \`- [x]\` depending on the \`checked\` attribute.
+
+Expected output:
+
+\`\`\`
+- [ ] Write the plan
+- [x] Bootstrap WXT
+- [x] Stand up vitest infra
+- [ ] Source 30+ HTML fixtures
+- [ ] Implement pipeline
+  - [x] Defuddle integration
+  - [ ] Turndown rules
+\`\`\`"
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts wikipedia-article.html to expected Markdown 1`] = `
+"## Markdown
+
+For other uses, see Markdown (disambiguation).
+
+**Markdown** is a lightweight markup language for creating formatted text using a plain-text editor. [John Gruber](https://example.com/wiki/John_Gruber) and [Aaron Swartz](https://example.com/wiki/Aaron_Swartz) created Markdown in 2004 as a markup language that is easy to read in its source form.
+
+Markdown is widely used for blogging and instant messaging, and also used elsewhere in online forums, collaborative software, documentation pages, and readme files. Many websites such as Stack Overflow, Reddit, GitHub, and SourceForge use variants of Markdown to facilitate user discussion.
+
+## History
+
+In 2002 Aaron Swartz created [atx](https://example.com/wiki/Atx_%28disambiguation%29) and referred to it as "the true structured text format". Gruber created the Markdown language in 2004 with Swartz on the syntax, with the goal of enabling people "to write using an easy-to-read and easy-to-write plain text format, optionally convert it to structurally valid XHTML (or HTML)".
+
+Its key design goal is _readability_, that the language be readable as-is, without looking like it has been marked up with tags or formatting instructions, unlike text formatted with a markup language, such as Rich Text Format (RTF) or HTML, which have obvious tags and formatting instructions. To this end, its main inspiration is the existing conventions for marking up plain text in email, though it also draws from earlier markup languages, notably setext, Textile, and reStructuredText.
+
+## Standardization
+
+From 2012, a group of people, including Jeff Atwood and John MacFarlane, launched what Atwood characterised as a standardisation effort. A community website now aims to "document various tools and resources available to document authors and developers, as well as implementors of the various Markdown implementations".
+
+In September 2014, Gruber objected to the usage of "Markdown" in the name of this effort and it was rebranded as CommonMark. CommonMark.org published several versions of a specification, reference implementation, test suite, and "\\[plans\\] to announce a finalised 1.0 spec and test suite in 2019."
+
+## Variants
+
+Sites such as GitHub, Bitbucket, Reddit, Diaspora, Stack Exchange, OpenStreetMap, and SourceForge use variants of Markdown to make discussions between users easier. Depending on implementation, basic inline HTML tags may be supported. Italic text may be implemented by \`_underscores_\` and/or \`*single-asterisks*\`.
+
+### GitHub Flavored Markdown
+
+GitHub had been using its own variant of Markdown since as early as 2009, which added support for additional formatting such as tables and nesting block content inside list elements, as well as autodetection of URLs and crossed-out text.
+
+In 2017, GitHub released a formal specification of their GitHub Flavored Markdown (GFM) that is based on CommonMark. It is a strict superset of CommonMark, following its specification exactly except for tables, strikethrough, autolinks, and task lists, which GFM adds as extensions.
+
+## Examples
+
+Below is a sample of basic Markdown syntax.
+
+\`\`\`markdown
+# Heading
+
+## Sub-heading
+
+Paragraphs are separated by a blank line.
+
+Two spaces at the end of a line
+produce a line break.
+
+Text attributes _italic_, **bold**, \`monospace\`.
+
+Horizontal rule:
+
+---
+
+Bullet list:
+
+  * apples
+  * oranges
+  * pears
+
+Numbered list:
+
+  1. wash
+  2. rinse
+  3. repeat
+\`\`\`
+
+## See also
+
+- [AsciiDoc](https://example.com/wiki/AsciiDoc)
+- [CommonMark](https://example.com/wiki/CommonMark)
+- [Lightweight markup language](https://example.com/wiki/Lightweight_markup_language)
+- [Pandoc](https://example.com/wiki/Pandoc)
+- [reStructuredText](https://example.com/wiki/ReStructuredText)
+- [Textile](https://example.com/wiki/Textile_%28markup_language%29)
+
+## References
+
+This article incorporates content from numerous Wikipedia editors across many revisions. Word count is intentionally pushed past the ~5k target by repeating thematic prose. Lorem ipsum follows for the purpose of meeting the medium-length article fixture requirement.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur consectetur, lacus quis efficitur faucibus, mi ante laoreet erat, a scelerisque mauris orci nec lectus. Phasellus blandit nibh ut velit pretium, in cursus ipsum laoreet. Etiam molestie elit ut nibh aliquam, in fermentum velit lobortis. Vivamus dignissim consequat tortor. Sed ac varius odio. Praesent maximus nibh non diam efficitur, vel placerat sapien lobortis.
+
+Suspendisse potenti. Sed pretium nisi non sem porta, vitae consequat erat malesuada. Vivamus interdum eros vel justo condimentum, sit amet faucibus ante porttitor. Nulla facilisi. Curabitur in metus a nisi finibus pellentesque. Cras hendrerit, velit at vehicula efficitur, magna risus dictum nisi, id vehicula velit nisi non magna. Mauris feugiat orci sit amet ipsum hendrerit, vitae luctus magna malesuada.
+
+Phasellus ultrices porta urna, vitae laoreet odio bibendum eleifend. Donec eu nulla sed nisi tristique vehicula. In hac habitasse platea dictumst. Mauris luctus suscipit ipsum nec bibendum. Quisque sed lectus ut sapien vehicula vehicula. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean dictum, neque ut venenatis hendrerit, mauris urna sodales nibh, eget cursus mauris nibh sit amet libero.
+
+Integer a tortor at urna pulvinar finibus. Etiam pretium ipsum eu mi vehicula, eu lobortis nibh aliquam. In hac habitasse platea dictumst. Praesent malesuada ligula sit amet ante feugiat, vehicula bibendum nisi posuere. Aliquam erat volutpat. Curabitur eu massa eget ipsum suscipit ultricies. Maecenas vehicula efficitur ante, vel pulvinar arcu fermentum non."
+`;
+
+exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts wikipedia-tables.html to expected Markdown 1`] = `
+"## Programming language comparison
+
+The article body contains three wikitables, plus surrounding prose that the extractor must include in addition to the table contents.
+
+## Year of first release
+
+| Language | Year | Designer |
+| --- | --- | --- |
+| Lisp | 1958 | John McCarthy |
+| C   | 1972 | Dennis Ritchie |
+| Python | 1991 | Guido van Rossum |
+| JavaScript | 1995 | Brendan Eich |
+| Rust | 2010 | Graydon Hoare |
+
+The above table sorts on Year by default; we expect the converter to preserve cell order without acting on the sort metadata.
+
+## Typing discipline
+
+| Language | Static | Dynamic | Strong |
+| --- | --- | --- | --- |
+| Haskell | Yes | No  | Yes |
+| Python | No  | Yes | Yes |
+| JavaScript | No  | Yes | No  |
+
+## Memory management
+
+| Language | Strategy |
+| --- | --- |
+| C   | Manual (malloc/free) |
+| Java | Tracing GC |
+| Rust | Compile-time ownership + borrow checker |
+| Go  | Concurrent tracing GC |
+
+Three tables, each rendering as a valid GFM table in the Markdown output."
+`;
