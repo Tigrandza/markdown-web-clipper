@@ -5,6 +5,12 @@ import * as SeparatorPrimitive from "@radix-ui/react-separator"
 
 import { cn } from "@/lib/utils"
 
+// Restyled per .design/DECISIONS.md — verified unchanged. Already a 1px
+// `bg-border` hairline at horizontal or vertical orientation, matching the
+// canvas's separator usage across Settings sections. No class changes needed;
+// comment exists to document the explicit decision (vs. silently leaving the
+// file alone, which would imply the polish pass forgot it).
+
 const Separator = React.forwardRef<
   React.ElementRef<typeof SeparatorPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>

@@ -7,6 +7,10 @@ import { type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { toggleVariants } from "@/components/ui/toggle"
 
+// Restyled per .design/DECISIONS.md — segmented-control container with a
+// hairline border, 6px radius, 2px inner padding, gap between items.
+// Items inherit toggleVariants (ink-fill on active per the updated base).
+
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants>
 >({
@@ -21,7 +25,10 @@ const ToggleGroup = React.forwardRef<
 >(({ className, variant, size, children, ...props }, ref) => (
   <ToggleGroupPrimitive.Root
     ref={ref}
-    className={cn("flex items-center justify-center gap-1", className)}
+    className={cn(
+      "inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5",
+      className
+    )}
     {...props}
   >
     <ToggleGroupContext.Provider value={{ variant, size }}>

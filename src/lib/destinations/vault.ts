@@ -157,6 +157,27 @@ export async function saveToVault(
     await mdWritable.write(opts.markdown);
     await mdWritable.close();
 
+    // Post-write visibility check (quick-260524-ve3).
+    // `close()` on FileSystemWritableFileStream resolves when the OPFS/FSA
+    // write completes, but on some platforms a subsequent same-handle lookup
+    // can race observability. We do a defensive getFileHandle round-trip
+    // against `clippingsDir` to PROVE the entry is queryable before the
+    // caller turns around and dispatches `obsidian://open?file=<savedAs>`.
+    // If this throws we surface a clear error — the .md write claimed
+    // success per close() but the FSA layer can't see it (would be a real
+    // bug to investigate, NOT silently allow the caller to fire a dispatch
+    // that's guaranteed to fail).
+    try {
+      await clippingsDir.getFileHandle(mdName, { create: false });
+    } catch (err) {
+      return {
+        ok: false,
+        error: {
+          message: `Vault write completed but file is not yet visible (${err instanceof Error ? err.message : String(err)}). Try again.`,
+        },
+      };
+    }
+
     return {
       ok: true,
       savedAs: `${CLIPPINGS_DIR}/${mdName}`,
@@ -238,6 +259,27 @@ export async function saveToVault(
   const mdWritable = await mdHandle.createWritable();
   await mdWritable.write(opts.markdown);
   await mdWritable.close();
+
+  // Post-write visibility check (quick-260524-ve3).
+  // `close()` on FileSystemWritableFileStream resolves when the OPFS/FSA
+  // write completes, but on some platforms a subsequent same-handle lookup
+  // can race observability. We do a defensive getFileHandle round-trip
+  // against `clippingsDir` to PROVE the entry is queryable before the
+  // caller turns around and dispatches `obsidian://open?file=<savedAs>`.
+  // If this throws we surface a clear error — the .md write claimed
+  // success per close() but the FSA layer can't see it (would be a real
+  // bug to investigate, NOT silently allow the caller to fire a dispatch
+  // that's guaranteed to fail).
+  try {
+    await clippingsDir.getFileHandle(mdName, { create: false });
+  } catch (err) {
+    return {
+      ok: false,
+      error: {
+        message: `Vault write completed but file is not yet visible (${err instanceof Error ? err.message : String(err)}). Try again.`,
+      },
+    };
+  }
 
   return {
     ok: true,

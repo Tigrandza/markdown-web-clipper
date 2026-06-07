@@ -5,6 +5,7 @@ import TurndownService from '@joplin/turndown';
 import { gfm } from '@joplin/turndown-plugin-gfm';
 import { mathRule } from './math-rule';
 import { fencedCodeBlockRule } from './code-rule';
+import { complexTableRule } from './complex-table-rule';
 import { buildImgRule, type ImageRuleCtx } from '@/lib/images/turndownRule';
 
 /**
@@ -44,6 +45,17 @@ export function buildTurndown(opts?: BuildOptions): TurndownService {
 
   // GFM bundle: tables + strikethrough + taskListItems (CONV-03, CONV-06)
   td.use(gfm);
+
+  // Complex-table fix (quick-260524-udm): tables with descendant
+  // rowspan/colspan>=2 emit as raw <table> outerHTML. GFM's pipe
+  // grammar can't represent rowspan/colspan; flattening them produces
+  // pipe-count-mismatched rows that Obsidian renders as literal `|`
+  // text. Registration order is AFTER `td.use(gfm)`: Turndown's
+  // addRule unshifts → most-recently-added wins selector race →
+  // complexTable is checked first on every <table>. Simple tables
+  // fall through to gfm's `table` rule because complexTable's filter
+  // returns false when hasRowOrColSpan reports no descendant span >= 2.
+  td.addRule('complexTable', complexTableRule);
 
   // CONV-04: <math data-latex=""> elements (Defuddle standardizes math here)
   td.addRule('math', mathRule);

@@ -29,3 +29,30 @@ export async function getImageMode(): Promise<ImageMode> {
 export async function setImageMode(mode: ImageMode): Promise<void> {
   await chrome.storage.local.set({ [STORAGE_KEY]: mode });
 }
+
+/**
+ * Resolve the effective image mode for a clip in offscreen PROCESS_HTML.
+ *
+ * Precedence (REVERSED 2026-05-24 quick-260524-wxv):
+ *   1. `msgImageMode` — the user's explicit popup choice (from chrome.storage
+ *      via the SW envelope). Wins unconditionally when present.
+ *   2. `templateImageMode` — the template's recommended default (e.g. Article
+ *      → 'reference', AI Chat → 'skip'). Applies only when the user hasn't
+ *      picked a mode.
+ *   3. `'reference'` — the D-25 baseline default.
+ *
+ * Pre-fix: `templateImageMode ?? msgImageMode ?? 'reference'` silently
+ * overrode the user — Article's hardcoded 'reference' beat a popup 'base64'
+ * pick on every Wikipedia / article-shaped page (user-reported via
+ * Field_marshal_(United_Kingdom).md clip).
+ *
+ * Selection-mode coerce at entrypoints/offscreen/main.ts line ~168
+ * (`imgMode = 'reference'`) is unaffected — that path returns BEFORE the
+ * template resolution branch ever runs (line 188 early return).
+ */
+export function resolveImgMode(
+  msgImageMode: ImageMode | undefined,
+  templateImageMode: ImageMode | undefined,
+): ImageMode {
+  return msgImageMode ?? templateImageMode ?? 'reference';
+}

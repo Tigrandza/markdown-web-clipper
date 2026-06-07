@@ -3,72 +3,198 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* H1 (UAT.md / 03-UAT.md gap H1; closes plan-13 SUMMARY's documented
-   out-of-scope shadcn CSS-variable token sheet item). Three blocks per
-   shadcn v4 + Tailwind v4 install convention
-   (https://ui.shadcn.com/docs/tailwind-v4):
+/* =========================================================
+   Clipper design tokens (rust palette — locked per .design/DECISIONS.md)
+   Foundation pass — only this file + public/fonts/ + BrandMark are new.
+   Per-surface restyles come next, gated on user approval.
+   ========================================================= */
 
-     (1) :root  — light palette (19 standard shadcn vars)
-     (2) .dark  — dark palette (same 19 vars, distinct values)
-     (3) @theme inline — aliases Tailwind utility colors to var(--*) so
-         utilities like `bg-background`, `text-foreground`, `border-input`
-         actually resolve to the var values. WITHOUT this block the token
-         sheet is wired but Tailwind utilities ignore it.
+/* ---------- Self-hosted fonts ----------
+   Variable WOFF2s downloaded from Google Fonts (latin + latin-ext subsets).
+   Bundled via public/fonts/ → extension root /fonts/. No remote requests
+   at runtime — important for the MV3 first-paint budget and CSP posture. */
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-tight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-tight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
-   Loaded by BOTH entrypoints/options/style.css AND entrypoints/popup/style.css
-   via @import "../../assets/style.css" — single edit covers both surfaces.
-
-   Cascade chain: <html class="dark"> (set by src/lib/theme/apply.ts per
-   plan-13) → @custom-variant dark (&:is(.dark *)) selector matches every
-   descendant under .dark → .dark { --background: ...; --foreground: ...; }
-   overrides :root values → @theme inline aliases mean utilities resolve
-   to the new values → shadcn primitives render with dark palette. */
-
+/* =========================================================
+   LIGHT — Rust palette
+   Stone neutrals + restrained terracotta accent.
+   Source: .design/project/tokens.css `.palette-rust` (light) +
+           DECISIONS.md "accent restraint" rule.
+   ========================================================= */
 :root {
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(0 0% 3.9%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(0 0% 3.9%);
+  /* shadcn-named tokens (preserve existing component class usage) */
+  --background: hsl(40 13% 98%);                /* design --bg #fafaf9 */
+  --foreground: hsl(24 10% 10%);                /* design --fg #1c1917 */
+  --card: hsl(0 0% 100%);                       /* design --bg-elevated #ffffff */
+  --card-foreground: hsl(24 10% 10%);
   --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(0 0% 3.9%);
-  --primary: hsl(221.2 83.2% 53.3%);
-  --primary-foreground: hsl(210 40% 98%);
-  --secondary: hsl(217.2 91.2% 59.8%);
-  --secondary-foreground: hsl(222.2 47.6% 11.2%);
-  --muted: hsl(210 40% 96.1%);
-  --muted-foreground: hsl(215.4 16.3% 46.9%);
-  --accent: hsl(142.1 76.2% 36.3%);
-  --accent-foreground: hsl(355.7 100% 97.3%);
-  --destructive: hsl(0 84.2% 60.2%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(214.3 31.8% 91.4%);
-  --input: hsl(214.3 31.8% 91.4%);
-  --ring: hsl(221.2 83.2% 53.3%);
+  --popover-foreground: hsl(24 10% 10%);
+  --primary: hsl(24 10% 10%);                   /* ink — design --primary #1c1917 */
+  --primary-foreground: hsl(40 13% 98%);        /* design --primary-fg */
+  --secondary: hsl(40 6% 90%);                  /* design --bg-subtle reused */
+  --secondary-foreground: hsl(24 10% 10%);
+  --muted: hsl(40 6% 96%);                      /* design --bg-subtle #f5f5f4 */
+  --muted-foreground: hsl(28 4% 32%);           /* design --fg-muted #57534e */
+  --accent: hsl(15 70% 41%);                    /* rust — design --accent #b4451f */
+  --accent-foreground: hsl(0 0% 100%);          /* design --accent-fg */
+  --destructive: hsl(0 71% 35%);                /* design --danger #991b1b */
+  --destructive-foreground: hsl(40 13% 98%);
+  --border: hsl(30 7% 90%);                     /* design --border #e7e5e4 */
+  --input: hsl(30 7% 90%);
+  --ring: hsl(15 70% 41%);                      /* design --ring (rust) */
+
+  /* Extra tokens from the design (no shadcn equivalent) */
+  --background-subtle: hsl(40 6% 96%);          /* --bg-subtle */
+  --background-inset: hsl(36 7% 93%);           /* --bg-inset #f0efed */
+  --foreground-strong: hsl(24 14% 4%);          /* --fg-strong #0c0a09 */
+  --foreground-faint: hsl(28 6% 56%);           /* --fg-faint #a8a29e */
+  --border-strong: hsl(28 5% 82%);              /* --border-strong #d6d3d1 */
+  --border-faint: hsl(40 7% 94%);               /* --border-faint #f1efed */
+  --primary-hover: hsl(24 14% 4%);
+  --accent-hover: hsl(15 71% 35%);              /* #9a3a1a */
+  --accent-subtle: hsl(20 73% 94%);             /* #fbeae3 */
+  --accent-border: hsl(18 65% 82%);             /* #efc4b3 */
+  --accent-ink: hsl(15 75% 24%);                /* #6e2710 */
+  --success: hsl(142 71% 25%);                  /* #166534 */
+  --success-subtle: hsl(141 84% 93%);           /* #dcfce7 */
+  --success-border: hsl(142 76% 86%);
+  --success-ink: hsl(142 72% 20%);
+  --warn: hsl(15 70% 41%);                      /* rust again — design ties warn to accent */
+  --warn-subtle: hsl(20 73% 94%);
+  --warn-border: hsl(18 65% 82%);
+  --warn-ink: hsl(15 75% 24%);
+  --danger-subtle: hsl(0 86% 94%);              /* #fee2e2 */
+  --danger-border: hsl(0 93% 89%);              /* #fecaca */
+  --danger-ink: hsl(0 63% 31%);                 /* #7f1d1d */
+  --info: hsl(220 9% 38%);                      /* #4b5563 */
+  --info-subtle: hsl(30 5% 95%);                /* #f1f1f0 */
+  --info-border: hsl(28 5% 82%);
+  --info-ink: hsl(24 10% 10%);
+  --link: hsl(15 70% 41%);
+  --link-hover: hsl(15 71% 35%);
+  --pro-bg: hsl(15 70% 41%);
+  --pro-fg: hsl(0 0% 100%);
+
+  /* Type stacks */
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    monospace;
+
+  /* Shadows — only on modals & popovers in product chrome */
+  --shadow-popover: 0 4px 16px -2px rgba(20, 15, 10, 0.08),
+    0 2px 4px -1px rgba(20, 15, 10, 0.04);
+  --shadow-modal: 0 24px 60px -16px rgba(20, 15, 10, 0.24),
+    0 8px 16px -4px rgba(20, 15, 10, 0.08);
+  --shadow-toast: 0 12px 32px -8px rgba(20, 15, 10, 0.32),
+    0 4px 8px -2px rgba(20, 15, 10, 0.12);
 }
 
+/* =========================================================
+   DARK — Rust palette
+   Source: .design/project/tokens.css `.palette-rust.dark`.
+   ========================================================= */
 .dark {
-  --background: hsl(222.2 84% 4.9%);
-  --foreground: hsl(210 40% 98%);
-  --card: hsl(222.2 84% 4.9%);
-  --card-foreground: hsl(210 40% 98%);
-  --popover: hsl(222.2 84% 4.9%);
-  --popover-foreground: hsl(210 40% 98%);
-  --primary: hsl(217.2 91.2% 59.8%);
-  --primary-foreground: hsl(222.2 47.6% 11.2%);
-  --secondary: hsl(221.2 83.2% 53.3%);
-  --secondary-foreground: hsl(210 40% 98%);
-  --muted: hsl(217.2 32.6% 17.5%);
-  --muted-foreground: hsl(215 20.2% 65.1%);
-  --accent: hsl(142.1 76.2% 36.3%);
-  --accent-foreground: hsl(355.7 100% 97.3%);
-  --destructive: hsl(0 62.8% 30.6%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(217.2 32.6% 17.5%);
-  --input: hsl(217.2 32.6% 17.5%);
-  --ring: hsl(217.2 91.2% 59.8%);
+  --background: hsl(24 14% 4%);                 /* --bg #0c0a09 */
+  --foreground: hsl(40 6% 96%);                 /* --fg #f5f5f4 */
+  --card: hsl(264 4% 10%);                      /* --bg-elevated #18171a */
+  --card-foreground: hsl(40 6% 96%);
+  --popover: hsl(264 4% 10%);
+  --popover-foreground: hsl(40 6% 96%);
+  --primary: hsl(40 13% 98%);
+  --primary-foreground: hsl(24 14% 4%);
+  --secondary: hsl(264 5% 12%);                 /* --bg-subtle #1c1b1f */
+  --secondary-foreground: hsl(40 6% 96%);
+  --muted: hsl(264 5% 12%);
+  --muted-foreground: hsl(28 6% 56%);            /* --fg-muted #a8a29e */
+  --accent: hsl(16 72% 59%);                    /* lifted rust #e07a4f */
+  --accent-foreground: hsl(20 60% 7%);          /* #1c0f08 */
+  --destructive: hsl(0 84% 60%);                /* #ef4444 */
+  --destructive-foreground: hsl(40 13% 98%);
+  --border: hsl(24 8% 15%);                     /* --border #2a2724 */
+  --input: hsl(24 8% 15%);
+  --ring: hsl(16 72% 59%);
+
+  --background-subtle: hsl(264 5% 12%);
+  --background-inset: hsl(255 14% 9%);           /* --bg-inset #15141a */
+  --foreground-strong: hsl(40 13% 98%);
+  --foreground-faint: hsl(28 4% 32%);
+  --border-strong: hsl(28 5% 21%);               /* --border-strong #3a3733 */
+  --border-faint: hsl(24 6% 13%);
+  --primary-hover: hsl(0 0% 100%);
+  --accent-hover: hsl(17 82% 67%);               /* #f08e63 */
+  --accent-subtle: hsl(16 53% 11%);              /* #2a160c */
+  --accent-border: hsl(16 63% 21%);              /* #5a2a14 */
+  --accent-ink: hsl(17 82% 67%);
+  --success: hsl(142 71% 45%);
+  --success-subtle: hsl(150 50% 11%);
+  --success-border: hsl(149 44% 22%);
+  --success-ink: hsl(141 79% 73%);
+  --warn: hsl(16 72% 59%);
+  --warn-subtle: hsl(16 53% 11%);
+  --warn-border: hsl(16 63% 21%);
+  --warn-ink: hsl(17 82% 67%);
+  --danger-subtle: hsl(0 50% 12%);
+  --danger-border: hsl(0 51% 23%);
+  --danger-ink: hsl(0 94% 82%);
+  --info: hsl(28 6% 56%);
+  --info-subtle: hsl(264 5% 12%);
+  --info-border: hsl(24 8% 15%);
+  --info-ink: hsl(30 7% 90%);
+  --link: hsl(16 72% 59%);
+  --link-hover: hsl(17 82% 67%);
+  --pro-bg: hsl(16 72% 59%);
+  --pro-fg: hsl(20 60% 7%);
 }
 
+/* =========================================================
+   Tailwind v4 @theme — aliases every token (including the extras)
+   so utilities resolve. Without entries here, `bg-accent-subtle` /
+   `text-warn-ink` etc. silently no-op (this is the #1 v4 footgun).
+   ========================================================= */
 @theme inline {
+  /* Type families */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* shadcn role aliases */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -88,4 +214,36 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Extras — reachable via bg-*, text-*, border-*, ring-* utilities */
+  --color-background-subtle: var(--background-subtle);
+  --color-background-inset: var(--background-inset);
+  --color-foreground-strong: var(--foreground-strong);
+  --color-foreground-faint: var(--foreground-faint);
+  --color-border-strong: var(--border-strong);
+  --color-border-faint: var(--border-faint);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+  --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-border: var(--success-border);
+  --color-success-ink: var(--success-ink);
+  --color-warn: var(--warn);
+  --color-warn-subtle: var(--warn-subtle);
+  --color-warn-border: var(--warn-border);
+  --color-warn-ink: var(--warn-ink);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-border: var(--danger-border);
+  --color-danger-ink: var(--danger-ink);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-border: var(--info-border);
+  --color-info-ink: var(--info-ink);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-pro-bg: var(--pro-bg);
+  --color-pro-fg: var(--pro-fg);
 }

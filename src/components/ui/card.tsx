@@ -2,6 +2,11 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+// Restyled per .design/DECISIONS.md / .design/project/ui.jsx:108. Flat
+// 1px-bordered surface at 8px radius. NO shadow (the redesign reserves
+// shadows for dialog / popover / toast surfaces — Cards stay flat per the
+// editorial calm-software direction).
+
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -9,7 +14,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-lg border bg-card text-card-foreground shadow-sm",
+      "rounded-lg border border-border bg-card text-card-foreground",
       className
     )}
     {...props}

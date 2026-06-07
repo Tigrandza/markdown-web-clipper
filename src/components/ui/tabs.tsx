@@ -5,6 +5,10 @@ import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { cn } from "@/lib/utils"
 
+// Restyled per .design/DECISIONS.md — flat, full-width tab bar with a 2px
+// rust underline on the active trigger (anchored to the bottom border so
+// it visually overlaps the list's hairline). Replaces the prior pill style.
+
 const Tabs = TabsPrimitive.Root
 
 const TabsList = React.forwardRef<
@@ -14,7 +18,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+      "flex h-9 w-full items-stretch border-b border-border bg-transparent p-0 text-muted-foreground",
       className
     )}
     {...props}
@@ -29,7 +33,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+      "relative inline-flex flex-1 items-center justify-center whitespace-nowrap px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:text-foreground-faint disabled:opacity-60 data-[state=active]:text-foreground-strong data-[state=active]:font-semibold data-[state=active]:after:absolute data-[state=active]:after:left-3 data-[state=active]:after:right-3 data-[state=active]:after:-bottom-px data-[state=active]:after:h-[2px] data-[state=active]:after:bg-accent data-[state=active]:after:rounded-full",
       className
     )}
     {...props}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wikipedia article with rowspan/colspan wikitable</title>
+</head>
+<body>
+  <main id="content">
+    <article>
+      <h1>First Lords of the Admiralty (1801-1964) — sample shape</h1>
+
+      <p>The table below mirrors the structure of the upstream
+      Wikipedia "First Lord of the Admiralty" page that produces
+      invalid GFM via the current Turndown pipeline. Eight header
+      columns, rowspan continuation rows, and a colspan footer row.</p>
+
+      <table class="wikitable">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Portrait</th>
+            <th>Name</th>
+            <th>Term begin</th>
+            <th>Term end</th>
+            <th>Time in office</th>
+            <th>Monarch</th>
+            <th>Ministry</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>—</td>
+            <td><a href="/wiki/Henry_Addington">Addington</a></td>
+            <td rowspan="2">1801</td>
+            <td>1804</td>
+            <td>3 years</td>
+            <td rowspan="4">George III</td>
+            <td>Addington</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>—</td>
+            <td>Dundas</td>
+            <td>1805</td>
+            <td>1 year</td>
+            <td>Pitt II</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>—</td>
+            <td>Middleton</td>
+            <td>1805</td>
+            <td>1806</td>
+            <td>1 year</td>
+            <td>Pitt II</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>—</td>
+            <td>Grey</td>
+            <td>1806</td>
+            <td>1807</td>
+            <td>1 year</td>
+            <td>Talents</td>
+          </tr>
+          <tr>
+            <td colspan="8">Source: officeholders compiled from
+            standard reference works; abbreviated for fixture purposes.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Trailing prose after the rowspan/colspan table — must be
+      included by the extractor.</p>
+    </article>
+  </main>
+</body>
+</html>
