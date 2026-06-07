@@ -19,6 +19,7 @@ export default defineConfig({
       'entrypoints/**/*.test.tsx',
       'src/**/*.test.ts',
       'src/**/*.test.tsx',
+      'scripts/**/*.test.ts',
     ],
     globals: true,
     pool: 'forks',

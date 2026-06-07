@@ -7,12 +7,10 @@
     "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
     "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
   },
-
   "ui_pro": {
     "message": "Pro",
     "description": "Settings sidebar slot 0 label (UI-SPEC line 120)."
   },
-
   "ui_advanced": {
     "message": "Advanced",
     "description": "Settings sidebar section label."
@@ -45,7 +43,6 @@
     "message": "Templates",
     "description": "Settings sidebar section label."
   },
-
   "ui_settings": {
     "message": "Settings",
     "description": "Generic 'Settings' label."
@@ -70,7 +67,6 @@
     "message": "More clip actions",
     "description": "Popup overflow-menu button label."
   },
-
   "ui_destination": {
     "message": "Destination",
     "description": "Generic Destination label."
@@ -99,7 +95,6 @@
     "message": "(optional)",
     "description": "Inline form-label suffix for optional fields."
   },
-
   "ui_default_extraction_mode": {
     "message": "Default extraction mode",
     "description": "Settings → General label."
@@ -120,7 +115,6 @@
     "message": "Auto (per-tab)",
     "description": "Image mode option label."
   },
-
   "ui_full_page": {
     "message": "Full Page",
     "description": "Extraction-mode option label."
@@ -133,7 +127,6 @@
     "message": "Selection",
     "description": "Extraction-mode option label."
   },
-
   "ui_destination_obsidian_uri": {
     "message": "Obsidian URI",
     "description": "Destination option label."
@@ -166,7 +159,6 @@
     "message": "Auto (template auto-pick)",
     "description": "Template picker option label."
   },
-
   "ui_add_rule": {
     "message": "+ Add rule",
     "description": "Site Rules add button."
@@ -279,7 +271,6 @@
     "message": "Loading…",
     "description": "Generic loading indicator label."
   },
-
   "ui_visibility_public": {
     "message": "Public",
     "description": "Gist visibility option."
@@ -288,7 +279,6 @@
     "message": "Secret",
     "description": "Gist visibility option."
   },
-
   "ui_field_page_title": {
     "message": "Page title",
     "description": "Form field label."
@@ -309,7 +299,6 @@
     "message": "ghp_…",
     "description": "Placeholder for GitHub PAT input."
   },
-
   "ui_reset_to_defaults": {
     "message": "Reset to defaults",
     "description": "Settings reset button label."
@@ -330,12 +319,10 @@
     "message": "Type RESET (uppercase) to confirm",
     "description": "Reset confirmation helper text."
   },
-
   "ui_check_for_updates_disabled": {
     "message": "Check for updates (disabled)",
     "description": "Disabled update-checker button label (manual updates ship via CWS)."
   },
-
   "toast_rule_deleted": {
     "message": "Rule deleted",
     "description": "Toast on Site Rule delete."
@@ -472,7 +459,6 @@
     "message": "cloud-sync acknowledged",
     "description": "Toast on cloud-sync warning ack."
   },
-
   "ui_no_log_entries_yet": {
     "message": "No log entries yet.",
     "description": "Empty-state copy in debug log viewer."
@@ -493,7 +479,6 @@
     "message": "All-sites host access (advanced capture)",
     "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
   },
-
   "ui_tab_clip": {
     "message": "Clip",
     "description": "Popup TabsTrigger label for the Clip tab (entrypoints/popup/App.tsx)."
@@ -510,7 +495,6 @@
     "message": "Opening settings…",
     "description": "Popup transient TabsContent body shown while window.close() dispatches (entrypoints/popup/App.tsx)."
   },
-
   "ui_status_extracting": {
     "message": "Extracting…",
     "description": "Popup status line during page extraction (entrypoints/popup/components/StatusLine.tsx)."
@@ -534,8 +518,14 @@
   "ui_status_downloading_images": {
     "message": "Downloading images: $1/$2…",
     "placeholders": {
-      "current": { "content": "$1", "example": "3" },
-      "total": { "content": "$2", "example": "10" }
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
     },
     "description": "Popup status line during image-fetch phase (StatusLine.tsx). $1=current, $2=total."
   },
@@ -543,7 +533,6 @@
     "message": "(rendering…)",
     "description": "Inline preview indicator while TemplateEditor renders the live preview (TemplateEditor.tsx)."
   },
-
   "ui_token_count_empty": {
     "message": "— tokens",
     "description": "TokenFooter empty-state copy before first clip (entrypoints/popup/components/TokenFooter.tsx). Em-dash is U+2014."
@@ -551,15 +540,20 @@
   "ui_token_count_estimate": {
     "message": "~$1 tokens",
     "placeholders": {
-      "count": { "content": "$1", "example": "1,200" }
+      "count": {
+        "content": "$1",
+        "example": "1,200"
+      }
     },
     "description": "TokenFooter estimate format after a clip (TokenFooter.tsx). $1 is the locale-formatted token count."
   },
-
   "ui_path_chip_vault_aria": {
     "message": "Vault: $1",
     "placeholders": {
-      "name": { "content": "$1", "example": "MyVault" }
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
     },
     "description": "PathChip aria-label format (entrypoints/popup/components/PathChip.tsx). $1 is the vault folder name."
   },
@@ -575,11 +569,13 @@
     "message": "Clear",
     "description": "Generic Clear action label (PathChip dropdown destructive item; Destinations clear button)."
   },
-
   "ui_cloud_sync_alert_title": {
     "message": "This folder is in $1.",
     "placeholders": {
-      "service": { "content": "$1", "example": "iCloud Drive" }
+      "service": {
+        "content": "$1",
+        "example": "iCloud Drive"
+      }
     },
     "description": "CloudSyncAlert dialog title (entrypoints/popup/components/CloudSyncAlert.tsx). $1 is the cloud-sync service name."
   },
@@ -603,11 +599,13 @@
     "message": "You can save files here, but \"Open in Obsidian\" won't be able to open them. To use the Obsidian destination, pick your Obsidian vault folder instead.",
     "description": "ObsidianBridgeAlert body explaining the vault mismatch (ObsidianBridgeAlert.tsx, Destinations.tsx)."
   },
-
   "ui_save_to_vault_tooltip": {
     "message": "Save to vault — $1",
     "placeholders": {
-      "name": { "content": "$1", "example": "MyVault" }
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
     },
     "description": "DestinationRow vault button tooltip when configured (entrypoints/popup/components/DestinationRow.tsx). $1=vault name."
   },
@@ -643,12 +641,17 @@
     "message": "Inline base64 (≤200KB each)",
     "description": "ImageModeControl segment tooltip explaining base64 size cap (ImageModeControl.tsx)."
   },
-
   "ui_frontmatter_section_header": {
     "message": "$1 Frontmatter (YAML, $2 keys)",
     "placeholders": {
-      "arrow": { "content": "$1", "example": "▾" },
-      "count": { "content": "$2", "example": "5" }
+      "arrow": {
+        "content": "$1",
+        "example": "▾"
+      },
+      "count": {
+        "content": "$2",
+        "example": "5"
+      }
     },
     "description": "FrontmatterSection collapsible header (entrypoints/popup/components/FrontmatterSection.tsx). $1=▸/▾ disclosure arrow, $2=key count."
   },
@@ -659,12 +662,17 @@
   "error_invalid_yaml_at_line": {
     "message": "Invalid YAML at line $1: $2",
     "placeholders": {
-      "line": { "content": "$1", "example": "3" },
-      "reason": { "content": "$2", "example": "missing colon" }
+      "line": {
+        "content": "$1",
+        "example": "3"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "missing colon"
+      }
     },
     "description": "FrontmatterSection inline YAML parse-error (FrontmatterSection.tsx). $1=line number, $2=parser reason."
   },
-
   "error_paste_token_to_continue": {
     "message": "Paste your token to continue",
     "description": "GistPatPrompt + Destinations inline error when token field is empty (GistPatPrompt.tsx, Destinations.tsx)."
@@ -705,7 +713,6 @@
     "message": "No token saved. Enter a GitHub personal access token (classic) with the gist scope to enable this destination.",
     "description": "Settings → Destinations Gist-section helper when no PAT is configured (Destinations.tsx)."
   },
-
   "ui_loading_editor": {
     "message": "Loading editor…",
     "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
@@ -729,7 +736,10 @@
   "toast_re_saved_as": {
     "message": "Re-saved as $1",
     "placeholders": {
-      "filename": { "content": "$1", "example": "note.md" }
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
     },
     "description": "EditTab toast on successful Re-save (EditTab.tsx). $1=filename."
   },
@@ -752,11 +762,13 @@
   "toast_saved_new_copy": {
     "message": "Saved new copy$1",
     "placeholders": {
-      "filename_suffix": { "content": "$1", "example": " as note.md" }
+      "filename_suffix": {
+        "content": "$1",
+        "example": " as note.md"
+      }
     },
     "description": "EditTab toast on Save-new-copy success (EditTab.tsx). $1 = ' as <filename>.md' OR empty when filename absent."
   },
-
   "error_no_active_tab": {
     "message": "No active tab",
     "description": "ClipTab inline error when chrome.tabs.query returns no active tab (entrypoints/popup/components/ClipTab.tsx)."
@@ -784,39 +796,66 @@
   "toast_could_not_open_folder_picker": {
     "message": "Could not open folder picker: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "AbortError" }
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
     },
     "description": "ClipTab + batch toast on FSA picker failure (ClipTab.tsx, batch/App.tsx). $1=error reason."
   },
   "toast_image_cap_exceeded": {
     "message": "Saved $1/$2 images — page exceeded the $3-image cap",
     "placeholders": {
-      "saved": { "content": "$1", "example": "10" },
-      "requested": { "content": "$2", "example": "12" },
-      "cap": { "content": "$3", "example": "10" }
+      "saved": {
+        "content": "$1",
+        "example": "10"
+      },
+      "requested": {
+        "content": "$2",
+        "example": "12"
+      },
+      "cap": {
+        "content": "$3",
+        "example": "10"
+      }
     },
     "description": "ClipTab success toast when image-cap warning fires (ClipTab.tsx). $1=saved, $2=requested, $3=cap."
   },
   "toast_images_kept_as_urls": {
     "message": "Saved — $1 of $2 images kept as URLs",
     "placeholders": {
-      "kept": { "content": "$1", "example": "3" },
-      "total": { "content": "$2", "example": "10" }
+      "kept": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
     },
     "description": "ClipTab success toast when some images fell back to reference URLs (ClipTab.tsx). $1=kept, $2=total."
   },
   "toast_saved_to_vault_format": {
     "message": "Saved to $1/$2",
     "placeholders": {
-      "vault": { "content": "$1", "example": "MyVault" },
-      "filename": { "content": "$2", "example": "note.md" }
+      "vault": {
+        "content": "$1",
+        "example": "MyVault"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "note.md"
+      }
     },
     "description": "ClipTab vault-save success toast (ClipTab.tsx). $1=vault folder name, $2=filename."
   },
   "toast_saved_as_filename": {
     "message": "Saved as $1",
     "placeholders": {
-      "filename": { "content": "$1", "example": "note.md" }
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
     },
     "description": "ClipTab download-save success toast (ClipTab.tsx). $1=filename."
   },
@@ -831,7 +870,10 @@
   "toast_opened_in_obsidian_format": {
     "message": "Opened in Obsidian — $1",
     "placeholders": {
-      "filename": { "content": "$1", "example": "note.md" }
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
     },
     "description": "ClipTab Obsidian-open success toast (ClipTab.tsx). $1=filename."
   },
@@ -846,7 +888,10 @@
   "toast_github_rate_limit_with_retry": {
     "message": "GitHub rate limit reached — try again in ~$1s",
     "placeholders": {
-      "seconds": { "content": "$1", "example": "60" }
+      "seconds": {
+        "content": "$1",
+        "example": "60"
+      }
     },
     "description": "ClipTab toast on Gist rate-limit with Retry-After (ClipTab.tsx). $1=seconds."
   },
@@ -882,7 +927,6 @@
     "message": "Auto",
     "description": "ClipTab + Settings → General extraction-mode segment label (ClipTab.tsx, General.tsx). Distinct from `ui_image_mode_auto` and `ui_template_auto_pick` — translators may localize differently per context."
   },
-
   "ui_anonymous_error_reports": {
     "message": "Send anonymous error reports (opt-in Sentry)",
     "description": "Settings → Privacy Switch label (entrypoints/options/sections/Privacy.tsx)."
@@ -946,25 +990,33 @@
   "toast_failed_to_clear_vault": {
     "message": "Failed to clear vault: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "permission denied" }
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
     },
     "description": "Settings → Privacy clear-vault error toast (Privacy.tsx). $1=error reason."
   },
   "toast_last_used_preferences_cleared": {
     "message": "Last-used preferences cleared ($1 origin(s))",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     },
     "description": "Settings → Privacy clear-destinations success toast (Privacy.tsx). $1=number of origins cleared."
   },
   "toast_generic_failure": {
     "message": "Failed: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "unknown error" }
+      "reason": {
+        "content": "$1",
+        "example": "unknown error"
+      }
     },
     "description": "Generic operation-failed toast (Destinations.tsx, Privacy.tsx, batch/App.tsx). $1=reason."
   },
-
   "ui_theme_system": {
     "message": "System",
     "description": "Settings → General theme RadioGroup option (entrypoints/options/sections/General.tsx)."
@@ -1005,7 +1057,6 @@
     "message": "When ON, new clips include the YAML frontmatter block automatically. You can still toggle it per clip in the popup.",
     "description": "Settings → General include-frontmatter helper text (General.tsx)."
   },
-
   "ui_loading_shortcuts": {
     "message": "Loading shortcuts…",
     "description": "Settings → Shortcuts loading placeholder (entrypoints/options/sections/Shortcuts.tsx)."
@@ -1022,7 +1073,6 @@
     "message": "Chrome requires shortcut rebinds in its own settings page. Click \"Rebind in Chrome\" on any row to open it — changes take effect immediately, no extension restart needed.",
     "description": "Settings → Shortcuts helper paragraph (Shortcuts.tsx)."
   },
-
   "ui_action_save": {
     "message": "Save",
     "description": "Generic Save button label (TemplateEditor.tsx, SiteRuleEditor.tsx)."
@@ -1051,7 +1101,6 @@
     "message": "Refresh",
     "description": "Settings → Advanced refresh button (Advanced.tsx)."
   },
-
   "ui_back_to_templates": {
     "message": "← Back to templates",
     "description": "Settings → Templates editor breadcrumb (TemplateEditor.tsx). Arrow is U+2190."
@@ -1151,78 +1200,114 @@
   "ui_dialog_delete_user_template": {
     "message": "Delete user template \"$1\"?",
     "placeholders": {
-      "name": { "content": "$1", "example": "My template" }
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
     },
     "description": "Templates section confirm() prompt (Templates.tsx). $1=template name."
   },
   "ui_dialog_delete_custom_rule": {
     "message": "Delete custom rule for \"$1\"?",
     "placeholders": {
-      "pattern": { "content": "$1", "example": "https://example.com/*" }
+      "pattern": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
     },
     "description": "SiteRules confirm() prompt (SiteRules.tsx). $1=URL pattern."
   },
   "toast_imported_format": {
     "message": "Imported \"$1\"",
     "placeholders": {
-      "name": { "content": "$1", "example": "My template" }
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
     },
     "description": "Templates import success toast (Templates.tsx). $1=template name."
   },
   "toast_imported_with_unsupported": {
     "message": "Imported \"$1\" — $2 unsupported feature(s) will resolve to empty",
     "placeholders": {
-      "name": { "content": "$1", "example": "My template" },
-      "count": { "content": "$2", "example": "3" }
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
     },
     "description": "Templates import-with-unsupported toast (Templates.tsx). $1=name, $2=unsupported count."
   },
   "toast_import_failed": {
     "message": "Import failed: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "missing required field 'name'" }
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
     },
     "description": "Templates import error toast (Templates.tsx). $1=parser/validator reason."
   },
   "toast_invalid_template": {
     "message": "Invalid template: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "missing required field 'name'" }
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
     },
     "description": "TemplateEditor save-validation error (TemplateEditor.tsx). $1=Zod issue path."
   },
   "toast_invalid_rule": {
     "message": "Invalid rule: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "URL pattern must contain ://" }
+      "reason": {
+        "content": "$1",
+        "example": "URL pattern must contain ://"
+      }
     },
     "description": "SiteRuleEditor save-validation error (SiteRuleEditor.tsx). $1=Zod issue path."
   },
   "toast_json_parse_error": {
     "message": "JSON parse error: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "Unexpected token } in JSON at position 42" }
+      "reason": {
+        "content": "$1",
+        "example": "Unexpected token } in JSON at position 42"
+      }
     },
     "description": "TemplateEditor JSON-mode parse error (TemplateEditor.tsx). $1=parser message."
   },
   "toast_added_remove_selector": {
     "message": "Added remove selector: $1",
     "placeholders": {
-      "selector": { "content": "$1", "example": ".ad-slot" }
+      "selector": {
+        "content": "$1",
+        "example": ".ad-slot"
+      }
     },
     "description": "SiteRuleEditor add-selector toast (SiteRuleEditor.tsx). $1=selector."
   },
   "toast_captured_content_selector": {
     "message": "Captured content selector: $1",
     "placeholders": {
-      "selector": { "content": "$1", "example": "main > article" }
+      "selector": {
+        "content": "$1",
+        "example": "main > article"
+      }
     },
     "description": "SiteRuleEditor capture-on-tab success toast (SiteRuleEditor.tsx). $1=selector."
   },
   "toast_picker_failed_format": {
     "message": "Picker failed: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "AbortError" }
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
     },
     "description": "Settings → Destinations FSA picker error toast (Destinations.tsx). $1=error reason."
   },
@@ -1233,11 +1318,13 @@
   "ui_switch_to_and_click_format": {
     "message": "Switch to $1 and click an element (Esc to cancel)",
     "placeholders": {
-      "tab": { "content": "$1", "example": "https://example.com" }
+      "tab": {
+        "content": "$1",
+        "example": "https://example.com"
+      }
     },
     "description": "SiteRuleEditor pick-on-tab in-progress hint (SiteRuleEditor.tsx). $1=target tab URL."
   },
-
   "ui_notes_subfolder": {
     "message": "Notes subfolder",
     "description": "Settings → Destinations notes-subfolder Input label (entrypoints/options/sections/Destinations.tsx)."
@@ -1265,28 +1352,40 @@
   "toast_vault_set_to": {
     "message": "Vault set to \"$1\"",
     "placeholders": {
-      "name": { "content": "$1", "example": "MyVault" }
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
     },
     "description": "Settings → Destinations vault-pick success toast (Destinations.tsx). $1=vault name."
   },
   "toast_vault_folder_set": {
     "message": "Vault folder set: $1",
     "placeholders": {
-      "name": { "content": "$1", "example": "MyVault" }
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
     },
     "description": "Batch FSA pick success toast (batch/App.tsx). $1=vault name."
   },
   "toast_failed_to_persist": {
     "message": "Failed to persist: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "QuotaExceededError" }
+      "reason": {
+        "content": "$1",
+        "example": "QuotaExceededError"
+      }
     },
     "description": "Settings → Destinations IDB write error toast (Destinations.tsx). $1=DB error."
   },
   "error_invalid_character_in_segment": {
     "message": "Invalid character in segment \"$1\"",
     "placeholders": {
-      "segment": { "content": "$1", "example": "foo:bar" }
+      "segment": {
+        "content": "$1",
+        "example": "foo:bar"
+      }
     },
     "description": "Settings → Destinations subfolder validation error (Destinations.tsx). $1=offending segment."
   },
@@ -1298,7 +1397,6 @@
     "message": "Path may not start with /",
     "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
   },
-
   "ui_concurrent_image_fetches_label": {
     "message": "Concurrent image fetches",
     "description": "Settings → Image Handling Input label (entrypoints/options/sections/ImageHandling.tsx)."
@@ -1323,7 +1421,6 @@
     "message": "When enabled, pages with more than 100 images surface a warning instead of fetching them all. (D-28)",
     "description": "Settings → Image Handling cap-images helper (ImageHandling.tsx)."
   },
-
   "ui_advanced_reset_helper": {
     "message": "Clears all settings, templates, site rules, vault row, and history. Cannot be undone.",
     "description": "Settings → Advanced reset helper text (entrypoints/options/sections/Advanced.tsx)."
@@ -1343,7 +1440,10 @@
   "toast_reset_failed": {
     "message": "Reset failed: $1",
     "placeholders": {
-      "reason": { "content": "$1", "example": "permission denied" }
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
     },
     "description": "Settings → Advanced reset error toast (Advanced.tsx). $1=reason."
   },
@@ -1354,7 +1454,10 @@
   "ui_debug_logs_count": {
     "message": "Debug logs ($1)",
     "placeholders": {
-      "count": { "content": "$1", "example": "12" }
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
     },
     "description": "Settings → Advanced debug-log section heading with row count (Advanced.tsx). $1=row count."
   },
@@ -1362,47 +1465,63 @@
     "message": "Capped at 200 entries (oldest dropped on overflow). Logged by internal toast handlers; never contains page text or PII.",
     "description": "Settings → Advanced debug-log helper text (Advanced.tsx)."
   },
-
   "ui_template_count_format": {
     "message": "Custom ($1)",
     "placeholders": {
-      "count": { "content": "$1", "example": "3" }
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
     },
     "description": "Site Rules custom-section heading with count (SiteRules.tsx). $1=row count."
   },
   "ui_built_in_count_format": {
     "message": "Built-in ($1)",
     "placeholders": {
-      "count": { "content": "$1", "example": "5" }
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
     },
     "description": "Site Rules built-in-section heading with count (SiteRules.tsx). $1=row count."
   },
   "ui_template_pattern_format": {
     "message": "Template: $1",
     "placeholders": {
-      "name": { "content": "$1", "example": "Article (built-in)" }
+      "name": {
+        "content": "$1",
+        "example": "Article (built-in)"
+      }
     },
     "description": "SiteRules row template-binding indicator (SiteRules.tsx). $1=template name."
   },
-
   "ui_batch_tab_format": {
     "message": "Tab $1",
     "placeholders": {
-      "n": { "content": "$1", "example": "3" }
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
     },
     "description": "Batch row fallback label when tab title is unknown (entrypoints/batch/App.tsx). $1=tab number."
   },
   "ui_batch_tabs_queued_format": {
     "message": "Tabs queued ($1)",
     "placeholders": {
-      "count": { "content": "$1", "example": "5" }
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
     },
     "description": "Batch tabs-queued section heading (batch/App.tsx). $1=queued count."
   },
   "ui_batch_failed_count_format": {
     "message": "Failed ($1)",
     "placeholders": {
-      "count": { "content": "$1", "example": "2" }
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
     },
     "description": "Batch failed section heading (batch/App.tsx). $1=failed count."
   },
@@ -1429,7 +1548,10 @@
   "ui_batch_choose_where_helper": {
     "message": "Choose where on disk Clipper should save the $1 files. We'll remember this folder for next time.",
     "placeholders": {
-      "count": { "content": "$1", "example": "5" }
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
     },
     "description": "Batch FSA-pick helper (batch/App.tsx). $1=tab count."
   },
@@ -1452,9 +1574,18 @@
   "toast_batch_complete_format": {
     "message": "Batch complete: $1 saved, $2 failed, $3 skipped",
     "placeholders": {
-      "saved": { "content": "$1", "example": "3" },
-      "failed": { "content": "$2", "example": "1" },
-      "skipped": { "content": "$3", "example": "1" }
+      "saved": {
+        "content": "$1",
+        "example": "3"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      },
+      "skipped": {
+        "content": "$3",
+        "example": "1"
+      }
     },
     "description": "Batch finished toast (batch/App.tsx). $1=saved, $2=failed, $3=skipped."
   },
@@ -1462,7 +1593,6 @@
     "message": "Saving via Download — confirm 'Allow multiple downloads' if Chrome prompts.",
     "description": "Batch Download-fallback helper (batch/App.tsx)."
   },
-
   "ui_glob_label": {
     "message": "Glob:",
     "description": "SiteRuleEditor URL-pattern hint label (SiteRuleEditor.tsx)."
@@ -1482,7 +1612,10 @@
   "ui_field_pat_masked_format": {
     "message": "gh_····$1",
     "placeholders": {
-      "last4": { "content": "$1", "example": "abcd" }
+      "last4": {
+        "content": "$1",
+        "example": "abcd"
+      }
     },
     "description": "Settings → Destinations PAT masked-display format (Destinations.tsx). $1=last 4 chars of token."
   },
@@ -1493,5 +1626,151 @@
   "ui_template_image_mode_fallback_helper": {
     "message": "Fallback for templates that omit",
     "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  },
+  "feedback_cta_github": {
+    "message": "GitHub Issues",
+    "description": "Plan 05-15 — Last-resort dev channel CTA; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (was 'Open a GitHub issue'; matches the destination-noun-shape of the other two CTAs)."
+  },
+  "feedback_cta_share": {
+    "message": "Share feedback",
+    "description": "Plan 05-15 — Primary CTA opening Tally form in new tab (D-25 LINK-OUT, never embed)."
+  },
+  "feedback_section_body": {
+    "message": "Bug, idea, or general thoughts — we read everything.",
+    "description": "Plan 05-15 — Settings Feedback section sub-heading."
+  },
+  "feedback_section_title": {
+    "message": "Send feedback",
+    "description": "Plan 05-15 — Settings -> Feedback section H2 (REQ-FEEDBACK-01)."
+  },
+  "toast_obsidian_picker_cancelled_clipboard_fallback": {
+    "message": "Couldn't save to Obsidian — content copied to clipboard instead. Configure an Obsidian vault folder in Settings to enable larger clips.",
+    "description": "Info toast shown when the user denies vault permission on a long Obsidian clip after the pipeline ran (DEST-04 cancel-path with content fallback)."
+  },
+  "toast_obsidian_picker_cancelled_no_content": {
+    "message": "No vault folder picked. Try again or choose a different destination.",
+    "description": "Info toast shown when the user cancels the FIRST-TIME directory picker on an Obsidian click, before the pipeline ran (no content available for clipboard fallback)."
+  },
+  "toast_obsidian_picker_pre_prompt": {
+    "message": "Pick a vault folder once — Clipper will use it for large clips going forward.",
+    "description": "Info toast shown immediately before showDirectoryPicker opens for a first-time Obsidian clip (DEST-04 pre-prompt education)."
+  },
+  "toast_open_in_tab_failed": {
+    "message": "Could not open the editor tab. Please try again.",
+    "description": "Popup Edit-tab toast when the Open-in-full-tab handoff fails (SharedEditorCore.tsx)."
+  },
+  "ui_edit_page_expired_body": {
+    "message": "Clip a page again, then choose Open in full tab to edit it here.",
+    "description": "Full-tab edit page empty-state body (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_page_expired_title": {
+    "message": "This edit session expired",
+    "description": "Full-tab edit page empty-state heading when the session handoff key is missing/expired (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_rail_destination": {
+    "message": "Destination",
+    "description": "Quick-260526-1ck — edit page right-rail Destination Card section header (canvas .design/project/edit.jsx line 104)."
+  },
+  "ui_edit_rail_frontmatter": {
+    "message": "Frontmatter",
+    "description": "Quick-260526-1ck — edit page right-rail Frontmatter Card section header (canvas .design/project/edit.jsx line 68)."
+  },
+  "ui_edit_rail_image_mode": {
+    "message": "Image mode",
+    "description": "Quick-260526-1ck — edit page right-rail Image-mode Card section header (canvas .design/project/edit.jsx line 84)."
+  },
+  "ui_edit_rail_yaml_keys_format": {
+    "message": "YAML · $1 keys",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    },
+    "description": "Quick-260526-1ck — edit page Frontmatter Card sub-label rendered next to 'Frontmatter' showing the number of YAML top-level keys (canvas .design/project/edit.jsx line 68 — 'YAML · 7 keys'). $1=key count."
+  },
+  "ui_edit_tab_disabled_hint": {
+    "message": "Clip a page first to edit",
+    "description": "Popup Edit tab tooltip shown while the tab is disabled (before the first successful clip). entrypoints/popup/App.tsx."
+  },
+  "ui_edit_title_input_aria": {
+    "message": "Note title",
+    "description": "Quick-260526-1ck — edit page top bar title input aria-label (canvas-fidelity rebuild). The input is visually wordmark-styled (20px semibold) but ARIA-labeled so screen readers announce its purpose."
+  },
+  "ui_edit_top_bar_close": {
+    "message": "Close tab",
+    "description": "Quick-260526-1ck — edit page top bar Close-tab button label (canvas-fidelity rebuild; .design/project/edit.jsx line 29)."
+  },
+  "ui_open_in_full_tab": {
+    "message": "Open in full tab",
+    "description": "Popup Edit-tab \"Open in full tab\" button label (entrypoints/popup/components/SharedEditorCore.tsx)."
+  },
+  "welcome_footer_heading": {
+    "message": "Have feedback?",
+    "description": "Plan 05-15 — Welcome page footer heading above the three-CTA triad; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. The canvas uppercases via CSS letter-spacing/tracking, so the en string stays Sentence-case."
+  },
+  "welcome_heading": {
+    "message": "One keystroke.",
+    "description": "Plan 05-15 — Welcome page H1 line 1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (line 1 of the two-line accent H1, paired with welcome_heading_line2)."
+  },
+  "welcome_heading_line2": {
+    "message": "Clean Markdown.",
+    "description": "Quick-260526-1ck — Welcome page H1 line 2, rendered with the rust `text-accent` token (canvas welcome.jsx line 17). Translators may reorder against welcome_heading per locale."
+  },
+  "welcome_page_title": {
+    "message": "Welcome to Markdown Web Clipper",
+    "description": "Plan 05-15 — <title> of the first-run welcome page (REQ-ONBOARD-01). Shown in the browser tab; keep <=60 chars for tab readability."
+  },
+  "welcome_pin_step_body_prefix": {
+    "message": "Click the ",
+    "description": "Quick-260526-1ck — Pin-step body prefix segment (trailing space) before the inline puzzle SVG chip. Paired with welcome_pin_step_body_suffix; the chip renders between them. Replaces the prior welcome_pin_step_body single-string key."
+  },
+  "welcome_pin_step_body_suffix": {
+    "message": " puzzle icon next to your address bar, then the pin next to Clipper.",
+    "description": "Quick-260526-1ck — Pin-step body suffix segment (leading space) after the inline puzzle SVG chip. The words 'puzzle icon' repeat in the suffix per canvas (welcome.jsx line 40) — the chip + the words both appear so the affordance is unambiguous."
+  },
+  "welcome_pin_step_puzzle_aria": {
+    "message": "puzzle icon",
+    "description": "Quick-260526-1ck — aria-label for the inline puzzle-icon SVG chip rendered between welcome_pin_step_body_prefix and welcome_pin_step_body_suffix (PuzzleIcon.tsx). Screen readers announce this between the prose segments to convey the chip's semantic content."
+  },
+  "welcome_pin_step_title": {
+    "message": "Pin Clipper to your toolbar",
+    "description": "Plan 05-15 — Pin-the-extension step heading. Chrome has no API to programmatically pin per D-24."
+  },
+  "welcome_subheading": {
+    "message": "Clip any webpage to high-fidelity Markdown — tables, code blocks, math, footnotes — saved exactly where you keep your notes.",
+    "description": "Plan 05-15 — Welcome page sub-heading under H1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement, replaces 'two quick things' onboarding line)."
+  },
+  "welcome_tour_step_1_body_prefix": {
+    "message": "Press ",
+    "description": "Quick-260526-1ck — Tour step 1 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ S`. Keyboard chords are rendered as JSX `<Kbd>` chips, not as i18n placeholders — the chord glyphs stay Latin-only per the welcome_tour_step_2_title precedent."
+  },
+  "welcome_tour_step_1_body_suffix": {
+    "message": " on any page. The popup opens with the page already extracted to Markdown.",
+    "description": "Quick-260526-1ck — Tour step 1 body suffix (leading space) after the inline Kbd chord. Describes the result of the ⌥⇧S chord."
+  },
+  "welcome_tour_step_1_title": {
+    "message": "Clip with one keystroke",
+    "description": "Plan 05-15 — Tour step 1 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (numbered circle now carries the visual ordinal; the '1.' prefix is dropped)."
+  },
+  "welcome_tour_step_2_body_prefix": {
+    "message": "Adjust the title, frontmatter, or content in the popup — or press ",
+    "description": "Quick-260526-1ck — Tour step 2 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ C`. The chord is wired to wxt.config.ts's `clip_default` command (lines 76-79) — clip-active-tab-to-last-used-destination."
+  },
+  "welcome_tour_step_2_body_suffix": {
+    "message": " to clip the current tab straight to your default destination without opening the popup.",
+    "description": "Quick-260526-1ck — Tour step 2 body suffix (leading space) after the inline Kbd chord. Truthfully describes the `clip_default` command (NOT the canvas's incorrect 'open in full tab' wording — there is no keyboard chord for the Edit-tab handoff today)."
+  },
+  "welcome_tour_step_2_title": {
+    "message": "Edit before you save",
+    "description": "Plan 05-15 — Tour step 2 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. LOCKED: do NOT translate the literal `⌥`, `⇧`, `S`, `C` keyboard chords rendered as Kbd chips in the tour bodies (they stay Latin glyphs per the Chrome shortcut convention)."
+  },
+  "welcome_tour_step_3_body": {
+    "message": "Pick a vault folder once. Files land directly via the File System Access API — no sync server, no cloud round-trip.",
+    "description": "Plan 05-15 — Tour step 3 body; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (reinforces the local-first FSA + no-cloud value proposition)."
+  },
+  "welcome_tour_step_3_title": {
+    "message": "Save where you already work",
+    "description": "Plan 05-15 — Tour step 3 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement; numbered circle carries the visual ordinal)."
   }
 }

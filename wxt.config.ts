@@ -27,6 +27,16 @@ export default defineConfig({
     description: '__MSG_appDesc__',
     default_locale: 'en',
     version: '0.1.0',
+    // Toolbar + extensions-page icon (committed PNGs under public/icon/).
+    // Chrome MV3 picks the closest size for each surface: 16/32 for the
+    // toolbar action button, 48 for extensions-page cards, 128 for install
+    // prompt + CWS listing.
+    icons: {
+      16: 'icon/16.png',
+      32: 'icon/32.png',
+      48: 'icon/48.png',
+      128: 'icon/128.png',
+    },
     permissions: [
       'activeTab',
       'storage',
@@ -45,6 +55,14 @@ export default defineConfig({
     // causes Chrome to reject the manifest. Install-time `permissions`
     // array is unchanged.
     optional_host_permissions: ['https://*/*', 'http://*/*'],
+    // Toolbar action icon. action.default_popup is auto-derived by WXT from
+    // the popup entrypoint; manifest.action.default_icon merges with that.
+    action: {
+      default_icon: {
+        16: 'icon/16.png',
+        32: 'icon/32.png',
+      },
+    },
     commands: {
       '_execute_action': {
         suggested_key: { default: 'Alt+Shift+S' },

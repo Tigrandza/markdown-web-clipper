@@ -1626,5 +1626,151 @@
   "ui_template_image_mode_fallback_helper": {
     "message": "模板省略",
     "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  },
+  "feedback_cta_github": {
+    "message": "GitHub 问题",
+    "description": "Plan 05-15 — Last-resort dev channel CTA; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (was 'Open a GitHub issue'; matches the destination-noun-shape of the other two CTAs)."
+  },
+  "feedback_cta_share": {
+    "message": "分享反馈",
+    "description": "Plan 05-15 — Primary CTA opening Tally form in new tab (D-25 LINK-OUT, never embed)."
+  },
+  "feedback_section_body": {
+    "message": "错误、想法或一般想法--我们阅读一切。",
+    "description": "Plan 05-15 — Settings Feedback section sub-heading."
+  },
+  "feedback_section_title": {
+    "message": "发送反馈",
+    "description": "Plan 05-15 — Settings -> Feedback section H2 (REQ-FEEDBACK-01)."
+  },
+  "toast_obsidian_picker_cancelled_clipboard_fallback": {
+    "message": "无法保存到黑曜石 - 内容已复制到剪贴板。在 \"设置 \"中配置黑曜石保险库文件夹，以启用更大的剪辑。",
+    "description": "Info toast shown when the user denies vault permission on a long Obsidian clip after the pipeline ran (DEST-04 cancel-path with content fallback)."
+  },
+  "toast_obsidian_picker_cancelled_no_content": {
+    "message": "未选择保险库文件夹。请重试或选择其他目的地。",
+    "description": "Info toast shown when the user cancels the FIRST-TIME directory picker on an Obsidian click, before the pipeline ran (no content available for clipboard fallback)."
+  },
+  "toast_obsidian_picker_pre_prompt": {
+    "message": "只需选择一次保险库文件夹，Clipper 就会将其用于今后的大型剪辑。",
+    "description": "Info toast shown immediately before showDirectoryPicker opens for a first-time Obsidian clip (DEST-04 pre-prompt education)."
+  },
+  "toast_open_in_tab_failed": {
+    "message": "无法打开编辑器标签页。请重试。",
+    "description": "Popup Edit-tab toast when the Open-in-full-tab handoff fails (SharedEditorCore.tsx)."
+  },
+  "ui_edit_page_expired_body": {
+    "message": "请重新剪藏页面，然后选择“在完整标签页中打开”以在此处编辑。",
+    "description": "Full-tab edit page empty-state body (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_page_expired_title": {
+    "message": "此编辑会话已过期",
+    "description": "Full-tab edit page empty-state heading when the session handoff key is missing/expired (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_rail_destination": {
+    "message": "目的地",
+    "description": "Quick-260526-1ck — edit page right-rail Destination Card section header (canvas .design/project/edit.jsx line 104)."
+  },
+  "ui_edit_rail_frontmatter": {
+    "message": "头版头条",
+    "description": "Quick-260526-1ck — edit page right-rail Frontmatter Card section header (canvas .design/project/edit.jsx line 68)."
+  },
+  "ui_edit_rail_image_mode": {
+    "message": "图像模式",
+    "description": "Quick-260526-1ck — edit page right-rail Image-mode Card section header (canvas .design/project/edit.jsx line 84)."
+  },
+  "ui_edit_rail_yaml_keys_format": {
+    "message": "YAML · $1 键",
+    "description": "Quick-260526-1ck — edit page Frontmatter Card sub-label rendered next to 'Frontmatter' showing the number of YAML top-level keys (canvas .design/project/edit.jsx line 68 — 'YAML · 7 keys'). $1=key count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "ui_edit_tab_disabled_hint": {
+    "message": "请先剪辑页面再进行编辑",
+    "description": "Popup Edit tab tooltip shown while the tab is disabled (before the first successful clip). entrypoints/popup/App.tsx."
+  },
+  "ui_edit_title_input_aria": {
+    "message": "说明标题",
+    "description": "Quick-260526-1ck — edit page top bar title input aria-label (canvas-fidelity rebuild). The input is visually wordmark-styled (20px semibold) but ARIA-labeled so screen readers announce its purpose."
+  },
+  "ui_edit_top_bar_close": {
+    "message": "关闭选项卡",
+    "description": "Quick-260526-1ck — edit page top bar Close-tab button label (canvas-fidelity rebuild; .design/project/edit.jsx line 29)."
+  },
+  "ui_open_in_full_tab": {
+    "message": "在完整标签页中打开",
+    "description": "Popup Edit-tab \"Open in full tab\" button label (entrypoints/popup/components/SharedEditorCore.tsx)."
+  },
+  "welcome_footer_heading": {
+    "message": "有反馈意见吗？",
+    "description": "Plan 05-15 — Welcome page footer heading above the three-CTA triad; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. The canvas uppercases via CSS letter-spacing/tracking, so the en string stays Sentence-case."
+  },
+  "welcome_heading": {
+    "message": "一个按键。",
+    "description": "Plan 05-15 — Welcome page H1 line 1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (line 1 of the two-line accent H1, paired with welcome_heading_line2)."
+  },
+  "welcome_heading_line2": {
+    "message": "干净的 Markdown",
+    "description": "Quick-260526-1ck — Welcome page H1 line 2, rendered with the rust `text-accent` token (canvas welcome.jsx line 17). Translators may reorder against welcome_heading per locale."
+  },
+  "welcome_page_title": {
+    "message": "欢迎访问 Markdown Web Clipper",
+    "description": "Plan 05-15 — <title> of the first-run welcome page (REQ-ONBOARD-01). Shown in the browser tab; keep <=60 chars for tab readability."
+  },
+  "welcome_pin_step_body_prefix": {
+    "message": "点击",
+    "description": "Quick-260526-1ck — Pin-step body prefix segment (trailing space) before the inline puzzle SVG chip. Paired with welcome_pin_step_body_suffix; the chip renders between them. Replaces the prior welcome_pin_step_body single-string key."
+  },
+  "welcome_pin_step_body_suffix": {
+    "message": "地址栏旁边的谜题图标，然后是 Clipper 旁边的图钉。",
+    "description": "Quick-260526-1ck — Pin-step body suffix segment (leading space) after the inline puzzle SVG chip. The words 'puzzle icon' repeat in the suffix per canvas (welcome.jsx line 40) — the chip + the words both appear so the affordance is unambiguous."
+  },
+  "welcome_pin_step_puzzle_aria": {
+    "message": "拼图图标",
+    "description": "Quick-260526-1ck — aria-label for the inline puzzle-icon SVG chip rendered between welcome_pin_step_body_prefix and welcome_pin_step_body_suffix (PuzzleIcon.tsx). Screen readers announce this between the prose segments to convey the chip's semantic content."
+  },
+  "welcome_pin_step_title": {
+    "message": "将剪贴板固定到工具栏",
+    "description": "Plan 05-15 — Pin-the-extension step heading. Chrome has no API to programmatically pin per D-24."
+  },
+  "welcome_subheading": {
+    "message": "将任何网页剪辑为高保真的 Markdown 格式，包括表格、代码块、数学、脚注，并准确保存在你保存笔记的地方。",
+    "description": "Plan 05-15 — Welcome page sub-heading under H1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement, replaces 'two quick things' onboarding line)."
+  },
+  "welcome_tour_step_1_body_prefix": {
+    "message": "新闻",
+    "description": "Quick-260526-1ck — Tour step 1 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ S`. Keyboard chords are rendered as JSX `<Kbd>` chips, not as i18n placeholders — the chord glyphs stay Latin-only per the welcome_tour_step_2_title precedent."
+  },
+  "welcome_tour_step_1_body_suffix": {
+    "message": "在任何页面上。弹出窗口打开时，页面已被提取为 Markdown。",
+    "description": "Quick-260526-1ck — Tour step 1 body suffix (leading space) after the inline Kbd chord. Describes the result of the ⌥⇧S chord."
+  },
+  "welcome_tour_step_1_title": {
+    "message": "一键剪辑",
+    "description": "Plan 05-15 — Tour step 1 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (numbered circle now carries the visual ordinal; the '1.' prefix is dropped)."
+  },
+  "welcome_tour_step_2_body_prefix": {
+    "message": "在弹出窗口中调整标题、首页或内容，或按下",
+    "description": "Quick-260526-1ck — Tour step 2 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ C`. The chord is wired to wxt.config.ts's `clip_default` command (lines 76-79) — clip-active-tab-to-last-used-destination."
+  },
+  "welcome_tour_step_2_body_suffix": {
+    "message": "将当前标签页直接剪切到默认目的地，而无需打开弹出窗口。",
+    "description": "Quick-260526-1ck — Tour step 2 body suffix (leading space) after the inline Kbd chord. Truthfully describes the `clip_default` command (NOT the canvas's incorrect 'open in full tab' wording — there is no keyboard chord for the Edit-tab handoff today)."
+  },
+  "welcome_tour_step_2_title": {
+    "message": "保存前进行编辑",
+    "description": "Plan 05-15 — Tour step 2 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. LOCKED: do NOT translate the literal `⌥`, `⇧`, `S`, `C` keyboard chords rendered as Kbd chips in the tour bodies (they stay Latin glyphs per the Chrome shortcut convention)."
+  },
+  "welcome_tour_step_3_body": {
+    "message": "只需选择一次保险库文件夹。文件通过文件系统访问 API 直接登陆，无需同步服务器，无需云端往返。",
+    "description": "Plan 05-15 — Tour step 3 body; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (reinforces the local-first FSA + no-cloud value proposition)."
+  },
+  "welcome_tour_step_3_title": {
+    "message": "保存您已经工作的地方",
+    "description": "Plan 05-15 — Tour step 3 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement; numbered circle carries the visual ordinal)."
   }
 }

@@ -1626,5 +1626,151 @@
   "ui_template_image_mode_fallback_helper": {
     "message": "Fallback für Vorlagen, in denen die",
     "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  },
+  "feedback_cta_github": {
+    "message": "GitHub-Themen",
+    "description": "Plan 05-15 — Last-resort dev channel CTA; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (was 'Open a GitHub issue'; matches the destination-noun-shape of the other two CTAs)."
+  },
+  "feedback_cta_share": {
+    "message": "Feedback teilen",
+    "description": "Plan 05-15 — Primary CTA opening Tally form in new tab (D-25 LINK-OUT, never embed)."
+  },
+  "feedback_section_body": {
+    "message": "Fehler, Ideen oder allgemeine Gedanken - wir lesen alles.",
+    "description": "Plan 05-15 — Settings Feedback section sub-heading."
+  },
+  "feedback_section_title": {
+    "message": "Feedback senden",
+    "description": "Plan 05-15 — Settings -> Feedback section H2 (REQ-FEEDBACK-01)."
+  },
+  "toast_obsidian_picker_cancelled_clipboard_fallback": {
+    "message": "Konnte nicht in Obsidian speichern - Inhalt wurde stattdessen in die Zwischenablage kopiert. Konfigurieren Sie einen Obsidian-Depotordner in den Einstellungen, um größere Clips zu ermöglichen.",
+    "description": "Info toast shown when the user denies vault permission on a long Obsidian clip after the pipeline ran (DEST-04 cancel-path with content fallback)."
+  },
+  "toast_obsidian_picker_cancelled_no_content": {
+    "message": "Kein Tresorordner ausgewählt. Versuchen Sie es erneut oder wählen Sie ein anderes Ziel.",
+    "description": "Info toast shown when the user cancels the FIRST-TIME directory picker on an Obsidian click, before the pipeline ran (no content available for clipboard fallback)."
+  },
+  "toast_obsidian_picker_pre_prompt": {
+    "message": "Wählen Sie einmal einen Tresorordner aus - Clipper wird ihn in Zukunft für große Clips verwenden.",
+    "description": "Info toast shown immediately before showDirectoryPicker opens for a first-time Obsidian clip (DEST-04 pre-prompt education)."
+  },
+  "toast_open_in_tab_failed": {
+    "message": "Der Editor-Tab konnte nicht geöffnet werden. Bitte versuche es erneut.",
+    "description": "Popup Edit-tab toast when the Open-in-full-tab handoff fails (SharedEditorCore.tsx)."
+  },
+  "ui_edit_page_expired_body": {
+    "message": "Clippe die Seite erneut und wähle dann „In vollem Tab öffnen“, um sie hier zu bearbeiten.",
+    "description": "Full-tab edit page empty-state body (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_page_expired_title": {
+    "message": "Diese Bearbeitungssitzung ist abgelaufen",
+    "description": "Full-tab edit page empty-state heading when the session handoff key is missing/expired (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_rail_destination": {
+    "message": "Reiseziel",
+    "description": "Quick-260526-1ck — edit page right-rail Destination Card section header (canvas .design/project/edit.jsx line 104)."
+  },
+  "ui_edit_rail_frontmatter": {
+    "message": "Titelbild",
+    "description": "Quick-260526-1ck — edit page right-rail Frontmatter Card section header (canvas .design/project/edit.jsx line 68)."
+  },
+  "ui_edit_rail_image_mode": {
+    "message": "Bild-Modus",
+    "description": "Quick-260526-1ck — edit page right-rail Image-mode Card section header (canvas .design/project/edit.jsx line 84)."
+  },
+  "ui_edit_rail_yaml_keys_format": {
+    "message": "YAML · Schlüssel „$1“",
+    "description": "Quick-260526-1ck — edit page Frontmatter Card sub-label rendered next to 'Frontmatter' showing the number of YAML top-level keys (canvas .design/project/edit.jsx line 68 — 'YAML · 7 keys'). $1=key count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "ui_edit_tab_disabled_hint": {
+    "message": "Zuerst eine Seite clippen, um zu bearbeiten",
+    "description": "Popup Edit tab tooltip shown while the tab is disabled (before the first successful clip). entrypoints/popup/App.tsx."
+  },
+  "ui_edit_title_input_aria": {
+    "message": "Titel der Notiz",
+    "description": "Quick-260526-1ck — edit page top bar title input aria-label (canvas-fidelity rebuild). The input is visually wordmark-styled (20px semibold) but ARIA-labeled so screen readers announce its purpose."
+  },
+  "ui_edit_top_bar_close": {
+    "message": "Registerkarte schließen",
+    "description": "Quick-260526-1ck — edit page top bar Close-tab button label (canvas-fidelity rebuild; .design/project/edit.jsx line 29)."
+  },
+  "ui_open_in_full_tab": {
+    "message": "In vollem Tab öffnen",
+    "description": "Popup Edit-tab \"Open in full tab\" button label (entrypoints/popup/components/SharedEditorCore.tsx)."
+  },
+  "welcome_footer_heading": {
+    "message": "Haben Sie ein Feedback?",
+    "description": "Plan 05-15 — Welcome page footer heading above the three-CTA triad; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. The canvas uppercases via CSS letter-spacing/tracking, so the en string stays Sentence-case."
+  },
+  "welcome_heading": {
+    "message": "Ein Tastendruck.",
+    "description": "Plan 05-15 — Welcome page H1 line 1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (line 1 of the two-line accent H1, paired with welcome_heading_line2)."
+  },
+  "welcome_heading_line2": {
+    "message": "Sauberes Markdown.",
+    "description": "Quick-260526-1ck — Welcome page H1 line 2, rendered with the rust `text-accent` token (canvas welcome.jsx line 17). Translators may reorder against welcome_heading per locale."
+  },
+  "welcome_page_title": {
+    "message": "Willkommen bei Markdown Web Clipper",
+    "description": "Plan 05-15 — <title> of the first-run welcome page (REQ-ONBOARD-01). Shown in the browser tab; keep <=60 chars for tab readability."
+  },
+  "welcome_pin_step_body_prefix": {
+    "message": "Klicken Sie auf die",
+    "description": "Quick-260526-1ck — Pin-step body prefix segment (trailing space) before the inline puzzle SVG chip. Paired with welcome_pin_step_body_suffix; the chip renders between them. Replaces the prior welcome_pin_step_body single-string key."
+  },
+  "welcome_pin_step_body_suffix": {
+    "message": " Puzzle-Symbol neben Ihrer Adressleiste, dann die Stecknadel neben Clipper.",
+    "description": "Quick-260526-1ck — Pin-step body suffix segment (leading space) after the inline puzzle SVG chip. The words 'puzzle icon' repeat in the suffix per canvas (welcome.jsx line 40) — the chip + the words both appear so the affordance is unambiguous."
+  },
+  "welcome_pin_step_puzzle_aria": {
+    "message": "Rätsel-Symbol",
+    "description": "Quick-260526-1ck — aria-label for the inline puzzle-icon SVG chip rendered between welcome_pin_step_body_prefix and welcome_pin_step_body_suffix (PuzzleIcon.tsx). Screen readers announce this between the prose segments to convey the chip's semantic content."
+  },
+  "welcome_pin_step_title": {
+    "message": "Clipper an Ihre Symbolleiste anheften",
+    "description": "Plan 05-15 — Pin-the-extension step heading. Chrome has no API to programmatically pin per D-24."
+  },
+  "welcome_subheading": {
+    "message": "Sie können jede beliebige Webseite in ein originalgetreues Markdown-Format umwandeln - Tabellen, Codeblöcke, mathematische Berechnungen, Fußnoten - und genau dort speichern, wo Sie Ihre Notizen aufbewahren.",
+    "description": "Plan 05-15 — Welcome page sub-heading under H1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement, replaces 'two quick things' onboarding line)."
+  },
+  "welcome_tour_step_1_body_prefix": {
+    "message": "Presse",
+    "description": "Quick-260526-1ck — Tour step 1 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ S`. Keyboard chords are rendered as JSX `<Kbd>` chips, not as i18n placeholders — the chord glyphs stay Latin-only per the welcome_tour_step_2_title precedent."
+  },
+  "welcome_tour_step_1_body_suffix": {
+    "message": " auf einer beliebigen Seite. Das Popup öffnet sich, wobei die Seite bereits in Markdown extrahiert wurde.",
+    "description": "Quick-260526-1ck — Tour step 1 body suffix (leading space) after the inline Kbd chord. Describes the result of the ⌥⇧S chord."
+  },
+  "welcome_tour_step_1_title": {
+    "message": "Clip mit einem Tastendruck",
+    "description": "Plan 05-15 — Tour step 1 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (numbered circle now carries the visual ordinal; the '1.' prefix is dropped)."
+  },
+  "welcome_tour_step_2_body_prefix": {
+    "message": "Passen Sie den Titel, das Frontmatter oder den Inhalt im Popup an - oder drücken Sie",
+    "description": "Quick-260526-1ck — Tour step 2 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ C`. The chord is wired to wxt.config.ts's `clip_default` command (lines 76-79) — clip-active-tab-to-last-used-destination."
+  },
+  "welcome_tour_step_2_body_suffix": {
+    "message": " um die aktuelle Registerkarte direkt an Ihr Standardziel zu kopieren, ohne das Popup zu öffnen.",
+    "description": "Quick-260526-1ck — Tour step 2 body suffix (leading space) after the inline Kbd chord. Truthfully describes the `clip_default` command (NOT the canvas's incorrect 'open in full tab' wording — there is no keyboard chord for the Edit-tab handoff today)."
+  },
+  "welcome_tour_step_2_title": {
+    "message": "Bearbeiten, bevor Sie speichern",
+    "description": "Plan 05-15 — Tour step 2 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. LOCKED: do NOT translate the literal `⌥`, `⇧`, `S`, `C` keyboard chords rendered as Kbd chips in the tour bodies (they stay Latin glyphs per the Chrome shortcut convention)."
+  },
+  "welcome_tour_step_3_body": {
+    "message": "Wählen Sie einmalig einen Tresorordner aus. Dateien landen direkt über die File System Access API - kein Sync-Server, kein Cloud-Roundtrip.",
+    "description": "Plan 05-15 — Tour step 3 body; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (reinforces the local-first FSA + no-cloud value proposition)."
+  },
+  "welcome_tour_step_3_title": {
+    "message": "Sparen Sie dort, wo Sie bereits arbeiten",
+    "description": "Plan 05-15 — Tour step 3 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement; numbered circle carries the visual ordinal)."
   }
 }
