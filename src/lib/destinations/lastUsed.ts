@@ -25,14 +25,14 @@
 //     download) is applied at the call site, NOT here. This module stays a
 //     pure storage abstraction.
 
-export type Destination = 'download' | 'copy' | 'vault' | 'obsidian' | 'gist';
+// Free edition: the Gist destination is Pro and is absent from this union.
+export type Destination = 'download' | 'copy' | 'vault' | 'obsidian';
 
 const VALID: ReadonlySet<Destination> = new Set<Destination>([
   'download',
   'copy',
   'vault',
   'obsidian',
-  'gist',
 ]);
 
 /** D-06 default — matches the Phase 1 baseline destination. */

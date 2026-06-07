@@ -3,7 +3,7 @@
 // Subscribes to the popup store via a narrow selector so it re-renders only
 // when status flips. The polite live-region announcement lets screen readers
 // surface pipeline progress without interrupting the user.
-import { useClipperStore } from '../store';
+import { useClipperStore } from '../storeContext';
 import type { ClipStatus } from '../store';
 
 function formatStatus(status: ClipStatus): string | null {
@@ -33,7 +33,7 @@ export function StatusLine() {
   if (!label) return null;
   return (
     <p
-      className="text-xs text-zinc-400 text-center py-1"
+      className="font-mono text-[11px] tracking-normal text-muted-foreground text-center py-1"
       aria-live="polite"
     >
       {label}

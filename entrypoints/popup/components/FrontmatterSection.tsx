@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/collapsible';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
-import { useClipperStore } from '../store';
+import { useClipperStore } from '../storeContext';
 import { ImageModeControl } from './ImageModeControl';
 
 interface FrontmatterSectionProps {
@@ -56,7 +56,7 @@ export function FrontmatterSection({ busy }: FrontmatterSectionProps) {
       <CollapsibleTrigger asChild>
         <button
           type="button"
-          className="text-xs text-zinc-500 dark:text-zinc-400 h-7 w-full text-left"
+          className="text-[11px] text-muted-foreground hover:text-foreground transition-colors h-7 w-full text-left font-medium tracking-tight"
           aria-label={chrome.i18n.getMessage('ui_toggle_frontmatter_section')}
         >
           {chrome.i18n.getMessage('ui_frontmatter_section_header', [
@@ -70,7 +70,7 @@ export function FrontmatterSection({ busy }: FrontmatterSectionProps) {
         <ImageModeControl busy={busy} />
 
         {/* 3b — Include-frontmatter checkbox (D-19 default ON) */}
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-xs text-foreground">
           <Checkbox
             checked={includeFrontmatter}
             onCheckedChange={toggleIncludeFrontmatter}
@@ -84,19 +84,21 @@ export function FrontmatterSection({ busy }: FrontmatterSectionProps) {
           </span>
         </label>
 
-        {/* 3c — YAML textarea (80px fixed; internal scroll) */}
+        {/* 3c — YAML textarea (80px fixed; internal scroll). bg-background-inset
+            gives the monospace draft a sunken-well feel, distinct from the
+            elevated card surface above it. */}
         <Textarea
           value={yamlDraft}
           onChange={(e) => setYamlDraft(e.target.value)}
           disabled={busy}
-          className="h-[80px] font-mono text-xs"
+          className="h-[80px] font-mono text-[11px] leading-snug bg-background-inset focus-visible:ring-1"
           aria-label={chrome.i18n.getMessage('ui_yaml_frontmatter_editor')}
           spellCheck={false}
         />
 
         {/* 3d — inline error slot (D-18, 11px sub-12px exception) */}
         {yamlError && (
-          <p className="text-[11px] font-medium text-red-600 dark:text-red-400 leading-tight">
+          <p className="text-[11px] font-medium text-destructive leading-tight">
             {chrome.i18n.getMessage('error_invalid_yaml_at_line', [
               String(yamlError.lineNumber),
               yamlError.message,
