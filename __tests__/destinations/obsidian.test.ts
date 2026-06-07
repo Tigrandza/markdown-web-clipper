@@ -1,10 +1,14 @@
 // __tests__/destinations/obsidian.test.ts
-// D-08 (CONTEXT.md) — 3-variant fallback decision tree:
+// D-08 (CONTEXT.md) — 2-variant decision tree (post-quick-260524-t0q):
 //   short → obsidian://new
-//   long + FSA configured → obsidian://open?file=fsaSavedPath
-//   long + no FSA → obsidian://advanced-uri?clipboard=true
-// T-OBSIDIAN-01 mitigation — every URI param passes through encodeURIComponent;
-// round-trip via `new URL(uri)` parses cleanly.
+//   long + FSA configured + fsaSavedPath → obsidian://open?file=fsaSavedPath
+// Long-clip + no FSA / missing fsaSavedPath: the builder THROWS —
+// caller-contract violation. Production callers MUST branch on
+// `shouldFallback()` BEFORE invoking the builder (popup pre-prompts
+// the picker; SW downgrades to Download). See ClipTab.handleObsidian
+// and contextMenus.ts dispatchClip "obsidian" branch.
+// T-OBSIDIAN-01 mitigation unchanged: every URI param passes through
+// encodeURIComponent; round-trip via `new URL(uri)` parses cleanly.
 
 import { describe, it, expect } from 'vitest';
 import { buildObsidianDispatch } from '../../src/lib/destinations/obsidian';
@@ -41,33 +45,27 @@ describe('buildObsidianDispatch', () => {
     expect(r.uri).not.toContain('aaaaaaaaaa');
   });
 
-  it('long content + no FSA → obsidian://advanced-uri?clipboard=true', () => {
-    const r = buildObsidianDispatch({
-      content: 'a'.repeat(20000),
-      vault: 'V',
-      file: 'Clippings/A',
-      fsaConfigured: false,
-    });
-    expect(r.message).toBe('clipboard-fallback');
-    expect(r.needsClipboardWrite).toBe(true);
-    expect(r.uri).toMatch(/^obsidian:\/\/advanced-uri\?clipboard=true/);
-    expect(r.uri).toContain('vault=V');
-    // Content not embedded in URI — clipboard delivers it
-    expect(r.uri).not.toContain('aaaaaaaaaa');
+  it('long content + no FSA → throws (caller-contract violation; picker/downgrade is caller responsibility)', () => {
+    expect(() =>
+      buildObsidianDispatch({
+        content: 'a'.repeat(20000),
+        vault: 'V',
+        file: 'Clippings/A',
+        fsaConfigured: false,
+      }),
+    ).toThrow(/picker dance/i);
   });
 
-  it('long content + FSA flag but no fsaSavedPath → falls through to clipboard mode', () => {
-    // Defensive: if caller signals fsaConfigured:true but didn't write the file,
-    // we cannot use obsidian://open — must use clipboard fallback.
-    const r = buildObsidianDispatch({
-      content: 'a'.repeat(20000),
-      vault: 'V',
-      file: 'Clippings/A',
-      fsaConfigured: true,
-      // fsaSavedPath omitted intentionally
-    });
-    expect(r.message).toBe('clipboard-fallback');
-    expect(r.needsClipboardWrite).toBe(true);
+  it('long content + fsaConfigured but missing fsaSavedPath → throws (defensive guard)', () => {
+    expect(() =>
+      buildObsidianDispatch({
+        content: 'a'.repeat(20000),
+        vault: 'V',
+        file: 'Clippings/A',
+        fsaConfigured: true,
+        // fsaSavedPath omitted intentionally
+      }),
+    ).toThrow(/fsaSavedPath/);
   });
 
   it('T-OBSIDIAN-01 — title with `&` encodes to %26', () => {

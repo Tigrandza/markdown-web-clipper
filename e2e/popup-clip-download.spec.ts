@@ -4,45 +4,50 @@
 // the WXT-built `.output/chrome-mv3/` into a persistent Chromium context
 // and verifies two things:
 //
-//   1. CS ↔ SW ↔ offscreen IPC works end-to-end on a fresh build. The SW
-//      sends a CLIP_TAB to the content script of an open sample page; the
-//      CS responds with the serialized DOM; we assert the response shape.
-//      This catches the broad class of "the message channel is silently
-//      broken" regressions (missing listener, schema fall-through that
-//      never sendResponses, broken offscreen lifecycle).
+//   1. PRIVACY INVARIANT (quick-260604-hyh): with the static <all_urls>
+//      content-script registration REMOVED (activeTab-only at install / CWS
+//      F1), the CS does NOT auto-inject on a tab the user has not clipped.
+//      We assert that a SW-driven CLIP_TAB on a freshly-opened http tab —
+//      with NO clip gesture to grant activeTab — REJECTS with the canonical
+//      "Could not establish connection" error. This is the literal inverse
+//      of the pre-change test (which asserted auto-injection WORKED) and is
+//      the deterministic headless proof of the no-broad-host posture this
+//      whole task exists to create.
 //   2. The popup HTML mounts and renders the destination row's four
 //      icon buttons + the Frontmatter section trigger.
 //
 // SCOPE — DO NOT OVERCLAIM:
-//   These specs do NOT reproduce the user-reported "stale content script
-//   after extension reload" bug. Playwright's `launchPersistentContext`
-//   loads the extension BEFORE any tab opens, so the manifest CS auto-
-//   injects on the test page's first navigation. The recovery semantics
-//   (sendToTabWithInjection) are exercised by the 8 unit tests in
-//   __tests__/messages/sendToTabWithInjection.test.ts.
+//   This spec does NOT verify the POSITIVE path (gesture → on-demand
+//   inject → CS serializes → clip succeeds). That path requires a real
+//   toolbar/shortcut/context-menu gesture to grant activeTab, which
+//   Playwright cannot fire, and the build ships no host_permissions, so
+//   chrome.scripting.executeScript is rejected in-harness. The positive
+//   on-demand-injection path is covered by:
+//     - the 8 unit tests in __tests__/messages/sendToTabWithInjection.test.ts
+//       (connection-error → executeScript → retry recovery), and
+//     - manual UAT — e2e/MANUAL-UAT-activetab-injection.md (items a–g).
+//   The full downstream clip pipeline (CLIP_REQUEST → offscreen → dispatch)
+//   stays covered by the ~17 openPopupWithArticle real-downstream specs,
+//   which stub ONLY the CLIP_TAB serialize step.
 //
 // DEFERRED:
 //   FSA-dependent scenarios (vault picking, save-to-vault, Obsidian URI
 //   navigation) require real user gesture for `showDirectoryPicker` and
-//   are not exercisable in headless Chromium without per-spec hooks. They
-//   stay in the manual UAT matrix until Phase 3 expands the e2e harness.
+//   are not exercisable in headless Chromium without per-spec hooks.
 
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test, expect } from './fixtures/extension';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SAMPLE_PAGE_URL = pathToFileURL(
-  path.join(__dirname, 'fixtures', 'sample-page.html'),
-).href;
-
 test.describe('Clipper e2e — popup + clip pipeline smoke', () => {
-  test('[@smoke] SW can CLIP_TAB the active tab and the CS responds with serialized DOM', async ({
+  test('[@smoke] PRIV-01: CLIP_TAB on a non-clipped http tab REJECTS (no <all_urls> auto-injection)', async ({
     context,
     page,
+    fixturesBaseUrl,
   }) => {
-    // 1. Open the sample article. The manifest's <all_urls> CS auto-injects
-    //    on file:// navigation since file URLs are part of the global pattern.
+    // 1. Open the sample article via the worker-scoped static HTTP server
+    //    (fixturesBaseUrl). Critically: we do NOT fire any clip gesture, so
+    //    activeTab is never granted and — with the static <all_urls>
+    //    registration removed — no CS is attached to this tab.
+    const SAMPLE_PAGE_URL = `${fixturesBaseUrl}/sample-page.html`;
     await page.goto(SAMPLE_PAGE_URL);
     await expect(page.locator('h1')).toHaveText('The Lifecycle of a Web Clipper');
 
@@ -54,10 +59,10 @@ test.describe('Clipper e2e — popup + clip pipeline smoke', () => {
     }
 
     // 3. Look up the tabId of the sample page from inside the SW context.
-    //    Important: with `activeTab`-only permissions (no host_permissions
-    //    and no `tabs` permission), Chrome strips `url` and `title` from
-    //    chrome.tabs.query results. The `id` field IS always exposed —
-    //    so we make the sample page the ACTIVE tab and query for it.
+    //    With `activeTab`-only permissions (no host_permissions, no `tabs`
+    //    permission), Chrome strips `url`/`title` from chrome.tabs.query
+    //    results. The `id` field IS always exposed — so we make the sample
+    //    page the ACTIVE tab and query for it.
     await page.bringToFront();
     const tabId: number | null = await serviceWorker.evaluate(async () => {
       const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -65,33 +70,35 @@ test.describe('Clipper e2e — popup + clip pipeline smoke', () => {
     });
     expect(tabId).not.toBeNull();
 
-    // 4. Send CLIP_TAB to the CS via the SW. This exercises the EXACT path
-    //    that broke in the UAT bug: SW → tabs.sendMessage(CS) → response.
-    //    On a fresh persistent context the CS is auto-injected by the
-    //    manifest declaration, so this should succeed without the
-    //    sendToTabWithInjection fallback firing.
+    // 4. Send CLIP_TAB directly to the tab from the SW context — bypassing
+    //    sendToTabWithInjection's executeScript recovery, which would itself
+    //    be rejected (no host permission, no activeTab gesture). With the
+    //    static registration gone and no gesture, there is no listener:
+    //    chrome.tabs.sendMessage MUST reject with the connection error.
     const response = await serviceWorker.evaluate(
       async (id) => {
         try {
-          return await chrome.tabs.sendMessage(id, { type: 'CLIP_TAB', mode: 'auto' });
+          const r = await chrome.tabs.sendMessage(id, { type: 'CLIP_TAB', mode: 'auto' });
+          return { rejected: false, value: r };
         } catch (err) {
           return {
-            ok: false,
-            error: { message: err instanceof Error ? err.message : String(err) },
+            rejected: true,
+            message: err instanceof Error ? err.message : String(err),
           };
         }
       },
       tabId as number,
     );
 
-    // 5. Assert the response envelope is well-formed and carries the
-    //    article body. We deliberately do NOT assert on Defuddle's exact
-    //    boundary detection — that's the snapshot suite's job. Here we
-    //    just verify the IPC delivered HTML matching the article.
-    expect(response).toMatchObject({ ok: true });
-    expect(typeof (response as { html: string }).html).toBe('string');
-    expect((response as { html: string }).html).toContain('Lifecycle of a Web Clipper');
-    expect((response as { url: string }).url).toContain('sample-page.html');
+    // 5. Assert the privacy invariant: NO content script answered, because
+    //    the CS is no longer statically <all_urls>-injected and no clip
+    //    gesture has granted activeTab on this tab. A future regression that
+    //    re-adds broad-host auto-injection would make this resolve instead of
+    //    reject — flipping this assertion red.
+    expect(response.rejected).toBe(true);
+    expect(response.message).toMatch(
+      /Could not establish connection|Receiving end does not exist/,
+    );
   });
 
   test('popup.html mounts and renders the four-destination row', async ({

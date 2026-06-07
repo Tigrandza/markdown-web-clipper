@@ -727,7 +727,7 @@
   },
   "ui_re_open_in_obsidian": {
     "message": "Reabertura na Obsidian",
-    "description": "EditTab Re-open button label (EditTab.tsx). Distinct from `toast_re_opened_in_obsidian` (toast text — past tense)."
+    "description": "EditTab Re-save+open button label (SharedEditorCore.tsx). Re-save persists mdDraft to vault (long clip) OR re-emits obsidian://new (short clip) before opening. TODO(i18n): de/es/fr/ja/pt_BR/ru/zh_CN still carry the pre-fix 'Re-open' wording; roll out via existing translation workflow. Distinct from `toast_re_opened_in_obsidian` (toast text — past tense)."
   },
   "ui_save_new_copy": {
     "message": "Salvar nova cópia",

@@ -5,6 +5,12 @@
 //   - `context`: the BrowserContext with the extension loaded
 //   - `extensionId`: the chrome-extension://<id>/... ID, resolved from the
 //      service worker URL once it's registered
+//   - `fixturesBaseUrl`: a worker-scoped http://127.0.0.1:<port> URL serving
+//      the e2e/fixtures/ directory as static files. Use this instead of
+//      `file://…/sample-page.html` so the manifest's <all_urls> CS auto-
+//      injects (Chrome silently skips file:// CS injection unless the user
+//      manually toggles "Allow access to file URLs" in chrome://extensions,
+//      which we can't set from a Playwright launch flag).
 //
 // References:
 //   - https://playwright.dev/docs/chrome-extensions (the canonical recipe)
@@ -15,6 +21,7 @@ import { test as base, chromium, type BrowserContext } from '@playwright/test';
 import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs';
+import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -23,12 +30,101 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // to the worktree root (e2e/ → ../).
 export const EXTENSION_PATH = path.resolve(__dirname, '..', '..', '.output', 'chrome-mv3');
 
+// Absolute path to e2e/fixtures/ — served as the doc root for the static
+// fixtures HTTP server below.
+const FIXTURES_DIR = __dirname;
+
 export interface ExtensionFixtures {
   context: BrowserContext;
   extensionId: string;
 }
 
-export const test = base.extend<ExtensionFixtures>({
+export interface WorkerFixtures {
+  fixturesBaseUrl: string;
+}
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+/**
+ * Spin up a tiny static-file server on a random OS-assigned port. Worker-
+ * scoped so the boot cost amortizes across every spec in the worker, but
+ * each worker gets its own port so parallel workers don't collide on a
+ * shared port (and to keep each worker's blast radius small if a route
+ * mutates the doc root). Closed on worker teardown.
+ *
+ * Doc root = e2e/fixtures/. The server serves files relative to it; path
+ * traversal (`../`) is rejected.
+ */
+function startFixturesServer(): Promise<{ baseUrl: string; close: () => Promise<void> }> {
+  return new Promise((resolve, reject) => {
+    const server = http.createServer((req, res) => {
+      try {
+        const reqUrl = new URL(req.url ?? '/', 'http://127.0.0.1');
+        const decoded = decodeURIComponent(reqUrl.pathname);
+        const safePath = path.normalize(decoded).replace(/^([/\\])+/, '');
+        const filePath = path.join(FIXTURES_DIR, safePath);
+        // Reject path traversal: the resolved file must stay inside FIXTURES_DIR.
+        const rel = path.relative(FIXTURES_DIR, filePath);
+        if (rel.startsWith('..') || path.isAbsolute(rel)) {
+          res.statusCode = 403;
+          res.end('Forbidden');
+          return;
+        }
+        fs.readFile(filePath, (err, buf) => {
+          if (err) {
+            res.statusCode = 404;
+            res.end('Not Found');
+            return;
+          }
+          const ext = path.extname(filePath).toLowerCase();
+          res.statusCode = 200;
+          res.setHeader('Content-Type', MIME[ext] ?? 'application/octet-stream');
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(buf);
+        });
+      } catch {
+        res.statusCode = 500;
+        res.end('Server error');
+      }
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      if (!addr || typeof addr === 'string') {
+        reject(new Error('Static fixtures server failed to bind'));
+        return;
+      }
+      const baseUrl = `http://127.0.0.1:${addr.port}`;
+      const close = () =>
+        new Promise<void>((r) => {
+          server.close(() => r());
+        });
+      resolve({ baseUrl, close });
+    });
+    server.on('error', reject);
+  });
+}
+
+export const test = base.extend<ExtensionFixtures, WorkerFixtures>({
+  fixturesBaseUrl: [
+    async ({}, use) => {
+      const { baseUrl, close } = await startFixturesServer();
+      await use(baseUrl);
+      await close();
+    },
+    { scope: 'worker' },
+  ],
+
   context: async ({}, use) => {
     if (!fs.existsSync(path.join(EXTENSION_PATH, 'manifest.json'))) {
       throw new Error(

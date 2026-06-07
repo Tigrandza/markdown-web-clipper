@@ -73,6 +73,8 @@ import { resolveCanonicalSrc } from '@/lib/images/resolveCanonicalSrc';
 import { isTrackingPixel } from '@/lib/images/trackingFilter';
 import { createLimiter } from '@/lib/images/concurrency';
 import { fetchImage } from '@/lib/images/fetcher';
+import { blobToDataUrl } from '@/lib/images/blobToDataUrl';
+import { resolveImgMode } from '@/lib/images/modes';
 import { imageFilenameFor } from '@/lib/images/filename';
 import type { ImageMapEntry } from '@/lib/images/turndownRule';
 import { sanitizeFilename } from '@/lib/utils/filename';
@@ -205,11 +207,14 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const template = (processed.data.template ??
           (await loadTemplateById(templateId))) as Template;
 
-        // imgMode resolution (Phase 3 D-11 + D-25 carry-forward):
-        //   template.imageMode > message.imageMode > 'reference'
-        // Selection mode forced earlier in this branch — auto/full-page
-        // honours the per-template override.
-        imgMode = template.imageMode ?? msgImageMode ?? 'reference';
+        // imgMode resolution (Phase 3 D-11 + D-25 carry-forward —
+        // REVERSED 2026-05-24 quick-260524-wxv):
+        //   message.imageMode > template.imageMode > 'reference'
+        // User's explicit popup choice wins over template default; templates
+        // still provide the default when the user hasn't picked. Selection
+        // mode forced earlier in this branch (line ~168) — auto/full-page
+        // honours user intent first, then template recommendation.
+        imgMode = resolveImgMode(msgImageMode, template.imageMode);
 
         // Image pre-pass: walk Defuddle's cleaned DOM, build the imageMap,
         // optionally fetch bytes for base64 mode.
@@ -512,7 +517,13 @@ async function runImagePrePass(
               // D-30: 200KB per-image cap on the data URL string. Falls back
               // to reference URL on overflow (the Turndown rule maps
               // entry.error='oversize' to `![alt](src)`).
-              const dataUrl = await blobToDataUrl(fetched.blob);
+              // Pass fetched.mime explicitly: opaque-response blobs have
+              // blob.type === '' (no-cors policy), so FileReader would
+              // otherwise emit data:application/octet-stream which Obsidian
+              // + most viewers will not render. fetched.mime is the
+              // fetcher-resolved value (blob.type || mimeFromUrl(url) ||
+              // 'application/octet-stream') from fetcher.ts:276.
+              const dataUrl = await blobToDataUrl(fetched.blob, fetched.mime);
               if (dataUrl.length > BASE64_CAP) {
                 imageMap[url] = { error: 'oversize' };
                 stats.failed++;
@@ -545,15 +556,6 @@ async function runImagePrePass(
   }
 
   return { imageMap, stats, attachmentsRel };
-}
-
-function blobToDataUrl(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result ?? ''));
-    reader.onerror = () => reject(reader.error ?? new Error('FileReader error'));
-    reader.readAsDataURL(blob);
-  });
 }
 
 function countWords(html: string): number {

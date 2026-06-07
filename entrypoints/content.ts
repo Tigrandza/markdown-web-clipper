@@ -1,6 +1,28 @@
 // entrypoints/content.ts
 //
-// Content script registered on <all_urls>. CONV-02 + SPA-02:
+// Content script — RUNTIME-REGISTERED (registration: 'runtime', NO `matches`).
+// quick-260604-hyh / CWS F1 Option B: the CS is NOT statically registered in
+// the manifest's content_scripts array (so no `<all_urls>` install warning).
+// WXT still BUNDLES this code to `content-scripts/content.js`; every clip
+// entry point injects it ON-DEMAND via chrome.scripting.executeScript on the
+// user's clip gesture (activeTab grant), through sendToTabWithInjection's
+// connection-error recovery. The CS therefore runs ONLY on tabs the user has
+// explicitly chosen to clip — restoring the activeTab-only / no-broad-host
+// privacy posture PRIVACY.md + the landing page already claim.
+//
+// SPA-02 lifecycle: a runtime-injected isolated-world CS stays attached across
+// SOFT navigations (history.pushState/replaceState — same Document, listener
+// survives). A HARD navigation destroys the Document and the CS with it; the
+// next clip gesture re-injects via sendToTabWithInjection's connection-error
+// recovery. (Identical to pre-change behavior except the FIRST injection is now
+// gesture-driven rather than at page load.)
+//
+// IMPORTANT (WXT trap): do NOT add a `matches` key here. Under
+// registration:'runtime', WXT moves any `matches` patterns into
+// host_permissions (manifest.mjs runtime branch), which re-creates the broad-
+// host install warning and re-fails PRIV-01. `matches` MUST be omitted.
+//
+// CONV-02 + SPA-02 message contract (UNCHANGED):
 //   - CLIP_TAB / RECAPTURE → waitForDomStable + serializeDom(mode), respond with HTML envelope.
 //   - GET_LAST_MODE → return the last-used capture mode for this origin.
 //   - GET_SELECTION → lightweight selection-range serialize (used by context menus, plan 07).
@@ -8,7 +30,8 @@
 // Mode persistence is per-origin via chrome.storage.local under key
 // `clipper:mode:<origin>` (CONV-02 last-used per origin).
 //
-// Phase 4 plan-13 (gap closure NEW-01):
+// Phase 4 plan-13 (gap closure NEW-01 per
+// .planning/debug/kbd-shortcut-empty-download-after-fullpage-fallback.md):
 // the per-origin mode helpers live in src/lib/dom/captureMode.ts so the SW
 // commands.ts handler and the popup ClipTab.tsx can read/write the same
 // chrome.storage.local key — single source of truth across popup ⇄ SW ⇄ CS.
@@ -28,7 +51,7 @@ import { serializeDom, type CaptureMode } from '@/lib/dom/serializeDom';
 import { loadLastMode, saveLastMode } from '@/lib/dom/captureMode';
 
 export default defineContentScript({
-  matches: ['<all_urls>'],
+  registration: 'runtime',
   async main(_ctx) {
     // ALL browser.* calls inside main() — never at module top level (Pitfall 8)
     browser.runtime.onMessage.addListener((msg, _sender, sendResponse) => {

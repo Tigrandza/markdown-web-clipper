@@ -103,19 +103,32 @@ test.describe('Clipper e2e — Edit tab Re-save label per destination (V3)', () 
     ).toBeVisible({ timeout: 5_000 });
   });
 
-  test('destination=obsidian → Re-save label is "Re-open in Obsidian"', async ({
+  test('destination=obsidian → Re-save label is "Re-save & open in Obsidian"', async ({
     context,
     extensionId,
+    fixturesBaseUrl,
   }) => {
     await installFsaStubs(context);
     await installSwTabsUpdateInterceptor(context);
     const { popup, articlePage } = await openPopupWithArticle({
       context,
       extensionId,
+      // Serve fixture HTML over http://127.0.0.1 so the manifest CS auto-
+      // injects; file:// requires per-extension "Allow access to file URLs".
+      articleUrl: `${fixturesBaseUrl}/sample-page.html`,
     });
-    void articlePage;
+    // quick-260524-t0q: handleObsidian now demands a vault upfront when
+    // none is configured. Make the mock picker return a handle that passes
+    // isObsidianVault() so the ObsidianBridgeAlert does not block.
+    await setFsaMock(popup, { pickerCreatesObsidianMarker: true });
 
-    // Short-clip Obsidian path — no vault required, fires obsidian://new.
+    // Re-focus the article tab before CLIP_TAB-triggering clicks (popup
+    // clicks can shift focus to the popup tab, making the popup's
+    // chrome.tabs.query({active:true}) resolve to itself — no CS).
+    await articlePage.bringToFront();
+
+    // Obsidian click now triggers the vault-pick flow first (mock returns a
+    // .obsidian-marked handle), then dispatches obsidian://new.
     await popup.getByRole('button', { name: 'Open in Obsidian' }).click();
     await expect(popup.getByText(/Opened in Obsidian/i)).toBeVisible({
       timeout: 15_000,
@@ -124,7 +137,7 @@ test.describe('Clipper e2e — Edit tab Re-save label per destination (V3)', () 
     await openEditTab(popup);
 
     await expect(
-      popup.getByRole('button', { name: 'Re-open in Obsidian' }),
+      popup.getByRole('button', { name: 'Re-save & open in Obsidian' }),
     ).toBeVisible({ timeout: 5_000 });
   });
 });

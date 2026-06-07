@@ -77,6 +77,21 @@ export async function installFsaStubs(context: BrowserContext): Promise<void> {
       capturedMessages: unknown[];
       capturedTabUpdates: Array<{ tabId?: number; props: unknown }>;
       stubResponses: Record<string, unknown>;
+      // Tab-channel-only stub map, consulted by the chrome.tabs.sendMessage
+      // wrapper BEFORE the shared `stubResponses`. quick-260604-hyh: the
+      // content script is no longer statically <all_urls>-registered, so the
+      // harness can't grant activeTab to drive real on-demand injection.
+      // `openPopupWithArticle` seeds CLIP_TAB / GET_LAST_MODE here (from the
+      // live article's own serialized DOM) so the popup's CLIP_TAB step is
+      // stubbed while the DOWNSTREAM pipeline (CLIP_REQUEST → offscreen
+      // PROCESS_HTML → Defuddle/Turndown → per-destination dispatch) still
+      // runs for real. This lives in a SEPARATE map (not `stubResponses`) so:
+      //   (a) a spec's later setFsaMock({stubResponses:{SAVE_TO_VAULT:…}})
+      //       — which top-level Object.assign-REPLACES the whole map — does
+      //       not wipe the injection seed, and
+      //   (b) it is re-applied on every document load via a page-level
+      //       addInitScript, surviving popup.reload().
+      tabStubResponses: Record<string, unknown>;
       capturedSavedFiles: Array<{ path: string; size: number; preview: string }>;
     }
 
@@ -96,6 +111,7 @@ export async function installFsaStubs(context: BrowserContext): Promise<void> {
       capturedMessages: [],
       capturedTabUpdates: [],
       stubResponses: {},
+      tabStubResponses: {},
       capturedSavedFiles: [],
     };
     (window as unknown as { __fsaMock: FsaMockState }).__fsaMock = mock;
@@ -243,6 +259,11 @@ export async function installFsaStubs(context: BrowserContext): Promise<void> {
           msg && typeof msg === 'object' && 'type' in msg
             ? String((msg as { type: unknown }).type)
             : '';
+        // Tab-channel-only seed (injection short-circuit) takes precedence
+        // over the shared map, then the shared map, then the real CS.
+        if (t in mock.tabStubResponses) {
+          return mock.tabStubResponses[t];
+        }
         if (t in mock.stubResponses) {
           return mock.stubResponses[t];
         }
@@ -315,6 +336,7 @@ export interface FsaMockSnapshot {
   capturedMessages: Array<{ type?: string } & Record<string, unknown>>;
   capturedTabUpdates: Array<{ tabId?: number; props: { url?: string } & Record<string, unknown> }>;
   stubResponses: Record<string, unknown>;
+  tabStubResponses: Record<string, unknown>;
 }
 
 export async function readFsaMock(page: Page): Promise<FsaMockSnapshot> {
@@ -336,6 +358,47 @@ export async function setFsaMock(
     const w = window as unknown as { __fsaMock: Record<string, unknown> };
     Object.assign(w.__fsaMock, p);
   }, patch);
+}
+
+/**
+ * Seed the tab-channel injection stub (`__fsaMock.tabStubResponses`) on a
+ * page via `addInitScript`, so it is re-applied on EVERY document load of
+ * that page — surviving `popup.reload()`. The seed lands AFTER
+ * `installFsaStubs`' context init script creates `__fsaMock`, because
+ * page-level init scripts run after context-level ones on each load.
+ *
+ * quick-260604-hyh: this is how `openPopupWithArticle` stubs the popup's
+ * CLIP_TAB (and GET_LAST_MODE) step from the live article's serialized DOM
+ * without depending on real on-demand CS injection — which the harness
+ * cannot drive (no activeTab gesture, no host_permissions in the build).
+ * The downstream CLIP_REQUEST → offscreen pipeline still runs for real.
+ *
+ * Idempotent re-application: the init script Object.assigns into the
+ * existing `tabStubResponses` map rather than replacing it, so a context
+ * that already ran `installFsaStubs` keeps its other fields intact.
+ */
+export async function seedTabStubResponses(
+  page: Page,
+  responses: Record<string, unknown>,
+): Promise<void> {
+  await page.addInitScript((seed: Record<string, unknown>) => {
+    const apply = () => {
+      const w = window as unknown as {
+        __fsaMock?: { tabStubResponses?: Record<string, unknown> };
+      };
+      if (!w.__fsaMock) return false;
+      w.__fsaMock.tabStubResponses = {
+        ...(w.__fsaMock.tabStubResponses ?? {}),
+        ...seed,
+      };
+      return true;
+    };
+    // The context-level installFsaStubs init script creates __fsaMock; on a
+    // given load, init-script execution order is context-then-page, so by
+    // the time this page-level script runs __fsaMock already exists. Guard
+    // anyway: if a spec ever seeds without installFsaStubs, no-op safely.
+    apply();
+  }, responses);
 }
 
 /**

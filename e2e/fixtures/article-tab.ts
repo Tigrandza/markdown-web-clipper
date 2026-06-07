@@ -1,28 +1,47 @@
 // e2e/fixtures/article-tab.ts
 //
-// Real-pipeline test helper: opens a fixture article page as a Chrome tab,
-// opens the popup as a SECOND tab, then makes the article tab the active
-// one so popup `chrome.tabs.query({active:true,currentWindow:true})` returns
-// the article — exactly what the popup expects in production.
+// Real-DOWNSTREAM-pipeline test helper: opens a fixture article page as a
+// Chrome tab, opens the popup as a SECOND tab, then makes the article tab
+// the active one so popup `chrome.tabs.query({active:true,currentWindow:true})`
+// returns the article — exactly what the popup expects in production.
 //
-// This is the canonical replacement for the popup-as-tab stub stack
-// (CLIP_TAB / CLIP_REQUEST / GET_LAST_MODE) used across most popup specs.
-// It exercises the REAL pipeline: manifest CS auto-injection on the article
-// tab, SW orchestration of CLIP_REQUEST → offscreen PROCESS_HTML, image
-// pre-pass, Defuddle + Turndown, and the popup's per-destination dispatch.
+// quick-260604-hyh — STUBBED CLIP_TAB, REAL EVERYTHING DOWNSTREAM:
+//   Before this change the helper relied on the manifest's static
+//   <all_urls> content-script registration auto-injecting the CS on the
+//   article tab, so the popup's real CLIP_TAB reached a real CS. That
+//   static registration was REMOVED (CWS F1 / activeTab-only at install):
+//   the CS is now runtime-registered and injected ON-DEMAND on the user's
+//   clip gesture (activeTab grant). Playwright cannot fire that gesture and
+//   the build ships no host_permissions, so `chrome.scripting.executeScript`
+//   is rejected in-harness and a real CLIP_TAB would fail with
+//   "Could not establish connection."
 //
-// Why we need this:
+//   So this helper now STUBS the popup's CLIP_TAB (and GET_LAST_MODE) step
+//   ONLY — seeding `__fsaMock.tabStubResponses` (a tab-channel-only map the
+//   mock-fsa chrome.tabs.sendMessage wrapper consults first) with an
+//   { ok:true, html, url, title, mode } envelope built from the LIVE
+//   article tab's own serialized DOM (document.documentElement.outerHTML —
+//   exactly what the CS's serializeDom('auto') would have produced). The
+//   DOWNSTREAM pipeline is UNCHANGED and runs for real: the popup forwards
+//   capture.html to CLIP_REQUEST → SW → offscreen PROCESS_HTML → Defuddle +
+//   Turndown + image pre-pass → per-destination dispatch. Only the CS
+//   serialize step is short-circuited.
+//
+//   The seed is installed via a page-level addInitScript so it survives
+//   popup.reload() (several specs reload mid-test), and it lives in a
+//   SEPARATE map from `stubResponses` so a spec's later
+//   setFsaMock({stubResponses:{SAVE_TO_VAULT:…}}) (which replaces the whole
+//   shared map) cannot wipe the injection seed. Real on-demand CS injection
+//   is verified manually — see e2e/MANUAL-UAT-activetab-injection.md.
+//
+// Why the article-tab arrangement still matters:
 //   The "popup-as-tab" pattern (open popup.html, click buttons in it)
 //   sets the popup tab itself as the active tab. The popup's
 //   chrome.tabs.query({active:true,currentWindow:true}) returns its own
-//   chrome-extension:// tab — and the manifest content script does NOT
-//   inject on chrome-extension:// pages, and sendToTabWithInjection's
-//   executeScript recovery also fails there. So the only way the popup-
-//   as-tab pattern can work is by stubbing CLIP_TAB at the page level.
-//
-//   This helper inverts that: open the article first, popup second,
-//   bringToFront() the article so it's active. Now the popup's queries
-//   resolve to a real http(s)/file:// tab where the CS IS injected.
+//   chrome-extension:// tab. This helper inverts that: open the article
+//   first, popup second, bringToFront() the article so it's active — so the
+//   popup's queries resolve to the real article tab (correct url/title/id),
+//   and tab.url drives autoPickTemplate, origin-scoped mode, etc.
 //
 // Usage:
 //   const { popup, articlePage } = await openPopupWithArticle({
@@ -50,6 +69,9 @@
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { BrowserContext, Page } from '@playwright/test';
+import { seedTabStubResponses } from './mock-fsa';
+
+export type CaptureMode = 'auto' | 'full-page' | 'selection';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -83,6 +105,23 @@ export interface OpenPopupWithArticleOptions {
    * for tests that specifically verify the URL-redaction code path.
    */
   injectActiveTabUrl?: boolean;
+  /**
+   * If true (default), seeds the popup's CLIP_TAB + GET_LAST_MODE step via
+   * `__fsaMock.tabStubResponses` from the live article's serialized DOM, so
+   * the popup's clip does NOT depend on real on-demand CS injection (which
+   * the harness cannot drive post-quick-260604-hyh). The downstream
+   * CLIP_REQUEST → offscreen pipeline still runs for real. Set false only
+   * for a spec that specifically asserts the real-injection failure shape
+   * (it must then provide its own CLIP_TAB handling).
+   */
+  stubClipTab?: boolean;
+  /**
+   * Capture mode echoed back in the stubbed CLIP_TAB envelope's `mode`
+   * field. Defaults to 'auto'. The popup forwards `capture.mode` only in
+   * limited paths; the downstream CLIP_REQUEST uses the popup-resolved
+   * captureMode regardless, so this rarely matters.
+   */
+  stubMode?: CaptureMode;
 }
 
 export interface PopupWithArticle {
@@ -112,10 +151,39 @@ export async function openPopupWithArticle(
 
   const popup = await opts.context.newPage();
 
+  // Seed the popup's CLIP_TAB / GET_LAST_MODE step from the LIVE article's
+  // serialized DOM, so the clip does not depend on real on-demand CS
+  // injection (un-driveable in the harness post-quick-260604-hyh). The
+  // downstream CLIP_REQUEST → offscreen pipeline is left untouched and runs
+  // for real. Installed via addInitScript (on `popup`) so it survives
+  // popup.reload() and lands in a SEPARATE map from `stubResponses` so a
+  // spec's later setFsaMock({stubResponses:…}) cannot wipe it.
+  if (opts.stubClipTab !== false) {
+    const mode = opts.stubMode ?? 'auto';
+    // serializeDom('auto') === document.documentElement.outerHTML (verified
+    // in src/lib/dom/serializeDom.ts — no <img src> rewriting), so the live
+    // page's outerHTML is a faithful CLIP_TAB substitute for the offscreen
+    // pipeline (Defuddle/Turndown + image pre-pass) to consume.
+    const html = await articlePage.evaluate(
+      () => document.documentElement.outerHTML,
+    );
+    const articleHref = await articlePage.evaluate(() => location.href);
+    const articleTitleForStub = await articlePage.title();
+    await seedTabStubResponses(popup, {
+      CLIP_TAB: {
+        ok: true,
+        html,
+        url: articleHref,
+        title: articleTitleForStub,
+        mode,
+      },
+      GET_LAST_MODE: { ok: true, mode },
+    });
+  }
+
   // Optionally inject an active-tab URL/title shim BEFORE the popup loads.
-  // In production Chrome grants `tab.url` + `tab.title` to the popup via
-  // activeTab when the user clicks the chrome.action; in Playwright we open
-  // popup.html
+  // Production grants `tab.url` + `tab.title` to the popup via activeTab
+  // when the user clicks the chrome.action; in Playwright we open popup.html
   // as a regular tab so the activeTab gesture never fires and Chrome strips
   // url/title from query results. Wrap chrome.tabs.query on document-start
   // so the production code path still runs unchanged but observes the real
