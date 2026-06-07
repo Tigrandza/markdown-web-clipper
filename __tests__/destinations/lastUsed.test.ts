@@ -71,8 +71,8 @@ describe('loadLastDest / saveLastDest', () => {
     expect(lastKey).toMatch(/^clipper:dest:https?:\/\//);
   });
 
-  it('round-trips all 5 destination values (Phase 4 +gist)', async () => {
-    const dests = ['download', 'copy', 'vault', 'obsidian', 'gist'] as const;
+  it('round-trips all 4 free destination values', async () => {
+    const dests = ['download', 'copy', 'vault', 'obsidian'] as const;
     for (const d of dests) {
       await saveLastDest('https://example.com', d);
       expect(await loadLastDest('https://example.com')).toBe(d);
@@ -96,21 +96,21 @@ describe('loadGlobalLastDest / saveGlobalLastDest (Phase 4 D-05 batch default)',
   });
 
   it('uses the literal storage key `clipper:dest:_global`', async () => {
-    await saveGlobalLastDest('gist');
+    await saveGlobalLastDest('obsidian');
     expect(setSpy).toHaveBeenCalledWith({
-      'clipper:dest:_global': 'gist',
+      'clipper:dest:_global': 'obsidian',
     });
   });
 
   it('global slot is independent from per-origin slots', async () => {
-    await saveGlobalLastDest('gist');
+    await saveGlobalLastDest('obsidian');
     await saveLastDest('https://example.com', 'vault');
-    expect(await loadGlobalLastDest()).toBe('gist');
+    expect(await loadGlobalLastDest()).toBe('obsidian');
     expect(await loadLastDest('https://example.com')).toBe('vault');
   });
 
-  it('round-trips all 5 destination values via global slot', async () => {
-    const dests = ['download', 'copy', 'vault', 'obsidian', 'gist'] as const;
+  it('round-trips all 4 free destination values via global slot', async () => {
+    const dests = ['download', 'copy', 'vault', 'obsidian'] as const;
     for (const d of dests) {
       await saveGlobalLastDest(d);
       expect(await loadGlobalLastDest()).toBe(d);

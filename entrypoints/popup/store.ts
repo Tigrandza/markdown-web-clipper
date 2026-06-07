@@ -137,6 +137,8 @@ interface ClipperStore {
     force?: boolean,
   ) => boolean;
 
+  // Free edition: the Phase 4 multi-tab batch permission slice and the Gist
+  // visibility / PAT / identity slices are Pro and are absent here.
 }
 
 // D-17: debounced (~150ms) parse + token recount on yamlDraft change. The
@@ -158,7 +160,17 @@ function recomputeTokens(state: {
   return estimateTokens(assembled);
 }
 
-export const useClipperStore = create<ClipperStore>((set, get) => ({
+// quick-260519-p8a Task 1: the store body is extracted into a factory so the
+// new full-tab edit page (entrypoints/edit/) can hydrate its OWN isolated
+// store instance while the popup keeps a singleton. The factory body is the
+// EXISTING store body verbatim — the default state object, every action,
+// recomputeTokens, the _yamlDebounceId module-level closure, and the reset()
+// exclusions (editTabActive NOT reset) are byte-equivalent. `useClipperStore`
+// below remains the popup singleton; `useClipperStore` consumed by the editor
+// children now comes from ../storeContext (a context-aware re-export with the
+// same call signatures), and the popup binds the singleton via the Provider.
+export function createClipperStore() {
+  return create<ClipperStore>((set, get) => ({
   mode: 'auto',
   setMode: (mode) => set({ mode }),
 
@@ -294,4 +306,14 @@ export const useClipperStore = create<ClipperStore>((set, get) => ({
     set({ tokenCount: recomputeTokens(get()) });
     return true;
   },
-}));
+
+  }));
+}
+
+/** The store instance type — used by ClipperStoreProvider's typed context. */
+export type ClipperStoreApi = ReturnType<typeof createClipperStore>;
+
+// The popup's singleton store. Behavior/identity is UNCHANGED — the factory
+// body is the verbatim prior store body, so the popup's default state, every
+// action, recomputeTokens, and the reset() exclusions are byte-equivalent.
+export const useClipperStore = createClipperStore();

@@ -44,15 +44,18 @@ export default function App() {
   }
 
   return (
-    <div className="w-[300px] h-[460px] flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="w-[300px] h-[460px] flex flex-col bg-card text-foreground">
       <Tabs defaultValue="clip" className="flex flex-col flex-1">
-        <TabsList className="w-full h-9 grid grid-cols-3 rounded-none border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0">
-          <TabsTrigger value="clip" className="text-sm rounded-none">
-            Clip
-          </TabsTrigger>
+        <TabsList className="w-full grid grid-cols-3">
+          <TabsTrigger value="clip">Clip</TabsTrigger>
+          {/* Fix A (quick-260518-vsa) — the disabled Edit tab is a plain
+              disabled <button>; its "why disabled" explanation is the
+              always-rendered inline hint below the TabsList (the prior
+              quick-260518-uhq Radix hover surface was clipped by the
+              300×460 overflow:hidden popup and never visible). editTabActive
+              / disabled / aria-label semantics are unchanged. */}
           <TabsTrigger
             value="edit"
-            className="text-sm rounded-none"
             disabled={!editTabActive}
             aria-label="Edit"
           >
@@ -60,7 +63,6 @@ export default function App() {
           </TabsTrigger>
           <TabsTrigger
             value="settings"
-            className="text-sm rounded-none"
             onClick={handleSettingsClick}
             aria-label="Settings"
           >
@@ -68,9 +70,21 @@ export default function App() {
           </TabsTrigger>
         </TabsList>
 
+        {/* Fix A (quick-260518-vsa) — inline disabled-Edit-tab hint. Only
+            slot that works in a 300px overflow:hidden popup (the disabled
+            Edit TabsContent is unreachable while the tab is disabled).
+            text-xs + px-4 keeps it inside the popup width (wrap is fine);
+            disappears the moment editTabActive flips true. Reuses the
+            existing i18n key — no new key added. */}
+        {!editTabActive && (
+          <p className="text-[11px] text-muted-foreground px-3 pt-1 leading-tight">
+            {chrome.i18n.getMessage('ui_edit_tab_disabled_hint')}
+          </p>
+        )}
+
         <TabsContent
           value="clip"
-          className="flex-1 overflow-hidden p-4 mt-0"
+          className="flex-1 overflow-hidden p-3 mt-0"
         >
           <ClipTab />
         </TabsContent>
@@ -79,7 +93,7 @@ export default function App() {
         </TabsContent>
         <TabsContent
           value="settings"
-          className="flex-1 overflow-hidden p-4 mt-0 text-xs text-zinc-400"
+          className="flex-1 overflow-hidden p-3 mt-0 text-xs text-muted-foreground flex items-center justify-center"
         >
           Opening settings…
         </TabsContent>

@@ -71,6 +71,7 @@ import { PathChip } from './PathChip';
 import { FrontmatterSection } from './FrontmatterSection';
 import { CloudSyncAlert } from './CloudSyncAlert';
 import { ObsidianBridgeAlert } from './ObsidianBridgeAlert';
+import { delay } from '@/lib/utils/delay';
 import { sanitizeFilename } from '@/lib/utils/filename';
 import { parseAndValidate } from '@/lib/yaml/parse';
 import { serializeYaml } from '@/lib/yaml/serialize';
@@ -79,9 +80,11 @@ import { getActiveVault, upsertVault } from '@/lib/vault/store';
 import { detectCloudSync } from '@/lib/vault/cloudSync';
 import { isObsidianVault } from '@/lib/vault/obsidianDetect';
 import { buildObsidianDispatch } from '@/lib/destinations/obsidian';
+import { shouldFallback } from '@/lib/destinations/obsidianThreshold';
 import { saveLastDest, loadGlobalLastDest } from '@/lib/destinations/lastUsed';
 import { saveLastMode } from '@/lib/dom/captureMode';
 import { sendToTabWithInjection } from '@/lib/messages/sendToTabWithInjection';
+import { loadDestinations } from '@/lib/options/destinations';
 import { buildImageRefs } from '@/lib/images/buildImageRefs';
 import type { VaultRow } from '@/lib/vault/schema';
 import type { CaptureMode } from '@/lib/dom/serializeDom';
@@ -145,6 +148,10 @@ function toErrorEnvelope(err: unknown): PipelineFailure {
   }
   return { ok: false, error: { message: String(err) } };
 }
+
+// `toWikilinks` extracted to src/lib/destinations/wikilink.ts so the
+// regex contract is unit-testable independent of the React component
+// (BL-02 / 02-REVIEW.md).
 
 export function ClipTab() {
   const mode = useClipperStore((s) => s.mode);
@@ -309,7 +316,9 @@ export function ClipTab() {
     };
   }, [setAppliedTemplateId]);
 
-  // Phase 4 plan-13 (NEW-01 fix):
+
+  // Phase 4 plan-13 (NEW-01 fix per
+  // .planning/debug/kbd-shortcut-empty-download-after-fullpage-fallback.md):
   // bridge popup-side setMode flips to chrome.storage.local under
   // clipper:mode:<origin> so the SW keyboard-shortcut handler
   // (entrypoints/background/commands.ts) reads the user's intent via
@@ -397,10 +406,11 @@ export function ClipTab() {
       if (!capture.ok) return capture;
 
       setStatus({ kind: 'converting' });
-      // Forward the popup-resolved template id so a template's imageMode
-      // override reaches the offscreen image pre-pass. Read via getState()
-      // rather than the closure-captured slice so a mid-pipeline
-      // mount-effect resolution (race window per WR-02) is honored.
+      // Forward the popup-resolved template id so user templates'
+      // imageMode override reaches the offscreen
+      // image pre-pass. Read via getState() rather than the closure-
+      // captured slice so a mid-pipeline mount-effect resolution
+      // (race window per WR-02) is honored.
       const popupTemplateId =
         useClipperStore.getState().selectedTemplateId ??
         useClipperStore.getState().appliedTemplateId ??
@@ -855,6 +865,7 @@ export function ClipTab() {
       title: title || res.title,
       vaultId: granted.id,
       imageMode,
+      wikilink: false, // vault destination uses relative-path Markdown
       images,
     })) as
       | { ok: true; savedAs: string; attachmentsRel: string; imagesWritten: number }
@@ -899,10 +910,42 @@ export function ClipTab() {
   async function handleObsidian() {
     if (!isYamlValid()) return;
 
-    // Free edition: co-located image mode was removed, so the Obsidian
-    // path never needs the vault upfront — we probe shouldFallback after
-    // the pipeline runs.
+    // Vault upfront-needed cases (C-8 gesture preservation, quick-260524-t0q):
+    //   - !vault.configured (first-time clip; if it turns out to be
+    //     long, we need the picker, and showDirectoryPicker cannot survive
+    //     the awaited runPipeline). When vault.configured is already true,
+    //     we defer the permission dance (requestPermission DOES survive
+    //     the await; only the FRESH picker doesn't).
+    const obsidianNeedsVaultUpfront = !vault.configured;
+
     let granted: VaultRow | null = null;
+    if (obsidianNeedsVaultUpfront) {
+      // First-time / no-vault path: explanatory toast THEN picker, all in
+      // the same synchronous gesture chain (toast.info is sync; sonner
+      // doesn't await). The toast tells the user WHY the picker is opening
+      // before the OS chooser steals focus.
+      if (!vault.configured) {
+        toast.info(
+          chrome.i18n.getMessage('toast_obsidian_picker_pre_prompt'),
+        );
+      }
+      granted = await ensureGrantedVault();
+      if (!granted) {
+        // User cancelled the picker (or cloud-sync alert is pending).
+        // No pipeline ran yet — there's no markdown to clipboard-fallback
+        // with. Just show the cancel toast + bail. The cancel-path
+        // clipboard-fallback applies ONLY when runPipeline has produced
+        // content; in this "first-time + cancelled" sub-case, the user
+        // simply needs to retry after configuring a vault (or pick a
+        // different destination).
+        if (!vault.configured) {
+          toast.info(
+            chrome.i18n.getMessage('toast_obsidian_picker_cancelled_no_content'),
+          );
+        }
+        return;
+      }
+    }
 
     reset();
     const res = await runPipeline(mode);
@@ -912,34 +955,31 @@ export function ClipTab() {
     }
 
     const finalMd = assembleMarkdown(res.markdown);
-
-    // Size probe decides which D-08 variant we're on. shouldFallback is
-    // already inlined into buildObsidianDispatch — we just pass the pieces
-    // and react to the resulting `message` discriminator.
     const fileHint = title || res.title;
-    // NOTE: vault param intentionally omitted. The FSA handle's `name` is the
-    // leaf directory name of the folder the user picked (e.g. "vault",
-    // "Notes") — it has NO RELATIONSHIP to the user's Obsidian vault name
-    // (which is whatever they registered in Obsidian). Passing handle.name
-    // produces "Vault not found" when the names happen to differ. Without
-    // vault=, Obsidian uses the active vault, which is correct for the
-    // common single-vault case. Phase 3 will add a settings field so users
-    // who want a specific vault can name it explicitly.
-    const initialDispatch = buildObsidianDispatch({
-      content: finalMd,
-      file: fileHint,
-      fsaConfigured: !!granted || vault.configured,
-    });
 
-    if (initialDispatch.message === 'short') {
-      // Short clip: launch the URI directly. No vault write, no clipboard.
+    // Direct size probe (NOT via buildObsidianDispatch — that builder now
+    // throws on long+!fsaConfigured, which would crash on the exact target
+    // case for the quick-260524-t0q bug fix).
+    const isLong = shouldFallback(finalMd, undefined, fileHint);
+
+    if (!isLong) {
+      // Short clip — direct path-1 dispatch. No vault write needed.
+      // NOTE: vault param intentionally omitted. The FSA handle's `name`
+      // is the leaf directory name of the folder the user picked (e.g.
+      // "vault", "Notes") — it has NO RELATIONSHIP to the user's Obsidian
+      // vault name. Passing handle.name produces "Vault not found" when
+      // the names differ. Without vault=, Obsidian uses the active vault.
+      const dispatch = buildObsidianDispatch({
+        content: finalMd,
+        file: fileHint,
+        fsaConfigured: !!granted || vault.configured,
+      });
       try {
         await browser.runtime.sendMessage({
           type: 'OBSIDIAN_OPEN',
-          uri: initialDispatch.uri,
+          uri: dispatch.uri,
         });
         setResult(res.markdown, res.title, res.fallbackTriggered);
-        // Phase 3 D-02 + D-01: enable Edit tab + seed editor draft.
         useClipperStore.getState().setEditTabActive(true);
         useClipperStore.getState().setMdDraft(res.markdown);
         toast.success(
@@ -947,122 +987,117 @@ export function ClipTab() {
         );
         const origin = safeOrigin(res.url);
         if (origin) await saveLastDest(origin, 'obsidian');
-        useClipperStore.getState().setLastDestination('obsidian'); // V3
+        useClipperStore.getState().setLastDestination('obsidian');
       } catch (err) {
         showErrorToast(toErrorEnvelope(err));
       }
       return;
     }
 
-    // Long clip path. We need to know: do we have a granted vault NOW?
-    // (handleObsidian only ran ensureGrantedVault upfront for co-located;
-    // for reference/base64/skip on a long clip with a configured vault,
-    // we still want the FSA-fallback path — run the dance now.)
-    if (!granted && vault.configured) {
+    // Long clip path. If we don't yet have `granted` (vault was already
+    // configured, so we skipped the upfront dance), run ensureGrantedVault
+    // now — requestPermission DOES survive the runPipeline await chain
+    // (only a fresh showDirectoryPicker doesn't).
+    if (!granted) {
       granted = await ensureGrantedVault();
-      if (!granted) return;
-    }
-
-    if (granted) {
-      // Long clip + vault granted → SAVE_TO_VAULT first, then
-      // obsidian://open?file=<saved>. This is the FSA-fallback path; the
-      // SW dispatch in contextMenus.ts has the same shape.
-      setStatus({ kind: 'saving' });
-      const images = buildImageRefs(res.imageMap);
-      const saveRes = (await browser.runtime.sendMessage({
-        type: 'SAVE_TO_VAULT',
-        markdown: finalMd,
-        title: fileHint,
-        vaultId: granted.id,
-        imageMode,
-        images,
-      })) as
-        | { ok: true; savedAs: string; attachmentsRel: string; imagesWritten: number }
-        | { ok: false; error: { message: string; code?: string } }
-        | undefined;
-
-      if (saveRes && !saveRes.ok && saveRes.error?.code === 'NEEDS_REPROMPT') {
-        showErrorToast({
-          ok: false,
-          error: {
-            message:
-              'Vault access lost mid-save — click vault again to retry.',
-          },
-        });
-        return;
-      }
-      if (!saveRes?.ok) {
-        showErrorToast(saveRes && !saveRes.ok ? saveRes : undefined);
-        return;
-      }
-
-      const finalDispatch = buildObsidianDispatch({
-        content: finalMd,
-        file: fileHint,
-        // vault param intentionally omitted — see note at initialDispatch above.
-        fsaConfigured: true,
-        fsaSavedPath: saveRes.savedAs,
-      });
-      try {
-        await browser.runtime.sendMessage({
-          type: 'OBSIDIAN_OPEN',
-          uri: finalDispatch.uri,
-        });
+      if (!granted) {
+        // Vault was configured but user denied / cancelled re-grant.
+        // We DO have content this time — fall back to clipboard with
+        // an explanatory toast.
+        try {
+          await navigator.clipboard.writeText(finalMd);
+        } catch {
+          try {
+            await browser.runtime.sendMessage({
+              type: 'COPY_TO_CLIPBOARD',
+              text: finalMd,
+            });
+          } catch (err) {
+            showErrorToast(toErrorEnvelope(err));
+            return;
+          }
+        }
         setResult(res.markdown, res.title, res.fallbackTriggered);
-        // Phase 3 RESEARCH Pitfall 8: capture saved filename for Edit-tab Re-save.
-        setOriginalSavedFilename(saveRes.savedAs);
-        // Phase 3 D-02 + D-01: enable Edit tab + seed editor draft.
         useClipperStore.getState().setEditTabActive(true);
         useClipperStore.getState().setMdDraft(res.markdown);
-        toast.success(chrome.i18n.getMessage('toast_long_clip_saved_obsidian'));
+        toast.info(
+          chrome.i18n.getMessage('toast_obsidian_picker_cancelled_clipboard_fallback'),
+        );
+        console.warn(
+          '[obsidian] Long clip + vault-permission denied: content copied to clipboard; ' +
+            'obsidian:// NOT dispatched (DEST-04: no plugin requirement).',
+        );
         const origin = safeOrigin(res.url);
-        if (origin) await saveLastDest(origin, 'obsidian');
-        useClipperStore.getState().setLastDestination('obsidian'); // V3
-      } catch (err) {
-        showErrorToast(toErrorEnvelope(err));
-      }
-      return;
-    }
-
-    // Long clip + no vault → clipboard + Advanced URI fallback (D-08).
-    try {
-      await navigator.clipboard.writeText(finalMd);
-    } catch {
-      try {
-        await browser.runtime.sendMessage({
-          type: 'COPY_TO_CLIPBOARD',
-          text: finalMd,
-        });
-      } catch (err) {
-        showErrorToast(toErrorEnvelope(err));
+        if (origin) await saveLastDest(origin, 'copy');
+        useClipperStore.getState().setLastDestination('copy');
         return;
       }
     }
+
+    // Long clip + vault granted → SAVE_TO_VAULT first, then
+    // obsidian://open?file=<saved>. Mirrors the SW long+vault flow.
+    setStatus({ kind: 'saving' });
+    const images = buildImageRefs(res.imageMap);
+    const saveRes = (await browser.runtime.sendMessage({
+      type: 'SAVE_TO_VAULT',
+      markdown: finalMd,
+      title: fileHint,
+      vaultId: granted.id,
+      imageMode,
+      images,
+    })) as
+      | { ok: true; savedAs: string; attachmentsRel: string; imagesWritten: number }
+      | { ok: false; error: { message: string; code?: string } }
+      | undefined;
+
+    if (saveRes && !saveRes.ok && saveRes.error?.code === 'NEEDS_REPROMPT') {
+      showErrorToast({
+        ok: false,
+        error: {
+          message:
+            'Vault access lost mid-save — click vault again to retry.',
+        },
+      });
+      return;
+    }
+    if (!saveRes?.ok) {
+      showErrorToast(saveRes && !saveRes.ok ? saveRes : undefined);
+      return;
+    }
+
+    // quick-260524-ve3: yield ~250 ms for Obsidian's chokidar/fsevents
+    // vault watcher to index the .md we just wrote BEFORE we dispatch
+    // obsidian://open?file=<savedAs> (which is an INDEX lookup, not a
+    // filesystem scan). Without this, first-clip on macOS racey-fails
+    // with "File '<name>.md' not found" and Obsidian uniquifies the
+    // file on the retry (`-1.md`, `-2.md`, ...). DO NOT REMOVE as
+    // "dead code" — the delay is doing real work even though it looks
+    // like a no-op. See: src/lib/destinations/vault.ts post-write
+    // visibility check (Task 1) which already confirmed the FSA layer
+    // sees the file; the delay is for Obsidian's watcher, not FSA.
+    await delay(250);
+
+    const finalDispatch = buildObsidianDispatch({
+      content: finalMd,
+      file: fileHint,
+      // vault param intentionally omitted — see note above.
+      fsaConfigured: true,
+      fsaSavedPath: saveRes.savedAs,
+    });
     try {
       await browser.runtime.sendMessage({
         type: 'OBSIDIAN_OPEN',
-        uri: initialDispatch.uri,
+        uri: finalDispatch.uri,
       });
       setResult(res.markdown, res.title, res.fallbackTriggered);
-      // Phase 3 D-02 + D-01: enable Edit tab + seed editor draft.
+      // Phase 3 RESEARCH Pitfall 8: capture saved filename for Edit-tab Re-save.
+      setOriginalSavedFilename(saveRes.savedAs);
       useClipperStore.getState().setEditTabActive(true);
       useClipperStore.getState().setMdDraft(res.markdown);
-      toast.info(
-        chrome.i18n.getMessage('toast_long_clip_clipboard_obsidian_uri'),
-        {
-          action: {
-            label: chrome.i18n.getMessage('toast_action_learn_about_advanced_uri'),
-            onClick: () => {
-              void browser.tabs.create({
-                url: 'https://obsidian.md/plugins?id=obsidian-advanced-uri',
-              });
-            },
-          },
-        },
-      );
+      toast.success(chrome.i18n.getMessage('toast_long_clip_saved_obsidian'));
       const origin = safeOrigin(res.url);
       if (origin) await saveLastDest(origin, 'obsidian');
-      useClipperStore.getState().setLastDestination('obsidian'); // V3
+      useClipperStore.getState().setLastDestination('obsidian');
     } catch (err) {
       showErrorToast(toErrorEnvelope(err));
     }
@@ -1129,6 +1164,7 @@ export function ClipTab() {
         disabled={busy}
       />
 
+
       {/* Zone 3 (3-way mutex per UI-SPEC §Alert mutex zone 3):
           CloudSyncAlert > ObsidianBridgeAlert > FrontmatterSection.
           Phase 3 D-24 cascade: CloudSyncAlert's onAcknowledged callback
@@ -1164,19 +1200,19 @@ export function ClipTab() {
         >
           <ToggleGroupItem
             value="auto"
-            className="flex-1 h-7 text-xs data-[state=on]:bg-zinc-900 data-[state=on]:text-zinc-50 dark:data-[state=on]:bg-zinc-100 dark:data-[state=on]:text-zinc-900"
+            className="flex-1 min-w-0 text-xs" size="sm"
           >
             {chrome.i18n.getMessage('ui_extraction_mode_auto')}
           </ToggleGroupItem>
           <ToggleGroupItem
             value="full-page"
-            className="flex-1 h-7 text-xs data-[state=on]:bg-zinc-900 data-[state=on]:text-zinc-50 dark:data-[state=on]:bg-zinc-100 dark:data-[state=on]:text-zinc-900"
+            className="flex-1 min-w-0 text-xs" size="sm"
           >
             {chrome.i18n.getMessage('ui_full_page')}
           </ToggleGroupItem>
           <ToggleGroupItem
             value="selection"
-            className="flex-1 h-7 text-xs data-[state=on]:bg-zinc-900 data-[state=on]:text-zinc-50 dark:data-[state=on]:bg-zinc-100 dark:data-[state=on]:text-zinc-900"
+            className="flex-1 min-w-0 text-xs" size="sm"
           >
             {chrome.i18n.getMessage('ui_selection')}
           </ToggleGroupItem>
@@ -1198,6 +1234,7 @@ export function ClipTab() {
             {chrome.i18n.getMessage('ui_re_capture')}
           </TooltipContent>
         </Tooltip>
+
       </div>
 
       {/* Zone 5: Template selector (Phase 3 D-07 — real Select replaces the
@@ -1266,9 +1303,9 @@ export function ClipTab() {
         </SelectContent>
       </Select>
 
-      {/* Zone 6: 4-icon destination row (D-05). Free edition: no Gist
-          column (Gist destination removed — single-page clip to
-          download / copy / Obsidian vault only). */}
+      {/* Zone 6: 4-icon destination row (D-05 Phase 2). Free edition:
+          download / copy / vault / obsidian (the Gist destination is Pro
+          and is absent). */}
       <DestinationRow
         busy={busy}
         onDownload={handleDownload}

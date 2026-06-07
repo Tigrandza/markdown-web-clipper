@@ -1,6 +1,7 @@
 // 4-icon destination row (UI-SPEC §Layout zone 6 + §Destination row icon
 // assignments). Extracted from Phase 1's inline 2-icon row in ClipTab.tsx.
-// Free edition: no Gist column (Gist destination removed).
+// Free edition: download / copy / vault / obsidian (the Gist destination is
+// Pro and is absent).
 //
 // Renders: ↓ Download | 📋 Copy | 📁 Vault | 🔮 Obsidian
 //
@@ -66,23 +67,31 @@ export function DestinationRow({
   const vaultAriaLabel = vault.configured
     ? chrome.i18n.getMessage('ui_save_to_vault')
     : chrome.i18n.getMessage('ui_choose_vault_folder');
+  // Vault is the only color anchor in the destination row when configured —
+  // tinted accent fill, accent border, accent-ink icon. Unconfigured stays
+  // muted with a dashed border so "needs setup" reads at a glance. Per
+  // .design/DECISIONS.md.
   const vaultClassName = vault.configured
-    ? 'h-8 w-8'
-    : 'h-8 w-8 border-dashed text-zinc-400';
+    ? 'flex-1 h-8 bg-accent-subtle border-accent-border text-accent-ink hover:bg-accent-subtle hover:border-accent-border hover:text-accent-ink'
+    : 'flex-1 h-8 border-dashed text-foreground-faint';
+  // Other destination icons: flex-1 so the row distributes evenly, no fixed
+  // width. Stroke 1.75 (default lucide stroke=2) per the canvas's "icons
+  // carry their own weight" tweak.
+  const destBtnClass = 'flex-1 h-8';
 
   return (
-    <div className="flex items-center justify-center gap-3">
+    <div className="flex items-center justify-center gap-1.5">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8"
+            className={destBtnClass}
             onClick={onDownload}
             disabled={disabled}
             aria-label={chrome.i18n.getMessage('ui_download_as_md')}
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4" strokeWidth={1.75} />
           </Button>
         </TooltipTrigger>
         <TooltipContent>
@@ -95,12 +104,12 @@ export function DestinationRow({
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8"
+            className={destBtnClass}
             onClick={onCopy}
             disabled={disabled}
             aria-label={chrome.i18n.getMessage('ui_copy_to_clipboard')}
           >
-            <Copy className="h-4 w-4" />
+            <Copy className="h-4 w-4" strokeWidth={1.75} />
           </Button>
         </TooltipTrigger>
         <TooltipContent>
@@ -109,7 +118,7 @@ export function DestinationRow({
       </Tooltip>
 
       {showVault && (
-        <div className="relative">
+        <div className="relative flex-1 flex">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -120,7 +129,7 @@ export function DestinationRow({
                 disabled={disabled}
                 aria-label={vaultAriaLabel}
               >
-                <FolderOpen className="h-4 w-4" />
+                <FolderOpen className="h-4 w-4" strokeWidth={1.75} />
               </Button>
             </TooltipTrigger>
             <TooltipContent>{vaultTooltip}</TooltipContent>
@@ -133,12 +142,12 @@ export function DestinationRow({
           <Button
             variant="outline"
             size="icon"
-            className="h-8 w-8"
+            className={destBtnClass}
             onClick={onObsidian}
             disabled={disabled}
             aria-label={chrome.i18n.getMessage('ui_open_in_obsidian')}
           >
-            <Gem className="h-4 w-4" />
+            <Gem className="h-4 w-4" strokeWidth={1.75} />
           </Button>
         </TooltipTrigger>
         <TooltipContent>
