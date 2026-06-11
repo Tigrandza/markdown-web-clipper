@@ -1772,5 +1772,21 @@
   "welcome_tour_step_3_title": {
     "message": "Ahorre donde ya trabaja",
     "description": "Plan 05-15 — Tour step 3 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement; numbered circle carries the visual ordinal)."
+  },
+  "ui_mode_tooltip_auto": {
+    "message": "Solo el contenido principal — recomendado",
+    "description": "Tooltip on the Auto capture-mode segment (ClipTab.tsx Zone 4). Explains the mode without renaming the label."
+  },
+  "ui_mode_tooltip_full_page": {
+    "message": "La página completa, tal cual",
+    "description": "Tooltip on the Full Page capture-mode segment (ClipTab.tsx Zone 4)."
+  },
+  "ui_mode_tooltip_selection": {
+    "message": "Solo el texto que selecciones en la página",
+    "description": "Tooltip on the Selection capture-mode segment (ClipTab.tsx Zone 4)."
+  },
+  "toast_no_text_selected": {
+    "message": "No hay texto seleccionado — seleccione texto en la página y luego recorte.",
+    "description": "Toast shown when a Selection-mode clip finds no selected text (NO_SELECTION error code)."
   }
 }

@@ -393,7 +393,9 @@ export function ClipTab() {
             title: string;
             mode: CaptureMode;
           }
-        | { ok: false; error: { message: string; stack?: string } }
+        // `code?` widened in quick-260610-097 so the CS's NO_SELECTION
+        // error code survives to showErrorToast's friendly-toast branch.
+        | { ok: false; error: { message: string; stack?: string; code?: string } }
         | undefined;
       if (!capture) {
         return {
@@ -521,6 +523,16 @@ export function ClipTab() {
   }
 
   function showErrorToast(envelope: PipelineFailure | undefined) {
+    // quick-260610-097: NO_SELECTION gets a friendly localized toast with NO
+    // 'Copy debug log' action — there is nothing to debug (the user simply
+    // hadn't selected text); the raw-JSON affordance here was the exact UX
+    // defect being fixed. Every other error code falls through to the
+    // generic path below, byte-identical to pre-fix behavior.
+    if (envelope?.error?.code === 'NO_SELECTION') {
+      setError(envelope.error.message);
+      toast.error(chrome.i18n.getMessage('toast_no_text_selected'));
+      return;
+    }
     const error = envelope?.error ?? {
       message: chrome.i18n.getMessage('error_unknown'),
     };
@@ -1149,8 +1161,9 @@ export function ClipTab() {
   // Phase 3 plan-05: TooltipProvider lives inside ClipTab now (was in App.tsx
   // wrapping all 3 tabs). The Edit and Settings TabsTriggers no longer use
   // Tooltips ("Coming soon" wrappers were removed when those tabs activated),
-  // so the provider only matters for ClipTab's Re-capture button. Scoping it
-  // here keeps the App shell tooltip-free and the popup tooltip-functional.
+  // so the provider serves ClipTab's Re-capture button AND (quick-260610-i3n)
+  // the three Zone-4 capture-mode segment tooltips. Scoping it here keeps the
+  // App shell tooltip-free and the popup tooltip-functional.
   return (
     <TooltipProvider delayDuration={500}>
     <div className="flex flex-col h-full gap-3">
@@ -1198,24 +1211,58 @@ export function ClipTab() {
           className="flex-1"
           disabled={busy}
         >
-          <ToggleGroupItem
-            value="auto"
-            className="flex-1 min-w-0 text-xs" size="sm"
-          >
-            {chrome.i18n.getMessage('ui_extraction_mode_auto')}
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            value="full-page"
-            className="flex-1 min-w-0 text-xs" size="sm"
-          >
-            {chrome.i18n.getMessage('ui_full_page')}
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            value="selection"
-            className="flex-1 min-w-0 text-xs" size="sm"
-          >
-            {chrome.i18n.getMessage('ui_selection')}
-          </ToggleGroupItem>
+          {/* quick-260610-i3n — explanatory tooltips per mode segment.
+              Composition: ToggleGroupItem asChild wrapping TooltipTrigger
+              (INVERTED vs the Re-capture button below). Both Radix primitives
+              write `data-state` onto the same rendered button via Slot;
+              with TooltipTrigger-outermost (Composition A) the tooltip's
+              `data-state="closed"` clobbered the toggle's 'on'/'off' —
+              e2e Group A's `toHaveAttribute('data-state', 'on')` failed
+              with Received "closed". Making the toggle the OUTER Slot means
+              its props are spread LAST onto TooltipTrigger's button, so the
+              toggle's data-state wins the merge. */}
+          <Tooltip>
+            <ToggleGroupItem
+              asChild
+              value="auto"
+              className="flex-1 min-w-0 text-xs" size="sm"
+            >
+              <TooltipTrigger>
+                {chrome.i18n.getMessage('ui_extraction_mode_auto')}
+              </TooltipTrigger>
+            </ToggleGroupItem>
+            <TooltipContent>
+              {chrome.i18n.getMessage('ui_mode_tooltip_auto')}
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <ToggleGroupItem
+              asChild
+              value="full-page"
+              className="flex-1 min-w-0 text-xs" size="sm"
+            >
+              <TooltipTrigger>
+                {chrome.i18n.getMessage('ui_full_page')}
+              </TooltipTrigger>
+            </ToggleGroupItem>
+            <TooltipContent>
+              {chrome.i18n.getMessage('ui_mode_tooltip_full_page')}
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <ToggleGroupItem
+              asChild
+              value="selection"
+              className="flex-1 min-w-0 text-xs" size="sm"
+            >
+              <TooltipTrigger>
+                {chrome.i18n.getMessage('ui_selection')}
+              </TooltipTrigger>
+            </ToggleGroupItem>
+            <TooltipContent>
+              {chrome.i18n.getMessage('ui_mode_tooltip_selection')}
+            </TooltipContent>
+          </Tooltip>
         </ToggleGroup>
         <Tooltip>
           <TooltipTrigger asChild>

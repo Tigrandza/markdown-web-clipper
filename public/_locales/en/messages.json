@@ -1772,5 +1772,21 @@
   "welcome_tour_step_3_title": {
     "message": "Save where you already work",
     "description": "Plan 05-15 — Tour step 3 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement; numbered circle carries the visual ordinal)."
+  },
+  "ui_mode_tooltip_auto": {
+    "message": "Main content only — recommended",
+    "description": "Tooltip on the Auto capture-mode segment (ClipTab.tsx Zone 4). Explains the mode without renaming the label."
+  },
+  "ui_mode_tooltip_full_page": {
+    "message": "The entire page, as-is",
+    "description": "Tooltip on the Full Page capture-mode segment (ClipTab.tsx Zone 4)."
+  },
+  "ui_mode_tooltip_selection": {
+    "message": "Only the text you select on the page",
+    "description": "Tooltip on the Selection capture-mode segment (ClipTab.tsx Zone 4)."
+  },
+  "toast_no_text_selected": {
+    "message": "No text selected — select text on the page, then clip.",
+    "description": "Toast shown when a Selection-mode clip finds no selected text (NO_SELECTION error code)."
   }
 }
