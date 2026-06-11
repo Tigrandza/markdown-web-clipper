@@ -6,9 +6,11 @@
 // and is therefore a plain ES module (NOT a WXT-managed entrypoint).
 //
 // Phase 1 responsibilities (preserved):
-//   1. PROCESS_HTML — parse received HTML, run Defuddle (auto/full-page) or skip
-//      it (selection), then convert to Markdown via buildTurndown(). Surfaces
-//      CONV-07 fallbackTriggered (wordCount<200 in 'auto' mode).
+//   1. PROCESS_HTML — parse received HTML, run Defuddle (auto ONLY) or skip
+//      it (full-page converts the entire <body> minus extension UI per
+//      CONV-02 — fix quick-260609-wkl; selection converts the raw fragment),
+//      then convert to Markdown via buildTurndown(). Surfaces CONV-07
+//      fallbackTriggered (wordCount<200 in 'auto' mode).
 //   2. COPY_TO_CLIPBOARD — keyboard-shortcut clipboard path. Uses
 //      `document.execCommand('copy')` because offscreen documents lack user
 //      activation and `navigator.clipboard.writeText` is rejected here
@@ -61,7 +63,7 @@
 // (ProcessHtmlSchema / CopyToClipboardSchema / SaveToVaultSchema) BEFORE the
 // handler logic executes — T-1-MSG-CHK / T-IPC-01 mitigation.
 
-import { runDefuddle } from '@/lib/pipeline/defuddle';
+import { runDefuddle, type DefuddleResult } from '@/lib/pipeline/defuddle';
 import { buildTurndown } from '@/lib/pipeline/turndown';
 import {
   ProcessHtmlSchema,
@@ -167,26 +169,68 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           return;
         }
 
-        // auto / full-page: run Defuddle (with optional Phase 3 selector
-        // pre-pass), then the image pre-pass, then Turndown.
+        // Mode branch (fix quick-260609-wkl):
+        //   auto      — run Defuddle (with optional Phase 3 selector pre-pass).
+        //   full-page — SKIP Defuddle entirely. CONV-02: full-page = entire
+        //               document.body minus extension UI. Pre-fix, full-page
+        //               ran Defuddle and produced output identical to auto,
+        //               making the mode switch a no-op AND breaking the
+        //               CONV-07 "re-clip in Full Page" recovery flow.
+        // Then (both modes): the image pre-pass, then Turndown.
         //
-        // Phase 3 — selector pre-pass: when the SW resolved a site rule and
-        // attached it to the envelope, threaded contentSelector +
-        // removeSelectors into runDefuddle. The pre-pass clones the doc
-        // (no caller mutation) and applies removeSelectors BEFORE
-        // contentSelector narrowing per RESEARCH Modification 2 ordering.
-        // No site rule → undefined options → Phase 1/2 fast path.
+        // Phase 3 — selector pre-pass (auto only): when the SW resolved a
+        // site rule and attached it to the envelope, threaded
+        // contentSelector + removeSelectors into runDefuddle. The pre-pass
+        // clones the doc (no caller mutation) and applies removeSelectors
+        // BEFORE contentSelector narrowing per RESEARCH Modification 2
+        // ordering. No site rule → undefined options → Phase 1/2 fast path.
+        // Site rules intentionally do NOT apply to full-page: they exist to
+        // tune EXTRACTION, and full-page means "give me everything".
         const siteRule = processed.data.siteRule;
-        const result = runDefuddle(
-          doc,
-          url,
-          siteRule
-            ? {
-                contentSelector: siteRule.contentSelector,
-                removeSelectors: siteRule.removeSelectors,
-              }
-            : undefined,
-        );
+        let result: DefuddleResult;
+        if (mode === 'full-page') {
+          // Build a synthetic DefuddleResult-shaped object from the parsed
+          // doc so ALL downstream code (image pre-pass, buildTurndown,
+          // template interpolation, yamlDoc, noteName, sendResponse) runs
+          // byte-unchanged.
+          //
+          // script/style/noscript/template strip is REQUIRED here (T-wkl-01):
+          // Turndown emits the text content of <script>/<style> nodes unless
+          // removed, and unlike the auto path this content is not
+          // Defuddle-cleaned. The strip is scoped to this branch — a global
+          // td.remove(...) in buildTurndown would change behavior for the
+          // 30+ snapshot fixtures. [data-clipper-ui] is belt-and-braces: the
+          // CS serializer already removed it from its clone.
+          const bodyClone = doc.body.cloneNode(true) as HTMLElement;
+          bodyClone
+            .querySelectorAll('script, style, noscript, template, [data-clipper-ui]')
+            .forEach((el) => el.remove());
+          const content = bodyClone.innerHTML;
+          result = {
+            content,
+            title: doc.title ?? '',
+            author:
+              doc.querySelector('meta[name="author"]')?.getAttribute('content') ?? '',
+            published: '',
+            description:
+              doc.querySelector('meta[name="description"]')?.getAttribute('content') ??
+              '',
+            site: safeDomain(url),
+            domain: safeDomain(url),
+            wordCount: countWords(content),
+          };
+        } else {
+          result = runDefuddle(
+            doc,
+            url,
+            siteRule
+              ? {
+                  contentSelector: siteRule.contentSelector,
+                  removeSelectors: siteRule.removeSelectors,
+                }
+              : undefined,
+          );
+        }
         // CONV-07 detection — fallbackTriggered surfaced in payload; UI toast is plan 09's job
         const fallbackTriggered = result.wordCount < 200 && mode === 'auto';
 

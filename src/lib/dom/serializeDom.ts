@@ -1,6 +1,9 @@
 // CONV-02: three capture modes for the content script.
 // 'auto'      — full HTML document; offscreen runs Defuddle on it.
-// 'full-page' — body clone with extension UI elements removed (see attribute below).
+// 'full-page' — full document (head + body) with extension UI elements removed
+//               (see attribute below); offscreen SKIPS Defuddle and converts
+//               the whole <body> (fix quick-260609-wkl). The <head> is kept so
+//               offscreen can read <title> / <meta> for the template pipeline.
 // 'selection' — innerHTML of cloned Selection range; Defuddle is NOT applied to fragments.
 //
 // This module is pure-DOM and intentionally has no browser.* dependency, so it can
@@ -23,7 +26,11 @@ export function serializeDom(mode: CaptureMode): string {
   }
 
   if (mode === 'full-page') {
-    const clone = document.body.cloneNode(true) as HTMLElement;
+    // Full DOCUMENT clone (not body-only) so offscreen receives <head> /
+    // <title> / <meta> and can populate title + description in its
+    // Defuddle-bypass branch (quick-260609-wkl). Cloning keeps the live
+    // document untouched; only the clone loses the extension UI nodes.
+    const clone = document.documentElement.cloneNode(true) as HTMLElement;
     clone.querySelectorAll('[data-clipper-ui]').forEach((el) => el.remove());
     return clone.outerHTML;
   }
