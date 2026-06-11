@@ -43,6 +43,7 @@ export const ErrorCodeEnum = z.enum([
   'TEMPLATE_INVALID',   // template Zod parse / auto-pick threw
   'PICKER_CANCELLED',   // user pressed Esc, or active-tab snapshot stale (T-PICK-02)
   'SITE_RULE_INVALID',  // site rule Zod parse / resolve threw
+  'NO_SELECTION',       // CLIP_TAB selection-mode serialize returned '' (selection lost or never made) — quick-260610-097
 ]);
 export type ErrorCode = z.infer<typeof ErrorCodeEnum>;
 

@@ -22,8 +22,13 @@
 // host_permissions (manifest.mjs runtime branch), which re-creates the broad-
 // host install warning and re-fails PRIV-01. `matches` MUST be omitted.
 //
-// CONV-02 + SPA-02 message contract (UNCHANGED):
-//   - CLIP_TAB / RECAPTURE → waitForDomStable + serializeDom(mode), respond with HTML envelope.
+// CONV-02 + SPA-02 message contract:
+//   - CLIP_TAB / RECAPTURE → captureForClip(mode), respond with HTML envelope.
+//     quick-260610-097: selection mode serializes IMMEDIATELY (no DOM-stability
+//     wait — the up-to-4s wait gave blur-driven SPA re-renders time to destroy
+//     the selection); auto/full-page keep the wait-then-serialize order. An
+//     empty selection responds ok:false code:'NO_SELECTION' instead of an
+//     ok:true / html:'' envelope (which produced junk frontmatter-only .md).
 //   - GET_LAST_MODE → return the last-used capture mode for this origin.
 //   - GET_SELECTION → lightweight selection-range serialize (used by context menus, plan 07).
 //
@@ -46,7 +51,7 @@
 //     are only INVOKED from inside main(), so the listener wiring obeys the
 //     rule.
 
-import { waitForDomStable } from '@/lib/dom/waitForDomStable';
+import { captureForClip } from '@/lib/dom/captureForClip';
 import { serializeDom, type CaptureMode } from '@/lib/dom/serializeDom';
 import { loadLastMode, saveLastMode } from '@/lib/dom/captureMode';
 
@@ -61,20 +66,31 @@ export default defineContentScript({
           if (msg?.type === 'CLIP_TAB' || msg?.type === 'RECAPTURE') {
             const requestedMode: CaptureMode | undefined = msg.mode;
             const mode: CaptureMode = requestedMode ?? (await loadLastMode(location.origin));
+
+            // Capture FIRST (quick-260610-097): in selection mode,
+            // captureForClip serializes synchronously on receipt — no awaits
+            // (saveLastMode included) may run before it, or SPA re-renders
+            // get a tick to destroy the selection. Auto/full-page still
+            // wait for DOM stability inside captureForClip.
+            const capture = await captureForClip(mode);
+            if (!capture.ok) {
+              sendResponse({ ok: false, error: capture.error });
+              return;
+            }
+
             // With option-2 commands.ts (Phase 4 plan-13), shortcut-driven
             // CLIP_TAB envelopes carry the SW-resolved value (loadLastMode
             // result), so this save-back is a no-op overwrite of the same
             // value — preserving the user's just-flipped popup intent.
             // Manual-popup flows (where the popup sends an explicit mode)
-            // continue to behave as before.
+            // continue to behave as before. (Moved AFTER capture in
+            // quick-260610-097 to remove one more await from the selection
+            // window; persistence semantics unchanged.)
             if (requestedMode) await saveLastMode(location.origin, requestedMode);
-
-            await waitForDomStable({ quietMs: 600, timeoutMs: 4000 });
-            const html = serializeDom(mode);
 
             sendResponse({
               ok: true,
-              html,
+              html: capture.html,
               url: location.href,
               title: document.title,
               mode,
