@@ -1,6 +1,10 @@
 # Markdown Web Clipper
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/dpkinbemdemheacegfjbbkclcpbfedif?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/markdown-web-clipper-save-pages-to-obsidian/dpkinbemdemheacegfjbbkclcpbfedif)
+[![Chrome Web Store users](https://img.shields.io/chrome-web-store/users/dpkinbemdemheacegfjbbkclcpbfedif?label=users)](https://chromewebstore.google.com/detail/markdown-web-clipper-save-pages-to-obsidian/dpkinbemdemheacegfjbbkclcpbfedif)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+### ▸ [Add to Chrome — free](https://chromewebstore.google.com/detail/markdown-web-clipper-save-pages-to-obsidian/dpkinbemdemheacegfjbbkclcpbfedif?utm_source=github&utm_medium=readme&utm_campaign=repo) &nbsp;·&nbsp; [Website](https://markdownwebclipper.com/?utm_source=github&utm_medium=readme&utm_campaign=repo)
 
 Convert any webpage to clean, high-fidelity Markdown and save it straight to
 your notes — with one keystroke, fully local, no account required.
