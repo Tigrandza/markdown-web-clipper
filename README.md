@@ -6,13 +6,15 @@
 
 ### ▸ [Add to Chrome — free](https://chromewebstore.google.com/detail/markdown-web-clipper-save-pages-to-obsidian/dpkinbemdemheacegfjbbkclcpbfedif?utm_source=github&utm_medium=readme&utm_campaign=repo) &nbsp;·&nbsp; [Website](https://markdownwebclipper.com/?utm_source=github&utm_medium=readme&utm_campaign=repo)
 
-Convert any webpage to clean, high-fidelity Markdown and save it straight to
-your notes — with one keystroke, fully local, no account required.
+A web clipper that saves any webpage as clean, high-fidelity Markdown, straight
+into your notes — one keystroke, fully local, no account required. HTML to
+Markdown conversion that gets code blocks, tables, math, and images right where
+other clippers fall short.
 
 Built for people who live in plain-text notes: Obsidian users, developers,
 researchers, and anyone piping web content into an LLM. It is a local-first
-Manifest V3 Chrome extension that gets code blocks, tables, math, and images
-right where other clippers fall short.
+Manifest V3 Chrome extension, and the output is plain `.md` files — they work
+with anything that reads Markdown: Obsidian, Logseq, Joplin, Google NotebookLM.
 
 ## Features
 
@@ -34,6 +36,10 @@ right where other clippers fall short.
 
 Single-page clip only — clip the page you are on, exactly where you keep
 your notes.
+
+## From the blog
+
+- [Life after Pocket: the local-first read-later setup I actually use](https://markdownwebclipper.com/blog/pocket-alternative-markdown-obsidian?utm_source=github&utm_medium=readme&utm_campaign=repo)
 
 ## Tech stack
 
