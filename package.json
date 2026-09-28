@@ -12,7 +12,7 @@
   "scripts": {
     "postinstall": "wxt prepare",
     "dev": "wxt",
-    "build": "wxt build",
+    "build": "wxt build && tsx scripts/strip-locale-descriptions.ts",
     "pretest": "wxt prepare",
     "test": "vitest run",
     "pretest:watch": "wxt prepare",

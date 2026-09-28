@@ -48,6 +48,13 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { config as loadDotenv } from 'dotenv';
+import {
+  shieldPlaceholders,
+  unshieldPlaceholders,
+  substituteNamedExamples,
+  restoreNamedExamples,
+  type ExampleSubstitution,
+} from './placeholder-shield';
 
 // Load .env.local explicitly. Bare `import 'dotenv/config'` only loads `.env`.
 loadDotenv({ path: resolve(process.cwd(), '.env.local') });
@@ -60,7 +67,11 @@ interface MessageEntry {
 
 type Catalog = Record<string, MessageEntry>;
 
-const SUPPORTED_LOCALES = ['de', 'ja', 'zh_CN', 'fr', 'es', 'pt_BR', 'ru'] as const;
+const SUPPORTED_LOCALES = [
+  'de', 'ja', 'zh_CN', 'fr', 'es', 'pt_BR', 'ru',
+  // Plan 06-04 (D-12) — tier-2 locale fan-out.
+  'it', 'ko', 'nl', 'pl', 'tr', 'vi', 'id', 'zh_TW',
+] as const;
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 // Chrome locale code → DeepL target_lang.
@@ -74,6 +85,16 @@ const DEEPL_LANG_MAP: Record<Locale, string> = {
   es: 'ES',
   pt_BR: 'PT-BR',
   ru: 'RU',
+  // Plan 06-04 (D-12) — tier-2 locales. zh_TW = Traditional Chinese (ZH-HANT),
+  // mirroring the existing zh_CN → ZH-HANS (Simplified) pair.
+  it: 'IT',
+  ko: 'KO',
+  nl: 'NL',
+  pl: 'PL',
+  tr: 'TR',
+  vi: 'VI',
+  id: 'ID',
+  zh_TW: 'ZH-HANT',
 };
 
 // Hand-curated SEO strings. The DeepL pass SKIPS these keys; this script
@@ -87,6 +108,17 @@ const HAND_CURATED_APPNAME: Record<Locale, string> = {
   es: 'Markdown Web Clipper — Guardar páginas en Obsidian',
   pt_BR: 'Markdown Web Clipper — Salvar páginas no Obsidian',
   ru: 'Markdown Web Clipper — Сохранение страниц в Obsidian',
+  // Plan 06-04 (D-12) — tier-2 locales. Same "Markdown Web Clipper — <save to
+  // Obsidian>" SEO pattern; native/idiomatic per locale; each ≤75 chars
+  // (enforced by check-i18n-keys.ts MAX_APPNAME_LENGTH).
+  it: 'Markdown Web Clipper — Salva pagine web in Obsidian',
+  ko: 'Markdown Web Clipper — 웹페이지를 Obsidian에 저장',
+  nl: 'Markdown Web Clipper — Webpagina\'s opslaan in Obsidian',
+  pl: 'Markdown Web Clipper — Zapisuj strony w Obsidianie',
+  tr: 'Markdown Web Clipper — Sayfaları Obsidian\'a kaydet',
+  vi: 'Markdown Web Clipper — Lưu trang web vào Obsidian',
+  id: 'Markdown Web Clipper — Simpan halaman ke Obsidian',
+  zh_TW: 'Markdown 網頁剪輯器 — 儲存網頁到 Obsidian',
 };
 
 // Keys to MANUALLY review post-translation. The script writes a placeholder
@@ -141,6 +173,22 @@ interface RunStats {
 // DeepL batch translate.
 // ──────────────────────────────────────────────────────────────────────────
 
+/**
+ * Domain context sent with every DeepL request so product terms are read as
+ * product terms. See the note in `deeplTranslateBatch` for what these strings
+ * looked like without it.
+ *
+ * Kept short and factual: `context` steers disambiguation, it is not a
+ * glossary and cannot force an exact term.
+ */
+const PRODUCT_CONTEXT =
+  'Clipper is a Chrome browser extension that saves a web page as a Markdown ' +
+  'note in the user\'s local notes folder. "Clipper" is the product name and is ' +
+  'never translated. To "clip" a page means to save or capture it as a note — ' +
+  'it never means to cut, trim, close, pin, fasten or clamp. A "clip" is the ' +
+  'saved note that results. A "tab" is a browser tab. A "vault" is the local ' +
+  'folder of notes. This text is user-interface copy for that extension.';
+
 async function deeplTranslateBatch(
   texts: string[],
   targetLang: string,
@@ -158,6 +206,18 @@ async function deeplTranslateBatch(
     text: texts,
     target_lang: targetLang,
     source_lang: 'EN',
+    // Without this, DeepL translates every product term as generic English and
+    // the results are not merely awkward, they are WRONG. Audited 2026-08-22:
+    // "Clip all tabs" shipped as "Close all tabs" in it/pl/tr/id/ko/zh_TW and
+    // "Pin all tabs" in ru/nl/vi/pt_BR — none of the 15 locales conveyed the
+    // real action. "Tabs to clip" became "Links to save" in eight of them, and
+    // the progress status "Clipping" became the NOUN for a newspaper clipping
+    // (Recorte / Ritaglio / Вырезка / 剪报).
+    //
+    // `context` is never itself translated and does not count toward the
+    // character quota. It is supported on the Free tier, unlike glossaries,
+    // which cover only a subset of language pairs.
+    context: PRODUCT_CONTEXT,
   };
   if (hasMarkup) {
     body.tag_handling = 'xml';
@@ -215,26 +275,17 @@ async function deeplTranslateBatch(
 
 // ──────────────────────────────────────────────────────────────────────────
 // Placeholder shielding.
+//
+// Chrome i18n placeholders look like `$1`, `$2` or `$COUNT$`, but a literal
+// dollar sign in a price ("Buy Pro — $$9") is NOT a placeholder. We only shield
+// messages that have a sibling `placeholders` field on the entry — that's the
+// authoritative signal in messages.json that the glyphs are markers.
+//
+// The shield itself lives in ./placeholder-shield so it can be unit-tested:
+// this module calls `process.exit` at top level, which would kill a vitest
+// worker on import. See scripts/placeholder-shield.test.ts for the round-trip
+// regression guard.
 // ──────────────────────────────────────────────────────────────────────────
-
-/**
- * Chrome i18n placeholders look like `$1`, `$2`, but a literal dollar sign in
- * a price ("Buy Pro — $9") is NOT a placeholder. We only shield messages that
- * have a sibling `placeholders` field on the entry — that's the
- * authoritative signal in messages.json that the `$N` glyphs are markers.
- *
- * Replace `$1` → `<x id="1"/>` (XML void element). After DeepL returns we
- * restore the original. DeepL respects `ignore_tags: ['x']` and leaves them
- * untouched.
- */
-function shieldPlaceholders(message: string): string {
-  return message.replace(/\$(\d+)/g, '<x id="$1"/>');
-}
-
-function unshieldPlaceholders(translated: string): string {
-  // Be lenient: DeepL may emit `<x id="1"/>` or `<x id="1" />` or `<x id='1'/>`.
-  return translated.replace(/<x\s+id\s*=\s*["'](\d+)["']\s*\/?>(?:<\/x>)?/g, '$$$1');
-}
 
 // ──────────────────────────────────────────────────────────────────────────
 // Per-locale translation orchestration.
@@ -274,6 +325,13 @@ async function translateLocale({ target, dryRun }: TranslateOptions): Promise<Ru
   const out: Catalog = {};
   const todoPlain: { key: string; message: string }[] = [];
   const todoMarkup: { key: string; message: string; shielded: string }[] = [];
+  // Placeholder-bearing entries sent as plain prose with the example value inlined.
+  const todoExample: {
+    key: string;
+    message: string;
+    text: string;
+    restore: ExampleSubstitution[];
+  }[] = [];
 
   for (const [key, entry] of Object.entries(en)) {
     if (MANUAL_REVIEW_KEYS.has(key)) {
@@ -315,18 +373,32 @@ async function translateLocale({ target, dryRun }: TranslateOptions): Promise<Ru
 
     // Needs translation. Branch on placeholders presence.
     if (entry.placeholders) {
-      todoMarkup.push({
-        key,
-        message: entry.message,
-        shielded: shieldPlaceholders(entry.message),
-      });
+      // Prefer handing DeepL the example numeral over an opaque <x/> tag: the tag
+      // survives translation but reads as a proper noun, which is how the first
+      // obp fan-out produced "pages from the site 12" in 12 of 15 locales. Falls
+      // back to the tag shield whenever the swap is not provably reversible.
+      const substituted = substituteNamedExamples(entry.message, entry.placeholders);
+      if (substituted) {
+        todoExample.push({
+          key,
+          message: entry.message,
+          text: substituted.text,
+          restore: substituted.restore,
+        });
+      } else {
+        todoMarkup.push({
+          key,
+          message: entry.message,
+          shielded: shieldPlaceholders(entry.message),
+        });
+      }
     } else {
       todoPlain.push({ key, message: entry.message });
     }
   }
 
   console.log(
-    `[${target}] keep=${stats.preserved} todo=${todoPlain.length + todoMarkup.length} manual=${stats.manualPlaceholders}`,
+    `[${target}] keep=${stats.preserved} todo=${todoPlain.length + todoMarkup.length + todoExample.length} manual=${stats.manualPlaceholders}`,
   );
 
   if (dryRun) {
@@ -349,6 +421,35 @@ async function translateLocale({ target, dryRun }: TranslateOptions): Promise<Ru
       const enEntry = en[slice[j].key];
       out[slice[j].key] = {
         message: translated[j],
+        ...(enEntry.description ? { description: enEntry.description } : {}),
+        ...(enEntry.placeholders ? { placeholders: enEntry.placeholders } : {}),
+      };
+      stats.translated += 1;
+    }
+  }
+
+  // Batch translate placeholder-bearing entries that were inlined as plain prose.
+  // No tag handling: the engine sees an ordinary numeral and gets number
+  // agreement, classifiers and case right by itself.
+  for (let i = 0; i < todoExample.length; i += 50) {
+    const slice = todoExample.slice(i, i + 50);
+    const translated = await deeplTranslateBatch(
+      slice.map(s => s.text),
+      deeplLang,
+      false,
+      stats,
+    );
+    for (let j = 0; j < slice.length; j++) {
+      const enEntry = en[slice[j].key];
+      const restored = restoreNamedExamples(translated[j], slice[j].restore);
+      if (restored === null) {
+        throw new Error(
+          `[${target}] ${slice[j].key}: could not put the placeholder back — the example ` +
+            `value did not survive translation exactly once. Returned: ${translated[j]}`,
+        );
+      }
+      out[slice[j].key] = {
+        message: restored,
         ...(enEntry.description ? { description: enEntry.description } : {}),
         ...(enEntry.placeholders ? { placeholders: enEntry.placeholders } : {}),
       };
