@@ -37,13 +37,19 @@
 //   - We do NOT replace `browser.runtime.sendMessage` (popup/SW/offscreen
 //     IPC) — that's a different message channel with its own listener model.
 
+// WR-07 (phase 07.1 plan 06): the bundle path is imported, not re-declared.
+// It used to be a second, independent copy of the same string literal, with
+// nothing checking either against WXT's real output layout. If WXT renamed the
+// emitted file, this injection and `registerContentScripts` would fail at
+// runtime in two different places for the same reason. One constant now, and
+// `scripts/check-bundle-size.ts` asserts it against the actual build.
+import { CONTENT_SCRIPT_FILE } from '@/lib/observe/fromLoad';
+
 const CONNECTION_ERROR_MARKERS = [
   'Could not establish connection',
   'Receiving end does not exist',
   'message channel is closed',
 ];
-
-const CONTENT_SCRIPT_FILE = 'content-scripts/content.js';
 
 /**
  * Send a message to the content script in `tabId`. If the CS isn't loaded

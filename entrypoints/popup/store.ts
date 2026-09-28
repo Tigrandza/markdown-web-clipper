@@ -25,7 +25,13 @@ export type ClipStatus =
   | { kind: 'fetching-images'; current: number; total: number }
   | { kind: 'saving' }
   | { kind: 'success' }
-  | { kind: 'error' };
+  | { kind: 'error' }
+  // Phase 07.1 plan-02 (D-07.1-5): the clip is being HELD on a paginating
+  // AI-chat page while the user scrolls the thread to the top. Deliberately
+  // NOT 'error' — nothing failed — and deliberately NOT part of `busy`: the
+  // popup stays fully usable, and the clip finalizes headlessly in the SW
+  // whether or not the popup is still open by then.
+  | { kind: 'guided-pending' };
 
 export interface VaultMetadata {
   configured: boolean;
@@ -139,6 +145,48 @@ interface ClipperStore {
 
   // Free edition: the Phase 4 multi-tab batch permission slice and the Gist
   // visibility / PAT / identity slices are Pro and are absent here.
+
+  // ── quick-260809-skf state ────────────────────────────────────────────
+
+  /**
+   * Whether the Phase 7 review-prompt banner is currently rendering. Written
+   * by ReviewPromptBanner on every resolution of its mount gate and on both
+   * terminal actions (Rate / Never ask again); read by App.tsx to grow the
+   * popup above its at-rest 460px for exactly as long as the banner is on
+   * screen (see entrypoints/popup/popupHeight.ts).
+   *
+   * It is ONE shared value on purpose: a second independent chrome.storage
+   * read in App would let the two desync, leaving the popup tall with an
+   * empty 56px gap after a dismiss.
+   *
+   * Session-scoped — NOT in reset(), mirroring editTabActive. This flag is
+   * derived from persistent chrome.storage state, not from the per-clip
+   * lifecycle, so a mid-session clip must not clear it and snap the popup
+   * shorter while the banner is still visible.
+   */
+  reviewBannerVisible: boolean;
+  setReviewBannerVisible: (v: boolean) => void;
+
+  /**
+   * quick-260809-w9a — the review banner's OWN measured box height in CSS
+   * pixels, published by ReviewPromptBanner from its bounding rect. App.tsx
+   * adds it to the at-rest height via the --review-banner-height custom
+   * property, so the popup tracks a banner whose copy wraps to two lines in
+   * English and three in the longer locales.
+   *
+   * This is a MEASUREMENT; `reviewBannerVisible` above is the render GATE, and
+   * the gate is what App reads first. A stale height can therefore never size
+   * an absent banner: when visibility is false App writes 0 regardless of what
+   * this value holds. Default 0, which the stylesheet's fallback resolves back
+   * to the plain at-rest height.
+   *
+   * Session-scoped — NOT in reset(), for the same reason as the visibility
+   * flag: it describes a surface driven by persistent chrome.storage state,
+   * not by the per-clip lifecycle, so a mid-session clip must not zero it and
+   * snap the popup shorter underneath a banner that is still on screen.
+   */
+  reviewBannerHeight: number;
+  setReviewBannerHeight: (px: number) => void;
 }
 
 // D-17: debounced (~150ms) parse + token recount on yamlDraft change. The
@@ -216,8 +264,21 @@ export function createClipperStore() {
       // a failed subsequent clip MUST NOT silently re-disable the tab. The
       // initial false state is set in the createStore default block below
       // (the session-bootstrap value); reset() does not unflip it.
-      selectedTemplateId: null,
-      appliedTemplateId: null,
+      //
+      // Phase 07.1 plan-03: selectedTemplateId and appliedTemplateId are
+      // INTENTIONALLY NOT in this list either, for the same reason — they are
+      // popup-session INPUT, not per-clip RESULT.
+      //   - appliedTemplateId is derived from the tab URL by the mount effect,
+      //     which runs ONCE. Clearing it per clip meant the Select label
+      //     reverted to Article after the first clip and never recovered.
+      //   - selectedTemplateId is the user's explicit manual override.
+      // Every destination handler calls reset() IMMEDIATELY BEFORE runPipeline
+      // reads `selectedTemplateId ?? appliedTemplateId`, so clearing them here
+      // discarded the user's choice on the way to CLIP_REQUEST and produced
+      // the reported "popup shows AI chat, saved file is Article" symptom —
+      // and the "UI switches to Article on clicking download" half of it.
+      // Both are re-derived on the next popup open; neither carries state
+      // from the previous clip's OUTPUT, which is what reset() is for.
       mdDraft: null,
       obsidianBridgeWarning: null,
       originalSavedFilename: null,
@@ -307,6 +368,19 @@ export function createClipperStore() {
     return true;
   },
 
+  // ── quick-260809-skf state defaults ───────────────────────────────────
+  // Default false: the popup opens at its at-rest height and only grows once
+  // the banner's async gate resolves visible. NOT cleared by reset() (see the
+  // interface comment — same lifecycle rationale as editTabActive).
+  reviewBannerVisible: false,
+  setReviewBannerVisible: (v) => set({ reviewBannerVisible: v }),
+
+  // ── quick-260809-w9a state defaults ───────────────────────────────────
+  // Default 0: an unmeasured banner adds nothing, so the stylesheet's
+  // expression resolves to the plain at-rest height. NOT cleared by reset()
+  // (see the interface comment).
+  reviewBannerHeight: 0,
+  setReviewBannerHeight: (px) => set({ reviewBannerHeight: px }),
   }));
 }
 

@@ -1,6 +1,7 @@
 // Tests for src/lib/templates/autoPick.ts (Phase 3 Plan 01 Task 2).
 // D-09 auto-pick chain: user templates (specificity) > AI-chat > arXiv > Article.
-// Caches resolved id per origin in clipper:templates:auto-pick-cache.
+// NO caching — the origin-keyed cache was removed in phase 07.1 plan-03; see
+// the last describe block and the header of src/lib/templates/autoPick.ts.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
@@ -83,21 +84,68 @@ describe('autoPickTemplate — built-in fallback chain (no user templates)', () 
   });
 });
 
-describe('autoPickTemplate — origin cache', () => {
-  it('persists last-resolved id to clipper:templates:auto-pick-cache', async () => {
-    await autoPickTemplate('https://chatgpt.com/share/x', []);
-    expect(storage['clipper:templates:auto-pick-cache']).toEqual({
-      'https://chatgpt.com': aiChatTemplate.id,
-    });
+// Phase 07.1 plan-03 — the origin cache is GONE (success criterion 5).
+// These tests replace the two that asserted the cache existed.
+describe('autoPickTemplate — no origin memoization (07.1 success criterion 5)', () => {
+  it('THE BUG: a homepage clip cannot pin Article onto a later conversation URL on the same origin', async () => {
+    // This is the exact 2026-08-26 sequence. https://chatgpt.com/ matches no
+    // AI-chat trigger (they are path-scoped: `https://chatgpt.com/c`,
+    // `/share`), so it correctly resolves to Article. Pre-fix that answer was
+    // written to the cache under the ORIGIN `https://chatgpt.com`, and the
+    // next call — for a /c/ conversation — short-circuited on it and returned
+    // Article too. Now each URL is scored on its own.
+    expect(await autoPickTemplate('https://chatgpt.com/', [])).toBe(
+      articleTemplate.id,
+    );
+    expect(await autoPickTemplate('https://chatgpt.com/c/abc-123', [])).toBe(
+      aiChatTemplate.id,
+    );
   });
 
-  it('cached origin lookup short-circuits subsequent calls', async () => {
+  it('the reverse order is equally unaffected (no write-then-read coupling in either direction)', async () => {
+    expect(await autoPickTemplate('https://chatgpt.com/c/abc-123', [])).toBe(
+      aiChatTemplate.id,
+    );
+    expect(await autoPickTemplate('https://chatgpt.com/', [])).toBe(
+      articleTemplate.id,
+    );
+  });
+
+  it('claude.ai behaves the same: /chat/ is AI-chat, the root is Article', async () => {
+    expect(await autoPickTemplate('https://claude.ai/', [])).toBe(
+      articleTemplate.id,
+    );
+    expect(await autoPickTemplate('https://claude.ai/chat/xyz', [])).toBe(
+      aiChatTemplate.id,
+    );
+  });
+
+  it('repeat calls for the SAME url stay deterministic without the cache', async () => {
+    const first = await autoPickTemplate('https://chatgpt.com/c/abc', []);
+    const second = await autoPickTemplate('https://chatgpt.com/c/abc', []);
+    const third = await autoPickTemplate('https://chatgpt.com/c/abc', []);
+    expect([first, second, third]).toEqual([
+      aiChatTemplate.id,
+      aiChatTemplate.id,
+      aiChatTemplate.id,
+    ]);
+  });
+
+  it('writes NOTHING to storage — auto-pick is now a pure read', async () => {
+    setSpy.mockClear();
+    await autoPickTemplate('https://chatgpt.com/c/abc', []);
+    expect(setSpy).not.toHaveBeenCalled();
+    expect(storage['clipper:templates:auto-pick-cache']).toBeUndefined();
+  });
+
+  it('a STALE legacy cache entry left in storage is ignored, not honored', async () => {
+    // Belt-and-braces for profiles updating from a pre-07.1 build before the
+    // SW startup purge runs. The key must be inert, not authoritative.
     storage['clipper:templates:auto-pick-cache'] = {
-      'https://random.example.com': 'builtin:ai-chat',
+      'https://chatgpt.com': articleTemplate.id,
     };
-    // The URL would normally fall through to Article, but cache says ai-chat
-    expect(
-      await autoPickTemplate('https://random.example.com/page', []),
-    ).toBe('builtin:ai-chat');
+    expect(await autoPickTemplate('https://chatgpt.com/c/abc', [])).toBe(
+      aiChatTemplate.id,
+    );
   });
 });

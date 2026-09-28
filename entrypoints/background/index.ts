@@ -31,7 +31,14 @@
 // Each new branch calls `Schema.safeParse(msg)` BEFORE acting (continuation
 // of the Phase 1 T-1-MSG-CHK / T-IPC-01 mitigation pattern).
 
-import { setupContextMenus, handleContextMenuClick, downloadMarkdown } from './contextMenus';
+import {
+  setupContextMenus,
+  handleContextMenuClick,
+  downloadMarkdown,
+  runClipPipeline,
+  safeOrigin,
+  type ClipPipelineOutcome,
+} from './contextMenus';
 import { handleCommand } from './commands';
 import { ensureOffscreenDocument } from './offscreen';
 import { getImageMode } from '@/lib/images/modes';
@@ -49,8 +56,13 @@ import {
   RunPickerSchema,
   PickerResultSchema,
   RunSiteRuleSchema,
+  GuidedClipFinalizeSchema,
+  ReviewCardActionSchema,
 } from '@/lib/messages/types';
+import { handleReviewCardAction } from './reviewPrompt';
+import { loadLastDest, type Destination } from '@/lib/destinations/lastUsed';
 import { autoPickTemplate } from '@/lib/templates/autoPick';
+import { resolveTemplateForDispatch } from '@/lib/templates/dispatch';
 import { loadUserTemplates } from '@/lib/templates/storage';
 import type { Template } from '@/lib/templates/schema';
 import { articleTemplate } from '@/lib/templates/builtin/article';
@@ -61,6 +73,11 @@ import { startPicker } from '@/lib/picker/inject';
 // stopIdleTimer is exported by the module but not used at SW boot — it's
 // reserved for chrome.runtime.onSuspend wiring in v1.1.
 import { startIdleTimer, resetIdleTimer } from '@/lib/offscreen/idleTimer';
+// Phase 7 plan 07-02 (D-38) — every confirmed destination success bumps the
+// local review counter. Wired at the SW's DOWNLOAD_MARKDOWN message-handler
+// success point, which serves BOTH the popup's first-clip path and the edit
+// page's Re-save path.
+import { recordSuccessfulClip } from '@/lib/review/counter';
 
 const OFFSCREEN_IDLE_MS = 60_000; // D-22
 
@@ -94,11 +111,42 @@ async function closeOffscreenSilently(): Promise<void> {
   }
 }
 
+/**
+ * Storage key of the auto-pick cache REMOVED in phase 07.1 plan-03. Kept only
+ * so the one-time purge below can name it; nothing reads or writes it.
+ */
+const LEGACY_AUTO_PICK_CACHE_KEY = 'clipper:templates:auto-pick-cache';
+
+/**
+ * Delete the removed auto-pick cache from this profile.
+ *
+ * Idempotent — `chrome.storage.local.remove` on an absent key is a no-op, so
+ * running it at every SW boot costs one storage call and needs no
+ * "have I already migrated?" flag (which would itself be a storage write).
+ */
+async function purgeLegacyAutoPickCache(): Promise<void> {
+  try {
+    await chrome.storage.local.remove(LEGACY_AUTO_PICK_CACHE_KEY);
+  } catch {
+    /* Storage unavailable — retried on the next SW boot. Non-fatal. */
+  }
+}
+
 export default defineBackground({
   main() {
     // Context menus: register on install + on startup (idempotent removeAll inside)
     browser.runtime.onInstalled.addListener(() => setupContextMenus());
     browser.runtime.onStartup?.addListener?.(() => setupContextMenus());
+
+    // Phase 07.1 plan-03 — one-time purge of the REMOVED auto-pick cache.
+    // Deleting the code stops new writes, but an existing profile still
+    // carries whatever the origin-keyed cache pinned before the update (e.g.
+    // `{"https://chatgpt.com": "builtin:article"}`). Nothing reads that key
+    // any more, so this is pure storage hygiene rather than a correctness
+    // fix — but leaving a stale key behind after removing its owner is how
+    // the next reader gets misled. Fire-and-forget: a failure here must
+    // never block SW boot.
+    void purgeLegacyAutoPickCache();
 
     // D-22: arm the offscreen idle-close timer at SW boot. resetIdleTimer()
     // is called from each PROCESS_HTML / SAVE_TO_VAULT dispatch (in the
@@ -133,7 +181,144 @@ export default defineBackground({
           const dl = DownloadMarkdownSchema.safeParse(msg);
           if (dl.success) {
             await downloadMarkdown(dl.data.markdown, dl.data.filename);
+            // D-38 — the download landed; count it. AFTER the await so a
+            // throwing download never increments.
+            await recordSuccessfulClip();
             sendResponse({ ok: true });
+            return;
+          }
+          // GUIDED_CLIP_FINALIZE (Phase 07.1 plan-02 — D-07.1-5).
+          //
+          // The content script's guided controller established that a
+          // paginating AI-chat conversation is now complete (or the user
+          // pressed "Clip now (partial)") and asks us to save it. There is no
+          // popup in this flow — the user has spent the last few seconds
+          // scrolling the page, and requiring the popup to still be open would
+          // make the feature unusable on the exact interaction it depends on.
+          // So this runs the SAME headless path the right-click menu uses.
+          //
+          // T-07.1-04 (Spoofing): a web page cannot reach this listener — the
+          // manifest declares no externally_connectable — and the sender.id
+          // gate at the top of the listener already rejects other extensions.
+          // We additionally require a REAL sender.tab: the message must come
+          // from a content script attached to a tab we can actually clip, not
+          // from another extension page of our own.
+          //
+          // T-07.1-07 (Information Disclosure): the destination is resolved by
+          // the SAME per-origin dance commands.ts runs for `clip_default`.
+          // A headless clip must land where the user's last clip on this origin
+          // landed — inventing a destination here would be a new, invisible
+          // data flow.
+          const guidedFinalize = GuidedClipFinalizeSchema.safeParse(msg);
+          if (guidedFinalize.success) {
+            const tabId = sender.tab?.id;
+            if (typeof tabId !== 'number') {
+              sendResponse({
+                ok: false,
+                error: {
+                  message: 'GUIDED_CLIP_FINALIZE requires a tab-bound sender',
+                },
+              });
+              return;
+            }
+            const origin = safeOrigin(sender.tab?.url ?? '');
+            // LIVE-14: the envelope's dest is the destination the USER chose
+            // when the clip was held — honor it. loadLastDest is only the
+            // fallback for entry points that never carried one (keyboard
+            // shortcut, context menu). Resolving last-used FIRST was a
+            // deadlock on paginating hosts: a held clip never records a
+            // destination, so 'obsidian' could never become last-used there.
+            const dest: Destination =
+              guidedFinalize.data.dest ??
+              (origin ? await loadLastDest(origin) : 'download');
+            // Plan 07.1-03's templateId backfill lives inside runClipPipeline's
+            // dispatch, so this headless path emits AI-chat-templated output
+            // without duplicating any of that logic here.
+            //
+            // CR-04 — THE ANSWER IS THE REAL OUTCOME.
+            //
+            // This used to be `await runClipPipeline(...); sendResponse({ok:true})`.
+            // `runClipPipeline` was `Promise<void>` and early-returned on a
+            // capture failure, an offscreen failure and a save failure alike, so
+            // `{ok:true}` was reported for all of them. The content script could
+            // not have detected that however carefully it inspected the reply —
+            // the envelope carried no failure information by construction. Both
+            // ends were fixed together; this is the end that had to move first.
+            let outcome: ClipPipelineOutcome;
+            try {
+              outcome = await runClipPipeline(
+                tabId,
+                guidedFinalize.data.mode,
+                dest,
+              );
+            } catch (err) {
+              // A throw anywhere in the pipeline (offscreen gone, downloads
+              // rejected) is a failed clip, not an unhandled rejection that
+              // leaves the channel open and the banner spinning forever.
+              outcome = {
+                ok: false,
+                stage: 'process',
+                message: err instanceof Error ? err.message : String(err),
+              };
+            }
+            const guidedResponse = outcome.ok
+              ? {
+                  ok: true as const,
+                  destination: outcome.destination,
+                  ...(outcome.savedAs ? { savedAs: outcome.savedAs } : {}),
+                }
+              : {
+                  ok: false as const,
+                  error: {
+                    code: 'GUIDED_FINALIZE_FAILED' as const,
+                    // The stage is the fallback, not the headline: when the
+                    // underlying step gave a message worth reading, that is what
+                    // the user sees on the banner.
+                    message: outcome.message || outcome.stage,
+                    // vault-regrant-false-aichat — one outcome corrects the
+                    // banner's standing failure line, because a clip preserved
+                    // as a download did not fail to save, it failed to save
+                    // WHERE ASKED. Absent for every other failure, which keeps
+                    // saying "Couldn't save this clip" because that is true.
+                    ...(outcome.headline ? { headline: outcome.headline } : {}),
+                    // quick-260906-gej — withdraw the banner's Retry button
+                    // for the one outcome where re-running can only duplicate
+                    // (a second download if the grant is still dormant, a
+                    // `…-2.md` if the popup already rescued the clip). Only
+                    // ever forwarded as `false`; absence means retryable,
+                    // which is every other failure's unchanged behaviour.
+                    ...(outcome.retryable === false ? { retryable: false } : {}),
+                  },
+                };
+            // DIV-07.1-10 — the popup is not in this conversation at all (the
+            // finalize goes content script → SW), so `guided-pending` had no
+            // exit transition and sat there forever in popup-as-tab mode. One
+            // broadcast resolves it. Fire-and-forget: with no extension page
+            // open this rejects with "Could not establish connection", which is
+            // the ordinary case and must not fail the clip.
+            try {
+              void browser.runtime
+                .sendMessage({ type: 'GUIDED_CLIP_RESULT', ...guidedResponse })
+                .then(
+                  () => {},
+                  () => {},
+                );
+            } catch {
+              /* no receiver — the banner is the primary channel anyway */
+            }
+            sendResponse(guidedResponse);
+            return;
+          }
+          // REVIEW_CARD_ACTION (quick-260928-u9o, LD-4): a button on the
+          // in-page review card. The sender.id gate at the top of this
+          // listener already applies; handleReviewCardAction additionally
+          // requires a tab-bound sender and re-reads the due-state before it
+          // writes anything (T-u9o-02).
+          const reviewCardAction = ReviewCardActionSchema.safeParse(msg);
+          if (reviewCardAction.success) {
+            sendResponse(
+              await handleReviewCardAction(reviewCardAction.data.action, sender),
+            );
             return;
           }
           // CLIP_REQUEST: popup-triggered full pipeline run
@@ -145,33 +330,37 @@ export default defineBackground({
             // dispatcher's surface area tight.
             resetIdleTimer();
             const imageMode = await getImageMode();
-            // Resolve user templates here (SW context has reliable
-            // chrome.storage; offscreen does NOT — see comment ~line 160
-            // in offscreen/main.ts). For builtin:* ids we forward
-            // templateId only and let offscreen pick the static import;
-            // for user-defined ids we resolve via loadUserTemplates and
-            // forward the full Template object so offscreen never
-            // touches chrome.storage on the clip path.
-            let resolvedTemplate: Template | undefined;
-            const templateId = parsed.data.templateId;
-            if (templateId && !templateId.startsWith('builtin:')) {
-              try {
-                const userMap = await loadUserTemplates();
-                resolvedTemplate = userMap[templateId];
-              } catch {
-                // Storage corruption / parse failure → defer to
-                // offscreen's builtin:article fallback by leaving
-                // resolvedTemplate undefined.
-              }
-            }
+            // Phase 07.1 plan-03 — templateId is GUARANTEED from here on.
+            //
+            // Pre-fix this branch forwarded `templateId` only when the popup
+            // supplied it, and the popup supplied it only when its store slice
+            // was populated at click time. `reset()` (store.ts) nulls BOTH
+            // selectedTemplateId and appliedTemplateId, and handleDownload()
+            // calls reset() immediately BEFORE runPipeline reads them — so in
+            // practice the field was absent on essentially every clip, and
+            // offscreen's `?? 'builtin:article'` silently produced an Article
+            // note. That is symptom 1 of the 2026-08-26 diagnosis.
+            //
+            // resolveTemplateForDispatch backfills via the D-09 auto-pick
+            // chain when the caller sent nothing, and pre-resolves user
+            // templates to a full Template object (offscreen's chrome.storage
+            // is unreliable — see the comment ~line 160 in offscreen/main.ts).
+            // Auto-pick keys off the CAPTURE url, not the tab's, so a mid-clip
+            // navigation cannot template the wrong page.
+            const dispatchTemplate = await resolveTemplateForDispatch(
+              parsed.data.url,
+              parsed.data.templateId,
+            );
             const result = await browser.runtime.sendMessage({
               type: 'PROCESS_HTML',
               html: parsed.data.html,
               url: parsed.data.url,
               mode: parsed.data.mode,
               imageMode,
-              ...(templateId ? { templateId } : {}),
-              ...(resolvedTemplate ? { template: resolvedTemplate } : {}),
+              templateId: dispatchTemplate.templateId,
+              ...(dispatchTemplate.template
+                ? { template: dispatchTemplate.template }
+                : {}),
             });
             sendResponse(result);
             return;

@@ -65,6 +65,8 @@
 
 import { runDefuddle, type DefuddleResult } from '@/lib/pipeline/defuddle';
 import { buildTurndown } from '@/lib/pipeline/turndown';
+import { shapeAiChatTurns } from '@/lib/site-rules/aichat/headings';
+import { AI_CHAT_TEMPLATE_ID } from '@/lib/templates/builtin/aiChat';
 import {
   ProcessHtmlSchema,
   CopyToClipboardSchema,
@@ -94,6 +96,7 @@ import { articleTemplate } from '@/lib/templates/builtin/article';
 import { aiChatTemplate } from '@/lib/templates/builtin/aiChat';
 import { arxivTemplate } from '@/lib/templates/builtin/arxiv';
 import { loadUserTemplates } from '@/lib/templates/storage';
+import { receiveDispatchedTemplateId } from '@/lib/templates/dispatch';
 import type { Template } from '@/lib/templates/schema';
 
 const IMAGE_CAP = 100;             // D-28 — 100 images per page
@@ -236,9 +239,22 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
         // Phase 3 — template resolution. The SW auto-picks the template id
         // (D-09 chain in autoPickTemplate) and threads it through the
-        // envelope. Fall back to the universal Article template when the
-        // popup did not opt into Phase 3 wiring yet.
-        const templateId = processed.data.templateId ?? 'builtin:article';
+        // envelope.
+        //
+        // Phase 07.1 plan-03 — this line used to read
+        //   const templateId = processed.data.templateId ?? 'builtin:article'
+        // which turned a sender-contract violation into a SILENT Article
+        // clip. Every app-page conversation clipped on 2026-08-26 came out
+        // that way. Since plan-03 every dispatch site resolves an id via
+        // resolveTemplateForDispatch(), so an absent field is now a BUG in
+        // the sender and is reported as one: console.error naming the
+        // contract plus a `templateIdMissing` flag on the response envelope.
+        // We still fall back to Article rather than throwing — a clip must
+        // never be lost to a logging improvement (07.1 success criterion 4).
+        const { templateId, templateIdMissing } = receiveDispatchedTemplateId(
+          processed.data.templateId,
+          url,
+        );
         // Prefer the pre-resolved Template object the SW forwarded
         // (chrome.storage is unreliable here — see comment above and
         // ~line 160). For builtin:* ids the SW does NOT pre-resolve;
@@ -259,6 +275,30 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         // mode forced earlier in this branch (line ~168) — auto/full-page
         // honours user intent first, then template recommendation.
         imgMode = resolveImgMode(msgImageMode, template.imageMode);
+
+        // D-44 (plan 07-03) — AI-chat turn shaping, BEFORE Turndown.
+        //
+        // Defuddle's ConversationExtractor emits speaker markers as flat
+        // `<p><strong>You</strong></p>` paragraphs separated by `<hr>`.
+        // `shapeAiChatTurns` rewrites those into `<h2>` elements so the
+        // Markdown gets a `## User` / `## Assistant` (or model name) heading
+        // per turn — outline folding + per-turn deep links.
+        //
+        // Keyed on the RESOLVED template id rather than on the site rule so it
+        // covers both dispatch paths: the chatgpt/claude/gemini site rules
+        // (which bind `template: 'builtin:ai-chat'`) AND the template's own
+        // URL/`schema:@Conversation` triggers when no site rule matched.
+        //
+        // Mutating `result.content` here — not just the Turndown input — is
+        // deliberate: the image pre-pass below reads the same string, so both
+        // consumers must see identical markup.
+        //
+        // Non-AI-chat clips never reach this branch, and the transform is a
+        // no-op on markup that is not conversation-shaped, so a mis-resolved
+        // template cannot corrupt an article clip.
+        if (template.id === AI_CHAT_TEMPLATE_ID) {
+          result.content = shapeAiChatTurns(result.content);
+        }
 
         // Image pre-pass: walk Defuddle's cleaned DOM, build the imageMap,
         // optionally fetch bytes for base64 mode.
@@ -338,6 +378,11 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           yamlDoc,
           noteName,
           templateId: template.id,
+          // Phase 07.1 plan-03 — machine-readable contract-violation flag.
+          // Present (and true) ONLY when the sender omitted templateId. A
+          // consumer that wants to surface "this note may be mis-templated"
+          // reads this rather than parsing console output.
+          ...(templateIdMissing ? { templateIdMissing: true } : {}),
         });
         return;
       }

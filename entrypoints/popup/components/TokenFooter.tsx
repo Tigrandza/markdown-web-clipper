@@ -24,6 +24,12 @@
 //
 // Element changed from `<p>` to `<div>` because `<p>` cannot contain
 // block-level flex children semantically; the canvas also uses `<div>`.
+//
+// quick-260809-skf: `data-testid="token-footer"` is the durable bottom-edge
+// selector e2e/review-prompt.spec.ts measures to prove the review banner never
+// pushes this row past the popup's fold again. It is attribute-only — the
+// className is untouched, because a structural selector (nth-child) would
+// couple that spec to the Clip-tab DOM shape this fix is forbidden to change.
 
 import { Keyboard } from 'lucide-react';
 import { useClipperStore } from '../storeContext';
@@ -37,7 +43,10 @@ export function TokenFooter() {
           tokenCount.toLocaleString(),
         ]);
   return (
-    <div className="border-t border-border bg-card px-3 py-2 flex items-center justify-between font-mono text-[11px] tracking-normal text-muted-foreground">
+    <div
+      data-testid="token-footer"
+      className="border-t border-border bg-card px-3 py-2 flex items-center justify-between font-mono text-[11px] tracking-normal text-muted-foreground"
+    >
       <span>{label}</span>
       <span className="flex items-center gap-1.5">
         <Keyboard className="h-[11px] w-[11px]" aria-hidden="true" />

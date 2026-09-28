@@ -48,6 +48,13 @@ import { shouldFallback } from '@/lib/destinations/obsidianThreshold';
 import { delay } from '@/lib/utils/delay';
 import { getActiveVault } from '@/lib/vault/store';
 import { sanitizeFilename } from '@/lib/utils/filename';
+// Phase 7 plan 07-02 (D-38) — count a Re-save as a successful clip. Wired
+// ONLY on the paths the service worker cannot see: vault (SAVE_TO_VAULT is
+// handled by the offscreen document) and clipboard (writeText happens right
+// here in the page). Download routes through the SW's DOWNLOAD_MARKDOWN
+// handler, which already increments — adding a call here too would
+// double-count it.
+import { recordSuccessfulClip } from '@/lib/review/counter';
 import type { Destination } from '@/lib/destinations/lastUsed';
 import type { ImageRef } from '@/lib/messages/types';
 
@@ -135,6 +142,9 @@ export function useResaveDispatchers(): ResaveDispatchers {
         return;
       }
       setStatus({ kind: 'success' });
+      // D-38 — confirmed vault write. After the !res.ok early-return above,
+      // so a failed save never increments.
+      await recordSuccessfulClip();
       toast.success(
         chrome.i18n.getMessage('toast_re_saved_as', [
           res.filename ?? originalSavedFilename,
@@ -165,6 +175,8 @@ export function useResaveDispatchers(): ResaveDispatchers {
         return;
       }
       setStatus({ kind: 'success' });
+      // D-38 — clipboard write confirmed (dispatchCopy resolved ok).
+      await recordSuccessfulClip();
       toast.success(chrome.i18n.getMessage('toast_re_copied_to_clipboard'));
     } finally {
       setBusy(false);
@@ -261,6 +273,11 @@ export function useResaveDispatchers(): ResaveDispatchers {
           return;
         }
         setStatus({ kind: 'success' });
+        // D-38 — short-clip obsidian:// dispatch confirmed. OBSIDIAN_OPEN
+        // is relayed by the SW but the SW does NOT increment for it (the
+        // long branch below pairs it with a SAVE_TO_VAULT, so counting in
+        // the SW would double-count that path); the popup owns this one.
+        await recordSuccessfulClip();
         toast.success(chrome.i18n.getMessage('toast_re_opened_in_obsidian'));
         return;
       }
@@ -335,6 +352,9 @@ export function useResaveDispatchers(): ResaveDispatchers {
         return;
       }
       setStatus({ kind: 'success' });
+      // D-38 — long-clip path: ONE increment for the whole
+      // SAVE_TO_VAULT → obsidian://open sequence, not one per step.
+      await recordSuccessfulClip();
       toast.success(chrome.i18n.getMessage('toast_re_opened_in_obsidian'));
     } catch (err) {
       // buildObsidianDispatch throws synchronously on caller-contract

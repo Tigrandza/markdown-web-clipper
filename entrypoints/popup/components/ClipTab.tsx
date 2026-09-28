@@ -71,6 +71,8 @@ import { PathChip } from './PathChip';
 import { FrontmatterSection } from './FrontmatterSection';
 import { CloudSyncAlert } from './CloudSyncAlert';
 import { ObsidianBridgeAlert } from './ObsidianBridgeAlert';
+import { VaultRescueRow } from './VaultRescueRow';
+import { useVaultRescue } from './useVaultRescue';
 import { delay } from '@/lib/utils/delay';
 import { sanitizeFilename } from '@/lib/utils/filename';
 import { parseAndValidate } from '@/lib/yaml/parse';
@@ -82,13 +84,40 @@ import { isObsidianVault } from '@/lib/vault/obsidianDetect';
 import { buildObsidianDispatch } from '@/lib/destinations/obsidian';
 import { shouldFallback } from '@/lib/destinations/obsidianThreshold';
 import { saveLastDest, loadGlobalLastDest } from '@/lib/destinations/lastUsed';
+// Phase 7 plan 07-02 (D-38) — the popup's first-clip success points feed the
+// review counter. Wired ONLY where the service worker cannot observe the
+// success: vault (SAVE_TO_VAULT is answered by the offscreen document),
+// clipboard (navigator.clipboard.writeText happens in this page), and the
+// obsidian:// dispatch. handleDownload deliberately has NO call here — it
+// goes through the SW's DOWNLOAD_MARKDOWN handler, which increments there;
+// adding one here would double-count.
+import { recordSuccessfulClip } from '@/lib/review/counter';
 import { saveLastMode } from '@/lib/dom/captureMode';
 import { sendToTabWithInjection } from '@/lib/messages/sendToTabWithInjection';
+import { GuidedClipResultSchema } from '@/lib/messages/types';
 import { loadDestinations } from '@/lib/options/destinations';
 import { buildImageRefs } from '@/lib/images/buildImageRefs';
 import type { VaultRow } from '@/lib/vault/schema';
 import type { CaptureMode } from '@/lib/dom/serializeDom';
 import type { Template } from '@/lib/templates/schema';
+import { localDateString } from '@/lib/utils/date';
+// Leaf module on purpose — importing this from './guided' would drag the
+// whole guided-capture runtime (scrollCapture + banner) into the popup.
+import { isGuidedSurfaceUrl } from '@/lib/site-rules/capture/guidedSurface';
+
+// quick-260810-1i0 — localized display names for the three built-in templates.
+// The bare `ui_template_*` keys the Options dropdown uses end in a localized
+// "(built-in)" because that dropdown renders no status badge; the popup's Zone 5
+// row DOES render a [built-in] Badge, so it consumes the suffix-free `_name`
+// variants instead. Ids are verified against
+// src/lib/templates/builtin/{article,aiChat,arxiv}.ts — note `builtin:ai-chat`
+// is hyphenated (the camelCase `aiChat` is only the filename). A miss here falls
+// through to the raw English `t.name` silently.
+const BUILTIN_TEMPLATE_LABEL_KEYS: Record<string, string> = {
+  'builtin:article': 'ui_template_article_name',
+  'builtin:ai-chat': 'ui_template_ai_chat_name',
+  'builtin:arxiv': 'ui_template_arxiv_name',
+};
 
 // T-TMPL-01 (T-POPUP-03): cross-context payload validation. The
 // `processed.yamlDoc` field arrives via runtime.sendMessage from the offscreen
@@ -196,6 +225,33 @@ export function ClipTab() {
   // Phase 3 D-09: Select dropdown items + auto-pick label state
   const [availableTemplates, setAvailableTemplates] = useState<Template[]>([]);
 
+  /**
+   * Is the active tab a paginating AI-chat surface — i.e. will this clip be
+   * HELD and finalized headlessly later (vault-regrant-false-aichat)?
+   *
+   * Resolved at MOUNT, not at click time, and that is the whole point: reading
+   * it must cost no `await` inside a destination handler, because every await
+   * before `requestPermission()` spends part of the ~5s transient-activation
+   * window the grant depends on.
+   */
+  const [guidedSurface, setGuidedSurface] = useState(false);
+
+  /**
+   * quick-260906-gej — the offer to finish a clip the lapsed-grant degrade
+   * left in Downloads.
+   *
+   * Same mount-not-click discipline as `guidedSurface` above: the stashed
+   * markdown is read here, so the rescue click can spend its whole activation
+   * window on `ensureGrantedVault()` and nothing else. All of the logic lives
+   * in the hook — ClipTab is already 2,000+ lines and backlogged for
+   * decomposition (999.1), so this feature gains it two lines, not fifty.
+   *
+   * `ensureGrantedVault` is a hoisted function declaration in this same scope;
+   * passing it (rather than re-implementing the dance) keeps the rescue on the
+   * identical query → request → picker chain every destination uses.
+   */
+  const vaultRescue = useVaultRescue(ensureGrantedVault);
+
   // Phase 3 D-24 cascade: handle captured during persistPickedVault must
   // survive between cloud-sync ack and the obsidian probe. useRef so the
   // closure passed to <CloudSyncAlert onAcknowledged=...> always reads the
@@ -215,6 +271,7 @@ export function ClipTab() {
         });
         if (tab?.title) setTitle(tab.title);
         const tabUrl = tab?.url ?? '';
+        setGuidedSurface(isGuidedSurfaceUrl(tabUrl));
 
         // Per-origin extraction mode (Phase 1).
         if (tab?.id != null) {
@@ -348,6 +405,59 @@ export function ClipTab() {
     }
   }
 
+  // DIV-07.1-10 — the exit transition `guided-pending` never had.
+  //
+  // The guided finalize travels content script → SW and back; the popup is not
+  // in that conversation at all, so nothing could move this status on. It
+  // cleared only via `reset()` on the NEXT clip attempt. In the normal popup
+  // that is invisible (the popup closes the moment the user clicks the page to
+  // scroll, which is the very interaction the feature depends on), but in
+  // popup-as-tab — the e2e harness's mode, and a real user path via "open in
+  // tab" — the status line read "Collecting the conversation…" indefinitely,
+  // including long after the clip had saved.
+  //
+  // CR-04 gave the SW a real outcome to report, so it now broadcasts one. This
+  // listens for it.
+  //
+  // The `guided-pending` guard matters: a broadcast that arrives after the user
+  // has started another clip must not stamp a stale result over live progress.
+  // `useClipperStore.getState()` rather than the `status` binding, so the
+  // subscription is installed once and never re-registers on a status flip.
+  useEffect(() => {
+    const onGuidedResult = (msg: unknown): undefined => {
+      const parsed = GuidedClipResultSchema.safeParse(msg);
+      if (!parsed.success) return undefined;
+      const store = useClipperStore.getState();
+      if (store.status.kind !== 'guided-pending') return undefined;
+      if (parsed.data.ok) {
+        store.setStatus({ kind: 'success' });
+        toast.success(chrome.i18n.getMessage('guided_banner_saved'));
+      } else {
+        // A real failure this time — unlike GUIDED_PENDING, which rides the
+        // same envelope shape but is not one.
+        store.setError(
+          parsed.data.error?.message ?? chrome.i18n.getMessage('error_unknown'),
+        );
+        toast.error(chrome.i18n.getMessage('guided_banner_failed'));
+      }
+      // Never `return true`: this is a broadcast, not a request, and claiming
+      // the channel would leave the SW's sendMessage promise pending forever.
+      return undefined;
+    };
+    try {
+      browser.runtime.onMessage.addListener(onGuidedResult);
+    } catch {
+      return undefined;
+    }
+    return () => {
+      try {
+        browser.runtime.onMessage.removeListener(onGuidedResult);
+      } catch {
+        /* the port may already be gone */
+      }
+    };
+  }, []);
+
   // CONV-07: Defuddle fallback toast (Phase 1 carried forward).
   // Phase 4 plan-13: setMode → flipMode so the popup's Full Page intent
   // persists across the popup → SW boundary.
@@ -363,7 +473,17 @@ export function ClipTab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallbackTriggered, setMode]);
 
-  async function runPipeline(captureMode: CaptureMode): Promise<PipelineResult> {
+  async function runPipeline(
+    captureMode: CaptureMode,
+    // LIVE-14: the destination this clip is FOR. On a paginating app page the
+    // content script HOLDS the clip and finalizes it later, headlessly — the
+    // popup is long gone by then, so the intent must travel in the CLIP_TAB
+    // envelope or it is lost and the finalize falls back to the last
+    // SUCCESSFUL destination on the origin (which a held clip never sets:
+    // deadlock, measured live — vault granted, Obsidian clicked, file
+    // downloaded). Omitted only for recapture (destination decided later).
+    dest?: 'download' | 'copy' | 'vault' | 'obsidian',
+  ): Promise<PipelineResult> {
     try {
       setStatus({ kind: 'extracting' });
       const [tab] = await browser.tabs.query({
@@ -385,6 +505,7 @@ export function ClipTab() {
       const capture = (await sendToTabWithInjection(tab.id, {
         type: 'CLIP_TAB',
         mode: captureMode,
+        ...(dest ? { dest } : {}),
       })) as
         | {
             ok: true;
@@ -531,6 +652,22 @@ export function ClipTab() {
     if (envelope?.error?.code === 'NO_SELECTION') {
       setError(envelope.error.message);
       toast.error(chrome.i18n.getMessage('toast_no_text_selected'));
+      return;
+    }
+    // Phase 07.1 plan-02 (D-07.1-5): GUIDED_PENDING is not a failure — the
+    // clip is being HELD on a paginating AI-chat page while the user scrolls
+    // the thread to the top, and the on-page banner is where the live progress
+    // lives. So: informational status, informational toast, no error styling,
+    // no 'Copy debug log' affordance, and NO setError — which would flip the
+    // store to `{kind:'error'}` and tell the user something broke.
+    //
+    // There is deliberately no retry loop here. Retrying would re-enter the
+    // same held state; the completion path is the user's scroll, and the
+    // finalize is dispatched by the content script straight to the SW, so it
+    // works whether or not this popup is still open.
+    if (envelope?.error?.code === 'GUIDED_PENDING') {
+      setStatus({ kind: 'guided-pending' });
+      toast.info(chrome.i18n.getMessage('toast_guided_pending'));
       return;
     }
     const error = envelope?.error ?? {
@@ -764,14 +901,32 @@ export function ClipTab() {
   }
 
   function assembleMarkdown(rawMarkdown: string): string {
-    if (!includeFrontmatter || yamlDraft.trim() === '') return rawMarkdown;
-    return yamlDraft + '\n' + rawMarkdown;
+    // Phase 07.1 plan-03 [Rule 1 - Bug]: read LIVE store state, not the
+    // render-closure snapshot.
+    //
+    // Every caller invokes this in the same synchronous continuation as
+    // `runPipeline()`, which writes the offscreen-resolved, TEMPLATE-DRIVEN
+    // yamlDoc into the store via setYamlDraft. React has not re-rendered by
+    // then, so the closure-captured `yamlDraft` still holds the MOUNT-TIME
+    // `prefillFrontmatter` Article defaults (title/source/author/published/
+    // description/tags:[clippings]).
+    //
+    // That was the SECOND, independent cause of the 2026-08-26 symptom-1
+    // report (.planning/debug/aichat-app-page-clip-broken.md): even after the
+    // SW guarantees a correct templateId and offscreen returns an AI-chat
+    // yamlDoc + `## `-shaped body, the popup was still prepending Article
+    // frontmatter to it on the first clip of a popup session. The mismatch
+    // was invisible on ordinary article pages, where both YAMLs look alike.
+    const { yamlDraft: liveYamlDraft, includeFrontmatter: liveInclude } =
+      useClipperStore.getState();
+    if (!liveInclude || liveYamlDraft.trim() === '') return rawMarkdown;
+    return liveYamlDraft + '\n' + rawMarkdown;
   }
 
   async function handleDownload() {
     if (!isYamlValid()) return; // D-18 gate
     reset();
-    const res = await runPipeline(mode);
+    const res = await runPipeline(mode, 'download');
     if (!res.ok) {
       showErrorToast(res);
       return;
@@ -816,7 +971,7 @@ export function ClipTab() {
   async function handleCopy() {
     if (!isYamlValid()) return;
     reset();
-    const res = await runPipeline(mode);
+    const res = await runPipeline(mode, 'copy');
     if (!res.ok) {
       showErrorToast(res);
       return;
@@ -829,6 +984,8 @@ export function ClipTab() {
       useClipperStore.getState().setEditTabActive(true);
       useClipperStore.getState().setMdDraft(res.markdown);
       toast.success(chrome.i18n.getMessage('toast_copied_to_clipboard'));
+      // D-38 — clipboard write confirmed.
+      await recordSuccessfulClip();
       const origin = safeOrigin(res.url);
       if (origin) await saveLastDest(origin, 'copy');
       useClipperStore.getState().setLastDestination('copy'); // V3
@@ -843,12 +1000,59 @@ export function ClipTab() {
         useClipperStore.getState().setEditTabActive(true);
         useClipperStore.getState().setMdDraft(res.markdown);
         toast.success(chrome.i18n.getMessage('toast_copied_to_clipboard'));
+        // D-38 — offscreen COPY_TO_CLIPBOARD fallback also landed the text.
+        await recordSuccessfulClip();
         const origin = safeOrigin(res.url);
         if (origin) await saveLastDest(origin, 'copy');
         useClipperStore.getState().setLastDestination('copy'); // V3
       } catch (err) {
         showErrorToast(toErrorEnvelope(err));
       }
+    }
+  }
+
+  /**
+   * LIVE-17 — pre-grant the vault for a clip that is being HELD.
+   *
+   * A guided clip on a paginating AI-chat page is finalized HEADLESSLY by the
+   * service worker, minutes later, with the popup long gone. That path writes
+   * through the offscreen document, which has no user activation, so
+   * `ensurePermission` there must pass `canRequest:false` and can only report
+   * NEEDS_REPROMPT — it can never re-grant. Chrome's persistent FSA permission
+   * still degrades to 'prompt' once per browser session (documented in
+   * vault/permission.ts), so a perfectly configured vault reaches the finalize
+   * un-granted and the clip dies at the LAST step, after the user has done all
+   * the scrolling. Measured live on claude/chatgpt/gemini clips: "vault
+   * permission failure, I need to regrant".
+   *
+   * The popup is the only context that can fix this, and only right now: the
+   * click's transient activation survives the `runPipeline` await
+   * (`requestPermission` does — only a FRESH `showDirectoryPicker` does not),
+   * so re-granting HERE makes the later headless write find 'granted'.
+   *
+   * Best-effort by design. If the user denies or the handle is gone we still
+   * return, because the held clip is already running on the page and the
+   * banner owns its outcome — the finalize will report its own failure through
+   * the CR-04 channel rather than being silently pre-empted here.
+   */
+  async function pregrantVaultForHeldClip(): Promise<void> {
+    try {
+      await ensureGrantedVault();
+    } catch (err) {
+      // Still never breaks the held clip — but it must not vanish either.
+      // This catch was empty, and the failure it hides is the actual defect:
+      // `requestPermission()` throws SecurityError once the click's transient
+      // activation has expired, and `showDirectoryPicker` (the D-03
+      // fall-through) cannot survive an await chain at all. Both leave the
+      // grant un-obtained, the clip is held anyway, and the user finds out
+      // minutes later from the banner. The upfront dance below is what stops
+      // this being reached on a guided surface; this line is what makes it
+      // visible if it ever is.
+      console.warn(
+        '[ClipTab] Pre-grant for a held clip failed — the headless finalize ' +
+          'may find the vault un-granted and fall back to Downloads.',
+        err,
+      );
     }
   }
 
@@ -861,8 +1065,17 @@ export function ClipTab() {
 
     // Step 2: extract + convert (Phase 1 pipeline).
     reset();
-    const res = await runPipeline(mode);
+    const res = await runPipeline(mode, 'vault');
     if (!res.ok) {
+      // No pre-grant here, deliberately (vault-regrant-false-aichat). LIVE-17
+      // added one on this branch, but Step 1 above already granted inside the
+      // fresh activation seconds ago, so a second `ensureGrantedVault()` reads
+      // 'granted' and returns — it could never change any state. Dead code
+      // wearing a fix's comment is worse than none: it is why this bug was
+      // believed fixed. The held clip's real exposure is that the grant can
+      // lapse before the headless finalize runs minutes later, which no popup
+      // call can prevent; the pipeline now degrades to a download instead of
+      // destroying the clip (see contextMenus.ts isVaultGrantLapsed).
       showErrorToast(res);
       return;
     }
@@ -896,6 +1109,9 @@ export function ClipTab() {
       useClipperStore.getState().setEditTabActive(true);
       useClipperStore.getState().setMdDraft(res.markdown);
       fireSaveToasts(granted.name, saveRes.savedAs, res.imageStats);
+      // D-38 — vault write acknowledged by the offscreen handler. The SW
+      // never sees SAVE_TO_VAULT, so this is the only place it can count.
+      await recordSuccessfulClip();
       const origin = safeOrigin(res.url);
       if (origin) await saveLastDest(origin, 'vault');
       useClipperStore.getState().setLastDestination('vault'); // V3
@@ -928,7 +1144,16 @@ export function ClipTab() {
     //     the awaited runPipeline). When vault.configured is already true,
     //     we defer the permission dance (requestPermission DOES survive
     //     the await; only the FRESH picker doesn't).
-    const obsidianNeedsVaultUpfront = !vault.configured;
+    //   - guidedSurface (NEW — vault-regrant-false-aichat). On a paginating
+    //     AI-chat page runPipeline answers GUIDED_PENDING and the clip is
+    //     finalized HEADLESSLY minutes later, so the grant has to exist before
+    //     we return. Deferring it was the bug: the deferred call ran AFTER the
+    //     runPipeline await, and on these DOM-heavy pages that await can
+    //     outlast the ~5s transient-activation window `requestPermission()`
+    //     needs. "requestPermission DOES survive the await" holds for a fast
+    //     article; it is not a guarantee, and this is the one path where
+    //     losing the coin flip costs the user minutes of scrolling.
+    const obsidianNeedsVaultUpfront = !vault.configured || guidedSurface;
 
     let granted: VaultRow | null = null;
     if (obsidianNeedsVaultUpfront) {
@@ -960,8 +1185,17 @@ export function ClipTab() {
     }
 
     reset();
-    const res = await runPipeline(mode);
+    const res = await runPipeline(mode, 'obsidian');
     if (!res.ok) {
+      // BACKSTOP, not the main path (vault-regrant-false-aichat). On a guided
+      // surface `obsidianNeedsVaultUpfront` already granted above, inside the
+      // click, so this call reads 'granted' and returns. It stays for the one
+      // case that predicate cannot cover: `guidedSurface` is resolved from the
+      // tab URL at popup MOUNT, so a tab that navigated into a conversation
+      // afterwards — or whose URL we could not read — reaches GUIDED_PENDING
+      // with no upfront grant. Late is worse than early here, but it is far
+      // better than never, and it now says so when it fails.
+      if (res.error?.code === 'GUIDED_PENDING') await pregrantVaultForHeldClip();
       showErrorToast(res);
       return;
     }
@@ -969,47 +1203,27 @@ export function ClipTab() {
     const finalMd = assembleMarkdown(res.markdown);
     const fileHint = title || res.title;
 
-    // Direct size probe (NOT via buildObsidianDispatch — that builder now
-    // throws on long+!fsaConfigured, which would crash on the exact target
-    // case for the quick-260524-t0q bug fix).
-    const isLong = shouldFallback(finalMd, undefined, fileHint);
+    // obsidian-opens-nothing-shown CYCLE-2 / Fix B (2026-06-21):
+    // ALL clips — short and long — now materialize the note the SAME way:
+    // the EXTENSION FSA-writes the .md into the vault's Clippings/ dir
+    // (SAVE_TO_VAULT) and then dispatches obsidian://open?file=Clippings/<name>.md
+    // to open an ALREADY-EXISTING file. We no longer delegate note CREATION
+    // to obsidian://new for short clips — that path focused Obsidian but
+    // created no note (no resolvable vault=; the FSA handle.name != the
+    // Obsidian vault name, so it cannot be passed as vault=). The large-clip
+    // case is the existence proof that the FSA-write + obsidian://open
+    // mechanism works end-to-end.
+    //
+    // Accepted trade-off: short clips now also require a granted vault handle,
+    // so a first-time user gets the folder picker on a small clip too. That's
+    // acceptable — the destination IS an Obsidian vault. The former size-gated
+    // short branch (obsidian://new) is gone; both small and large clips now
+    // converge on the SAVE_TO_VAULT + obsidian://open mechanism below.
 
-    if (!isLong) {
-      // Short clip — direct path-1 dispatch. No vault write needed.
-      // NOTE: vault param intentionally omitted. The FSA handle's `name`
-      // is the leaf directory name of the folder the user picked (e.g.
-      // "vault", "Notes") — it has NO RELATIONSHIP to the user's Obsidian
-      // vault name. Passing handle.name produces "Vault not found" when
-      // the names differ. Without vault=, Obsidian uses the active vault.
-      const dispatch = buildObsidianDispatch({
-        content: finalMd,
-        file: fileHint,
-        fsaConfigured: !!granted || vault.configured,
-      });
-      try {
-        await browser.runtime.sendMessage({
-          type: 'OBSIDIAN_OPEN',
-          uri: dispatch.uri,
-        });
-        setResult(res.markdown, res.title, res.fallbackTriggered);
-        useClipperStore.getState().setEditTabActive(true);
-        useClipperStore.getState().setMdDraft(res.markdown);
-        toast.success(
-          chrome.i18n.getMessage('toast_opened_in_obsidian_format', [fileHint]),
-        );
-        const origin = safeOrigin(res.url);
-        if (origin) await saveLastDest(origin, 'obsidian');
-        useClipperStore.getState().setLastDestination('obsidian');
-      } catch (err) {
-        showErrorToast(toErrorEnvelope(err));
-      }
-      return;
-    }
-
-    // Long clip path. If we don't yet have `granted` (vault was already
-    // configured, so we skipped the upfront dance), run ensureGrantedVault
-    // now — requestPermission DOES survive the runPipeline await chain
-    // (only a fresh showDirectoryPicker doesn't).
+    // If we don't yet have `granted` (vault was already configured, so we
+    // skipped the upfront dance), run ensureGrantedVault now —
+    // requestPermission DOES survive the runPipeline await chain (only a
+    // fresh showDirectoryPicker doesn't).
     if (!granted) {
       granted = await ensureGrantedVault();
       if (!granted) {
@@ -1039,6 +1253,9 @@ export function ClipTab() {
           '[obsidian] Long clip + vault-permission denied: content copied to clipboard; ' +
             'obsidian:// NOT dispatched (DEST-04: no plugin requirement).',
         );
+        // D-38 — the obsidian:// dispatch was abandoned, but the content
+        // DID reach the user's clipboard; that is a destination success.
+        await recordSuccessfulClip();
         const origin = safeOrigin(res.url);
         if (origin) await saveLastDest(origin, 'copy');
         useClipperStore.getState().setLastDestination('copy');
@@ -1089,12 +1306,21 @@ export function ClipTab() {
     // sees the file; the delay is for Obsidian's watcher, not FSA.
     await delay(250);
 
+    // Fix B (obsidian-opens-nothing-shown CYCLE-2): build the obsidian://open
+    // URI directly from the FSA-written path. We do NOT route through
+    // buildObsidianDispatch here because that builder re-probes content size
+    // and would emit obsidian://new for SHORT clips — the exact broken
+    // create-verb path we are eliminating. Now that every clip is FSA-written
+    // to the vault first, the dispatch is always an "open already-existing
+    // file" action regardless of size. vault= intentionally omitted (the FSA
+    // handle.name != the Obsidian vault name; Obsidian uses the active vault).
     const finalDispatch = buildObsidianDispatch({
       content: finalMd,
       file: fileHint,
       // vault param intentionally omitted — see note above.
       fsaConfigured: true,
       fsaSavedPath: saveRes.savedAs,
+      forceOpen: true,
     });
     try {
       await browser.runtime.sendMessage({
@@ -1107,6 +1333,9 @@ export function ClipTab() {
       useClipperStore.getState().setEditTabActive(true);
       useClipperStore.getState().setMdDraft(res.markdown);
       toast.success(chrome.i18n.getMessage('toast_long_clip_saved_obsidian'));
+      // D-38 — ONE increment for the whole SAVE_TO_VAULT → obsidian://open
+      // sequence, not one per step.
+      await recordSuccessfulClip();
       const origin = safeOrigin(res.url);
       if (origin) await saveLastDest(origin, 'obsidian');
       useClipperStore.getState().setLastDestination('obsidian');
@@ -1201,6 +1430,13 @@ export function ClipTab() {
       {/* Zone 4 (D-03): mode segmented control + Re-capture */}
       {/* Phase 4 plan-13: user-driven mode flip persists via flipMode so
           the SW keyboard-shortcut handler picks up the user's intent. */}
+      {/* quick-260810-01f (amended by quick-260810-ii4) — `min-w-0` on the group
+          is still load-bearing. The group root is inline-flex, so its automatic
+          minimum size floors at min-content; now that the labels wrap, that floor
+          is the longest single WORD rather than the whole nowrap string, but it
+          is still a floor. min-w-0 is what lets the group shrink inside this
+          276px row instead of shoving Re-capture and the overflow menu outside
+          the 300px popup body. */}
       <div className="flex items-center gap-2">
         <ToggleGroup
           type="single"
@@ -1208,7 +1444,7 @@ export function ClipTab() {
           onValueChange={(v) => {
             if (v) void flipMode(v as CaptureMode);
           }}
-          className="flex-1"
+          className="flex-1 min-w-0 items-stretch"
           disabled={busy}
         >
           {/* quick-260610-i3n — explanatory tooltips per mode segment.
@@ -1221,14 +1457,36 @@ export function ClipTab() {
               with Received "closed". Making the toggle the OUTER Slot means
               its props are spread LAST onto TooltipTrigger's button, so the
               toggle's data-state wins the merge. */}
+          {/* quick-260810-ii4 — long translations WRAP here instead of being
+              clipped, so the inner span is `whitespace-normal` + `leading-tight`
+              (no truncate: that utility bundles overflow-hidden, text-ellipsis
+              AND white-space:nowrap, and all three block wrapping). Keep the
+              span block-level, full-width and text-center.
+              `items-stretch` on the group is load-bearing: it beats ToggleGroup's
+              own `items-center`, and without it only the segment that wraps grows
+              tall while its short siblings keep their natural height and float
+              centered — that is exactly the misalignment bug this row already
+              had once.
+              `h-auto` overrides the fixed `h-7` that size="sm" bakes in via
+              toggleVariants (a fixed height cannot grow to fit two or three
+              lines), and `min-h-7` floors it so single-line locales like English
+              stay at the original 28px and render pixel-identical.
+              `px-0` is still load-bearing for horizontal room: size="sm" adds
+              10px of side padding and a full-width span lays out inside the
+              CONTENT box (45px) rather than the padding box (65px).
+              All of these are caller-side overrides that win only because cn()
+              runs tailwind-merge, which drops the component's conflicting
+              utilities in favor of the ones passed in here. */}
           <Tooltip>
             <ToggleGroupItem
               asChild
               value="auto"
-              className="flex-1 min-w-0 text-xs" size="sm"
+              className="flex-1 min-w-0 text-xs px-0 py-1 h-auto min-h-7" size="sm"
             >
               <TooltipTrigger>
-                {chrome.i18n.getMessage('ui_extraction_mode_auto')}
+                <span className="block w-full text-center leading-tight whitespace-normal">
+                  {chrome.i18n.getMessage('ui_extraction_mode_auto')}
+                </span>
               </TooltipTrigger>
             </ToggleGroupItem>
             <TooltipContent>
@@ -1239,10 +1497,12 @@ export function ClipTab() {
             <ToggleGroupItem
               asChild
               value="full-page"
-              className="flex-1 min-w-0 text-xs" size="sm"
+              className="flex-1 min-w-0 text-xs px-0 py-1 h-auto min-h-7" size="sm"
             >
               <TooltipTrigger>
-                {chrome.i18n.getMessage('ui_full_page')}
+                <span className="block w-full text-center leading-tight whitespace-normal">
+                  {chrome.i18n.getMessage('ui_full_page')}
+                </span>
               </TooltipTrigger>
             </ToggleGroupItem>
             <TooltipContent>
@@ -1253,10 +1513,12 @@ export function ClipTab() {
             <ToggleGroupItem
               asChild
               value="selection"
-              className="flex-1 min-w-0 text-xs" size="sm"
+              className="flex-1 min-w-0 text-xs px-0 py-1 h-auto min-h-7" size="sm"
             >
               <TooltipTrigger>
-                {chrome.i18n.getMessage('ui_selection')}
+                <span className="block w-full text-center leading-tight whitespace-normal">
+                  {chrome.i18n.getMessage('ui_selection')}
+                </span>
               </TooltipTrigger>
             </ToggleGroupItem>
             <TooltipContent>
@@ -1326,7 +1588,28 @@ export function ClipTab() {
             if (ok) applyTemplateAction(t, ctxInput, true);
           }
         }}
-        disabled={busy}
+        // Phase 07.1 plan-03 Task 3 — was `disabled={busy}`, which is the
+        // measured cause of the "template dropdown does not open" report.
+        //
+        // `busy` covers extracting | converting | fetching-images | saving,
+        // and runPipeline sets `extracting` BEFORE awaiting CLIP_TAB. On an
+        // ordinary page that await is milliseconds, so the lockout is
+        // invisible. On chatgpt.com / claude.ai / gemini the content script
+        // first runs the AI-chat capture helper, whose scroll sweep is
+        // budgeted at 10-12s (timeoutMs in src/lib/site-rules/capture/*.ts) —
+        // so on exactly the pages where the regression was reported, every
+        // clip attempt killed this control for 10-12 seconds with no visual
+        // explanation.
+        //
+        // The template Select is a pre-clip INPUT, not an action, so it does
+        // not need the destination buttons' lockout. It is disabled only from
+        // `converting` onward: by then runPipeline has already READ
+        // `selectedTemplateId ?? appliedTemplateId` and dispatched
+        // CLIP_REQUEST, so a later change could not affect the in-flight clip
+        // and would only leave the label disagreeing with the saved file.
+        // The long `extracting` window, where a change is still honored, stays
+        // interactive.
+        disabled={busy && status.kind !== 'extracting'}
       >
         <SelectTrigger
           className="h-8 text-sm"
@@ -1335,20 +1618,46 @@ export function ClipTab() {
           <SelectValue placeholder={chrome.i18n.getMessage('ui_default')} />
         </SelectTrigger>
         <SelectContent>
-          {availableTemplates.map((t) => (
-            <SelectItem key={t.id} value={t.id}>
-              <span className="flex items-center gap-2">
-                <span>{t.name}</span>
-                <Badge variant="secondary" className="text-[10px]">
-                  {t.id.startsWith('builtin:')
-                    ? chrome.i18n.getMessage('ui_badge_built_in')
-                    : chrome.i18n.getMessage('ui_badge_user')}
-                </Badge>
-              </span>
-            </SelectItem>
-          ))}
+          {availableTemplates.map((t) => {
+            // quick-260810-1i0 — built-ins render their localized display name;
+            // user-authored templates keep their raw name verbatim (user data is
+            // never translated). Hoisted to a const because
+            // `noUncheckedIndexedAccess` types the bare lookup as
+            // `string | undefined` and TS does not narrow a repeated index
+            // expression keyed on a property access.
+            const labelKey = BUILTIN_TEMPLATE_LABEL_KEYS[t.id];
+            return (
+              <SelectItem key={t.id} value={t.id}>
+                <span className="flex items-center gap-2">
+                  <span>
+                    {labelKey ? chrome.i18n.getMessage(labelKey) : t.name}
+                  </span>
+                  <Badge variant="secondary" className="text-[10px]">
+                    {t.id.startsWith('builtin:')
+                      ? chrome.i18n.getMessage('ui_badge_built_in')
+                      : chrome.i18n.getMessage('ui_badge_user')}
+                  </Badge>
+                </span>
+              </SelectItem>
+            );
+          })}
         </SelectContent>
       </Select>
+
+      {/* quick-260906-gej — the rescue offer, immediately above the
+          destinations because that is what it is: one more way to get this
+          clip into the vault. Renders NOTHING when nothing is pending, so it
+          costs an ordinary popup open a single null check. */}
+      <VaultRescueRow
+        pending={vaultRescue.pending}
+        busy={vaultRescue.busy}
+        onRescue={() => {
+          // Called synchronously from the click so the grant inside `rescue`
+          // still holds the activation. `void` rather than await: React's
+          // onClick must stay sync, and the hook owns every failure path.
+          void vaultRescue.rescue();
+        }}
+      />
 
       {/* Zone 6: 4-icon destination row (D-05 Phase 2). Free edition:
           download / copy / vault / obsidian (the Gist destination is Pro

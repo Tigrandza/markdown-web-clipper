@@ -1,7 +1,8 @@
 // Tests for src/lib/templates/storage.ts (Phase 3 Plan 01 Task 1).
 //
 // Per Plan: storage helpers wrap chrome.storage.local with the literal
-// `clipper:templates:user` and `clipper:templates:auto-pick-cache` keys.
+// `clipper:templates:user` key. (The `clipper:templates:auto-pick-cache` key
+// and its helpers were removed in phase 07.1 plan-03.)
 // Mirrors the chrome.storage stub idiom from
 // __tests__/destinations/lastUsed.test.ts.
 
@@ -28,9 +29,6 @@ vi.stubGlobal('chrome', {
 
 const {
   loadUserTemplates,
-  loadAutoPickCache,
-  saveAutoPickCache,
-  clearAutoPickCache,
 } = await import('../../src/lib/templates/storage');
 
 const sampleUserTemplate = {
@@ -65,36 +63,19 @@ describe('loadUserTemplates', () => {
   });
 });
 
-describe('loadAutoPickCache / saveAutoPickCache / clearAutoPickCache', () => {
-  it('Test 3a: returns {} on first read', async () => {
-    expect(await loadAutoPickCache()).toEqual({});
-  });
-
-  it('Test 3b: storage key is EXACTLY `clipper:templates:auto-pick-cache`', async () => {
-    await saveAutoPickCache('https://example.com', 'builtin:article');
-    const lastCall = setSpy.mock.calls[setSpy.mock.calls.length - 1]!;
-    const arg = lastCall[0] as Record<string, unknown>;
-    expect(Object.keys(arg)).toEqual(['clipper:templates:auto-pick-cache']);
-    await loadAutoPickCache();
-    expect(getSpy).toHaveBeenCalledWith('clipper:templates:auto-pick-cache');
-  });
-
-  it('Test 3c: round-trip', async () => {
-    await saveAutoPickCache('https://example.com', 'builtin:ai-chat');
-    await saveAutoPickCache('https://arxiv.org', 'builtin:arxiv');
-    const cache = await loadAutoPickCache();
-    expect(cache).toEqual({
-      'https://example.com': 'builtin:ai-chat',
-      'https://arxiv.org': 'builtin:arxiv',
-    });
-  });
-
-  it('Test 3d: clearAutoPickCache removes the storage entry', async () => {
-    await saveAutoPickCache('https://example.com', 'builtin:article');
-    await clearAutoPickCache();
-    expect(removeSpy).toHaveBeenCalledWith(
-      'clipper:templates:auto-pick-cache',
-    );
+// Phase 07.1 plan-03 — Tests 3a-3d (loadAutoPickCache / saveAutoPickCache /
+// clearAutoPickCache round-trip + key-name pinning) were REMOVED along with
+// the functions they covered. The cache was origin-keyed and never
+// invalidated, so one homepage clip pinned Article onto every conversation URL
+// on that host (07.1 success criterion 5). The behavior that REPLACED it —
+// per-URL scoring with no memoization, and inertness of a stale legacy key —
+// is covered in __tests__/templates/autoPick.test.ts.
+describe('auto-pick cache layer (REMOVED in 07.1 plan-03)', () => {
+  it('exports no cache functions', async () => {
+    const mod = await import('../../src/lib/templates/storage');
+    expect(Object.keys(mod)).not.toContain('loadAutoPickCache');
+    expect(Object.keys(mod)).not.toContain('saveAutoPickCache');
+    expect(Object.keys(mod)).not.toContain('clearAutoPickCache');
   });
 });
 

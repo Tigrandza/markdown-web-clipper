@@ -19,6 +19,11 @@ function formatStatus(status: ClipStatus): string | null {
       ]);
     case 'saving':
       return chrome.i18n.getMessage('ui_status_saving');
+    // Phase 07.1 plan-02: not a pipeline phase — a held clip waiting on the
+    // user's own scroll (D-07.1-5). It reads as a status because it IS one:
+    // the clip is in progress, it just is not progressing under our control.
+    case 'guided-pending':
+      return chrome.i18n.getMessage('ui_status_guided_pending');
     case 'idle':
     case 'success':
     case 'error':

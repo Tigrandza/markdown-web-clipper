@@ -13,14 +13,14 @@ interface SidebarProps {
 }
 
 const ITEMS: ReadonlyArray<readonly [SectionKey, string]> = [
-  ['general', 'General'],
-  ['templates', 'Templates'],
-  ['destinations', 'Destinations'],
-  ['site-rules', 'Site Rules'],
-  ['image-handling', 'Image Handling'],
-  ['shortcuts', 'Shortcuts'],
-  ['privacy', 'Privacy'],
-  ['advanced', 'Advanced'],
+  ['general', chrome.i18n.getMessage('ui_general')],
+  ['templates', chrome.i18n.getMessage('ui_templates')],
+  ['destinations', chrome.i18n.getMessage('ui_destinations')],
+  ['site-rules', chrome.i18n.getMessage('ui_site_rules')],
+  ['image-handling', chrome.i18n.getMessage('ui_image_handling')],
+  ['shortcuts', chrome.i18n.getMessage('ui_shortcuts')],
+  ['privacy', chrome.i18n.getMessage('ui_privacy')],
+  ['advanced', chrome.i18n.getMessage('ui_advanced')],
 ] as const;
 
 export function Sidebar({ active }: SidebarProps) {

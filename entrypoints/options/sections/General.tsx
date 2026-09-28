@@ -198,12 +198,8 @@ export function GeneralSection(_props: Props) {
           value={s.noteNameFormat}
           onChange={(e) => update('noteNameFormat', e.target.value)}
         />
-        {/* i18n-todo: composition — the leading text "You can use template
-            variables. Try" wraps an inline `<code>{{title|safe_name}}</code>`
-            element. The rev2 SUMMARY enumerated this as JSX-composition
-            residue; future plan can split into a key + JSX joiner. */}
         <p className="text-xs text-zinc-500">
-          You can use template variables. Try{' '}
+          {chrome.i18n.getMessage('ui_note_name_format_variable_hint')}{' '}
           <code className="font-mono">{'{{title|safe_name}}'}</code>.
         </p>
       </div>

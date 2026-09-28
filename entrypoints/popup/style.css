@@ -10,10 +10,35 @@
   color-scheme: light dark;
 }
 
+/* quick-260809-skf / quick-260809-w9a — popup height, single expression.
+
+   OWNERSHIP (inverted by w9a, and this inversion is the whole point):
+     - 460px, the AT-REST height, lives HERE and nowhere else.
+     - 600px, Chrome's popup CEILING, also lives HERE and nowhere else.
+     - --review-banner-height is the ONLY thing TypeScript owns: the delta the
+       review-prompt banner measures off its OWN box, written on <html> by
+       applyBannerHeight() in entrypoints/popup/popupHeight.ts.
+
+   Why measured instead of the fixed 516px skf shipped: the banner's body copy
+   wraps to a different number of lines across the 16 shipped locales, and its
+   two actions are stacked in a column, so no single hardcoded expanded number
+   is correct for all of them. Measuring the banner makes the popup right in
+   every locale without touching a translated string.
+
+   WHY A ZERO MEASUREMENT IS SAFE — structurally, not by convention: the
+   collapse path REMOVES the custom property, the fallback resolves to 0px, and
+   the expression collapses back to exactly 460px. A 0, negative, or
+   unmeasurable banner therefore degrades to the at-rest popup and can never
+   produce anything SHORTER than it. The ceiling is a min() so an absurd
+   measurement clamps at the platform limit instead of handing Chrome a popup
+   it would wrap in its own scrollbar.
+
+   Any other surface wanting a different height needs a new recorded decision
+   (07-UI-SPEC §Spacing Scale, conditional-height exception). */
 html,
 body,
 #root {
   width: 300px;
-  height: 460px;
+  height: min(600px, 460px + var(--review-banner-height, 0px));
   overflow: hidden;
 }

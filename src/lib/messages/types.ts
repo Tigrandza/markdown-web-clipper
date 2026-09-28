@@ -44,6 +44,20 @@ export const ErrorCodeEnum = z.enum([
   'PICKER_CANCELLED',   // user pressed Esc, or active-tab snapshot stale (T-PICK-02)
   'SITE_RULE_INVALID',  // site rule Zod parse / resolve threw
   'NO_SELECTION',       // CLIP_TAB selection-mode serialize returned '' (selection lost or never made) — quick-260610-097
+  // Phase 07.1 plan-02 (REQ-AICHAT-02 / D-07.1-5). NOT an error in the usual
+  // sense — the clip is being HELD, not failed. It rides the error envelope for
+  // exactly the reason NO_SELECTION does: the CS's CLIP_TAB response has only
+  // two shapes, and `{ok:false, error:{code}}` is the one the popup already
+  // knows how to branch on. ClipTab renders it as an informational status with
+  // no debug affordance, never as a failure toast.
+  'GUIDED_PENDING',
+  // Phase 07.1 plan-07 (CR-04). The headless finalize pipeline gave up. THIS
+  // one is a real failure, and it exists because `GUIDED_CLIP_FINALIZE` used to
+  // answer `{ok:true}` unconditionally: `runClipPipeline` was `Promise<void>`
+  // and early-returned on capture, offscreen and save failures alike, so a
+  // clip that never reached disk was indistinguishable on the wire from one
+  // that did. The banner reads this code's message as its failure line.
+  'GUIDED_FINALIZE_FAILED',
 ]);
 export type ErrorCode = z.infer<typeof ErrorCodeEnum>;
 
@@ -267,6 +281,99 @@ export const PermissionStateChangedSchema = z.object({
 });
 export type PermissionStateChanged = z.infer<typeof PermissionStateChangedSchema>;
 
+// --- Phase 07.1 plan-02 (REQ-AICHAT-02 / D-07.1-5) -------------------------
+//
+// GUIDED_CLIP_FINALIZE (content script → SW): the guided-completion controller
+// has established that the conversation is complete (or the user pressed
+// "Clip now (partial)"), and asks the service worker to run the ordinary
+// headless clip pipeline against the tab it came from.
+//
+// NO HTML RIDES IN THIS MESSAGE, deliberately, and for two reasons:
+//
+//   1. Size. A fully-recovered 24-turn conversation with re-inserted turns is
+//      megabytes of markup. Keeping the payload to two fields means this can
+//      never approach the 64MB runtime-message ceiling, whatever the thread
+//      length.
+//   2. Trust (T-07.1-04). The SW re-captures via its own CLIP_TAB rather than
+//      accepting markup a page-adjacent context handed it. Anything a content
+//      script could forge here, it could equally forge in the capture response
+//      — but this way there is exactly ONE place that markup enters the
+//      pipeline, and it is the same place every other clip uses.
+//
+// `.strict()` so an unexpected field is a parse failure rather than a silently
+// ignored one.
+export const GuidedClipFinalizeSchema = z
+  .object({
+    type: z.literal('GUIDED_CLIP_FINALIZE'),
+    mode: z.enum(['auto', 'full-page']),
+    // LIVE-14 — the destination the user REQUESTED when the clip was held.
+    //
+    // Without it the SW resolved the finalize destination from
+    // loadLastDest(origin), i.e. the last clip that SUCCEEDED on this origin —
+    // and a guided-held clip never records its own destination, because
+    // saveLastDest runs only after a successful dispatch. On a paginating host
+    // that is a DEADLOCK: the only way to make 'obsidian' the last destination
+    // for claude.ai is a successful obsidian clip on claude.ai, and every
+    // app-page clip there is held and finalized to the OLD destination. Live
+    // UAT hit exactly this: vault granted, Obsidian clicked, file downloaded.
+    //
+    // Optional for the shortcut/context-menu entry points, which genuinely
+    // mean "whatever I used last". All four destinations are dispatchable
+    // headlessly.
+    dest: z.enum(['download', 'copy', 'vault', 'obsidian']).optional(),
+  })
+  .strict();
+export type GuidedClipFinalize = z.infer<typeof GuidedClipFinalizeSchema>;
+
+// --- quick-260928-u9o (LD-4) -----------------------------------------------
+//
+// REVIEW_CARD_ACTION (content script → SW): the user clicked a button on the
+// in-page review card (src/lib/review/card.ts) that the SW offered after a
+// headless clip with SHOW_REVIEW_CARD.
+//
+// The card lives in an UNTRUSTED page, so this message is a request, not a
+// fact. The SW (entrypoints/background/reviewPrompt.ts handleReviewCardAction)
+// re-reads the review state and accepts the action only when the sender is a
+// tab, the ask is due right now, and — for 'never' — "Never ask again" is on
+// offer. The Rate URL is never carried here; the SW builds it from the
+// hardcoded published listing id.
+//
+// `.strict()` so an unexpected field is a parse failure.
+export const ReviewCardActionSchema = z
+  .object({
+    type: z.literal('REVIEW_CARD_ACTION'),
+    action: z.enum(['rate', 'not-now', 'never']),
+  })
+  .strict();
+export type ReviewCardActionMessage = z.infer<typeof ReviewCardActionSchema>;
+export type ReviewCardAction = ReviewCardActionMessage['action'];
+
+// GUIDED_CLIP_RESULT (SW → every open extension page) — DIV-07.1-10.
+//
+// The finalize travels content script → SW and back, so the popup is not in the
+// conversation at all. Its `guided-pending` status therefore had no exit
+// transition and cleared only on the NEXT clip attempt: invisible in the normal
+// popup (which closes the moment the user clicks the page to scroll), but in
+// popup-as-tab it read "Collecting the conversation…" indefinitely, including
+// long after the clip had saved.
+//
+// This is a BROADCAST, not a request: the SW fires it once per finalize and
+// ignores both the reply and the "no receiver" rejection that is the ordinary
+// case. Deliberately NOT a member of `ClipperMessageSchema` — that union is the
+// SW's inbound dispatcher, and this message only ever travels outward.
+//
+// Deliberately NOT `.strict()`: `savedAs` and `destination` ride along on the
+// success shape, and a future field must not make older receivers reject the
+// whole message.
+export const GuidedClipResultSchema = z.object({
+  type: z.literal('GUIDED_CLIP_RESULT'),
+  ok: z.boolean(),
+  destination: z.string().optional(),
+  savedAs: z.string().optional(),
+  error: ErrorResponseSchemaInner.optional(),
+});
+export type GuidedClipResult = z.infer<typeof GuidedClipResultSchema>;
+
 export const ClipperMessageSchema = z.discriminatedUnion('type', [
   ClipRequestSchema,
   ProcessHtmlSchema,
@@ -285,6 +392,8 @@ export const ClipperMessageSchema = z.discriminatedUnion('type', [
   RunSiteRuleSchema,
   // Phase 4 additions (PRIV-01):
   PermissionStateChangedSchema,
+  // Phase 07.1 addition (REQ-AICHAT-02):
+  GuidedClipFinalizeSchema,
 ]);
 export type ClipperMessage = z.infer<typeof ClipperMessageSchema>;
 

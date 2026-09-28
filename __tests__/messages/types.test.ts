@@ -18,6 +18,8 @@ import {
   RunPickerSchema,
   PickerResultSchema,
   RunSiteRuleSchema,
+  // Phase 07.1 plan-02 (guided completion — REQ-AICHAT-02):
+  GuidedClipFinalizeSchema,
 } from '../../src/lib/messages/types';
 
 describe('ClipRequestSchema', () => {
@@ -719,6 +721,58 @@ describe('ErrorResponseSchema — Phase 3 error codes', () => {
     const r = ErrorResponseSchema.safeParse({
       ok: false,
       error: { message: 'foo', code: 'SITE_RULE_INVALID' },
+    });
+    expect(r.success).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 07.1 plan-02 (REQ-AICHAT-02 / D-07.1-5)
+// ---------------------------------------------------------------------------
+
+describe('GuidedClipFinalizeSchema — the guided clip crossing into the SW', () => {
+  it.each(['auto', 'full-page'])('accepts mode = %s', (mode) => {
+    const r = GuidedClipFinalizeSchema.safeParse({
+      type: 'GUIDED_CLIP_FINALIZE',
+      mode,
+    });
+    expect(r.success).toBe(true);
+  });
+
+  it('rejects selection mode — a selection clip is never guided', () => {
+    const r = GuidedClipFinalizeSchema.safeParse({
+      type: 'GUIDED_CLIP_FINALIZE',
+      mode: 'selection',
+    });
+    expect(r.success).toBe(false);
+  });
+
+  it('carries NO html — the SW re-captures rather than trusting page-supplied markup (T-07.1-04)', () => {
+    const r = GuidedClipFinalizeSchema.safeParse({
+      type: 'GUIDED_CLIP_FINALIZE',
+      mode: 'auto',
+      html: '<p>everything the page would like us to save</p>',
+    });
+    // .strict(): an unexpected field is a parse FAILURE, not a field the SW
+    // quietly ignores while a reader assumes it was used.
+    expect(r.success).toBe(false);
+  });
+
+  it('is reachable through the ClipperMessageSchema union the SW safeParses', () => {
+    const r = ClipperMessageSchema.safeParse({
+      type: 'GUIDED_CLIP_FINALIZE',
+      mode: 'auto',
+    });
+    expect(r.success).toBe(true);
+    expect(r.success && r.data.type).toBe('GUIDED_CLIP_FINALIZE');
+  });
+});
+
+describe('ErrorResponseSchema — GUIDED_PENDING (07.1 plan-02)', () => {
+  it('accepts the held-clip code the popup branches on', () => {
+    const r = ErrorResponseSchema.safeParse({
+      ok: false,
+      error: { message: 'scroll to the top', code: 'GUIDED_PENDING' },
     });
     expect(r.success).toBe(true);
   });

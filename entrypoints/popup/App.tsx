@@ -22,17 +22,46 @@
 // wrapper (not the bare `sonner` Toaster) — it carries the theme picker
 // integration plus the lucide-react icons that the popup relies on.
 
+import { useEffect } from 'react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Toaster } from '@/components/ui/sonner';
 import { ClipTab } from './components/ClipTab';
 import { EditTab } from './components/EditTab';
+// Phase 7 plan 07-02 — post-clip review prompt (D-39/D-40). Mounted as a
+// DISTINCT row above <Tabs>, deliberately outside the slot-3 alert mutex
+// (CloudSync > Obsidian > Frontmatter) inside ClipTab and unrelated to the
+// Phase 5 welcome/feedback surfaces (UI-SPEC alert-mutex note). It renders
+// null until the 5th successful clip, so mounting it unconditionally costs
+// nothing before the threshold.
+import { ReviewPromptBanner } from './components/ReviewPromptBanner';
 import { useClipperStore } from './store';
+// quick-260809-skf / quick-260809-w9a — conditional popup height. While the
+// review banner renders the popup is the at-rest height PLUS the banner's own
+// measured box, clamped at Chrome's 600px ceiling; at-rest 460px otherwise.
+// Both numbers live in style.css — this module writes only the measured delta.
+import { applyBannerHeight } from './popupHeight';
 
 // T-1-02 mitigation: no raw-HTML-injection escape hatch is used in this
 // component or any child. React 19 JSX auto-escaping handles all dynamic
 // text safely.
 export default function App() {
   const editTabActive = useClipperStore((s) => s.editTabActive);
+  // quick-260809-skf — the SAME shared slice ReviewPromptBanner writes.
+  const reviewBannerVisible = useClipperStore((s) => s.reviewBannerVisible);
+  // quick-260809-w9a — …and the height that same banner measures off itself.
+  const reviewBannerHeight = useClipperStore((s) => s.reviewBannerHeight);
+
+  // Write --review-banner-height on <html> so it inherits to body and #root
+  // (the elements that carry the popup's box in style.css). VISIBILITY IS THE
+  // GATE, the height is only the amount: when the banner is not rendering we
+  // write 0, which removes the property and hands layout back to the at-rest
+  // height — so a stale measurement can never size an absent banner.
+  useEffect(() => {
+    applyBannerHeight(
+      reviewBannerVisible ? reviewBannerHeight : 0,
+      document.documentElement,
+    );
+  }, [reviewBannerVisible, reviewBannerHeight]);
 
   function handleSettingsClick() {
     chrome.runtime.openOptionsPage();
@@ -44,7 +73,8 @@ export default function App() {
   }
 
   return (
-    <div className="w-[300px] h-[460px] flex flex-col bg-card text-foreground">
+    <div className="w-[300px] h-full flex flex-col bg-card text-foreground">
+      <ReviewPromptBanner />
       <Tabs defaultValue="clip" className="flex flex-col flex-1">
         <TabsList className="w-full grid grid-cols-3">
           <TabsTrigger value="clip">Clip</TabsTrigger>

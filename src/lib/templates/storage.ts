@@ -6,20 +6,18 @@
 // Free edition: user template create/edit/import/delete was removed. Only
 // built-in templates ship (rendered read-only in Options). loadUserTemplates
 // is retained because the auto-pick path still reads the (now-empty for fresh
-// installs) user-template record; the auto-pick cache helpers remain.
+// installs) user-template record.
 //
-// Templates and the auto-pick cache live in chrome.storage.local (D-21
-// storage tier mapping). They are NEVER written to chrome.storage.sync —
-// templates can exceed the 8KB-per-item quota (long noteContentFormat).
+// Templates live in chrome.storage.local (D-21 storage tier mapping). They
+// are NEVER written to chrome.storage.sync — templates can exceed the
+// 8KB-per-item quota (long noteContentFormat).
 
 import { z } from 'zod';
 import { TemplateSchema, type Template } from './schema';
 
 const TEMPLATES_KEY = 'clipper:templates:user';
-const AUTO_PICK_CACHE_KEY = 'clipper:templates:auto-pick-cache';
 
 const TemplateRecordSchema = z.record(z.string(), TemplateSchema);
-const AutoPickCacheSchema = z.record(z.string(), z.string());
 
 export async function loadUserTemplates(): Promise<Record<string, Template>> {
   const result = await chrome.storage.local.get(TEMPLATES_KEY);
@@ -27,21 +25,13 @@ export async function loadUserTemplates(): Promise<Record<string, Template>> {
   return parsed.success ? parsed.data : {};
 }
 
-export async function loadAutoPickCache(): Promise<Record<string, string>> {
-  const result = await chrome.storage.local.get(AUTO_PICK_CACHE_KEY);
-  const parsed = AutoPickCacheSchema.safeParse(result[AUTO_PICK_CACHE_KEY]);
-  return parsed.success ? parsed.data : {};
-}
-
-export async function saveAutoPickCache(
-  origin: string,
-  templateId: string,
-): Promise<void> {
-  const cache = await loadAutoPickCache();
-  cache[origin] = templateId;
-  await chrome.storage.local.set({ [AUTO_PICK_CACHE_KEY]: cache });
-}
-
-export async function clearAutoPickCache(): Promise<void> {
-  await chrome.storage.local.remove(AUTO_PICK_CACHE_KEY);
-}
+// The auto-pick cache layer (loadAutoPickCache / saveAutoPickCache /
+// clearAutoPickCache + the AUTO_PICK_CACHE_KEY constant) was REMOVED in
+// phase 07.1 plan-03. It was origin-keyed and never invalidated, so a single
+// homepage clip pinned Article onto every conversation URL on that host. See
+// the header of src/lib/templates/autoPick.ts for the full rationale.
+//
+// The legacy storage key is purged from existing profiles by a one-time
+// startup sweep in the SW — LEGACY_AUTO_PICK_CACHE_KEY in
+// entrypoints/background/index.ts. Do not re-add a cache here without keying
+// it on the full URL.
