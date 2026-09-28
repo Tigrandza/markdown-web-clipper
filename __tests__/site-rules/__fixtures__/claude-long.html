@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Database indexing strategy — Claude</title>
+</head>
+<body>
+  <!--
+    ===================================================================
+    PROVENANCE — READ BEFORE TRUSTING THIS FILE AS EVIDENCE (plan 07-03)
+    ===================================================================
+    This is a STRUCTURE-FAITHFUL SYNTHETIC long conversation. It is NOT a
+    capture of a real claude.ai share URL, and no source share-URL exists
+    for it.
+
+    What IS faithful (and is what the regression corpus actually tests):
+      - the wrapper/attribute contract Defuddle's ClaudeExtractor keys off:
+        `div[data-testid="user-message"]` for human turns and
+        `div.font-claude-response` for assistant turns, with prose in
+        `div.standard-markdown` children.
+      - MULTI-CHUNK assistant turns: several `.standard-markdown` blocks
+        interleaved with tool-use collapsibles inside ONE
+        `.font-claude-response`. That is the exact shape of the upstream
+        first-match-only bug our `patches/defuddle@0.19.1.patch` fixes, so
+        this fixture keeps that patch honest at long-conversation scale
+        (see claude-multi-chunk/index.html for the focused unit repro).
+      - the KaTeX render shape for math, matching
+        __tests__/fixtures/katex.html.
+    Derived from the proven shape in `claude.html` (same directory),
+    extended to long-conversation length with a language-tagged fenced code
+    block, a GFM table, and inline + block math.
+
+    What is NOT faithful: the prose, and the runtime wrapper divs / Tailwind
+    classes a real capture would carry. This file must NOT be presented as a
+    real-world capture.
+
+    CONSEQUENCE FOR PLAN 07-07 (weekly live canary, D-48): there is no
+    share-URL here to reuse. 07-07 must source its own live, publicly
+    reachable conversation URL per site.
+  -->
+  <main>
+    <div data-testid="user-message">
+      <p>How should I think about which columns to index in Postgres?</p>
+    </div>
+
+    <div class="font-claude-response">
+      <div class="standard-markdown">
+        <p>Start from the queries, not the schema. An index earns its place only
+        if a real query's <code>WHERE</code>, <code>JOIN</code> or
+        <code>ORDER BY</code> clause can use it.</p>
+        <p>The rough decision order:</p>
+        <ol>
+          <li>Index foreign keys you actually join on.</li>
+          <li>Index columns used in selective equality predicates.</li>
+          <li>Add composite indexes for your hottest multi-column filters.</li>
+          <li>Stop. Every extra index taxes every write.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div data-testid="user-message">
+      <p>How do I know if a column is selective enough?</p>
+    </div>
+
+    <div class="font-claude-response">
+      <div class="standard-markdown">
+        <p>Selectivity is the fraction of rows a predicate keeps:</p>
+        <span class="katex-display">
+          <span class="katex">
+            <span class="katex-mathml">
+              <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                <semantics>
+                  <mrow>
+                    <mi>S</mi><mo>=</mo>
+                    <mfrac>
+                      <mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>t</mi><mi>i</mi><mi>n</mi><mi>c</mi><mi>t</mi></mrow>
+                      <mrow><mi>r</mi><mi>o</mi><mi>w</mi><mi>s</mi></mrow>
+                    </mfrac>
+                  </mrow>
+                  <annotation encoding="application/x-tex">S = \frac{distinct}{rows}</annotation>
+                </semantics>
+              </math>
+            </span>
+          </span>
+        </span>
+        <p>A value near
+        <span class="katex">
+          <span class="katex-mathml">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <semantics>
+                <mrow><mn>1</mn></mrow>
+                <annotation encoding="application/x-tex">1</annotation>
+              </semantics>
+            </math>
+          </span>
+          <span class="katex-html" aria-hidden="true">1</span>
+        </span>
+        means nearly every row is unique, which is ideal. Below roughly 0.01 the
+        planner will usually prefer a sequential scan anyway.</p>
+      </div>
+
+      <!-- Tool-use collapsible, as claude.ai renders it between prose chunks. -->
+      <div class="grid-cols-1 grid">
+        <div>
+          <button type="button" aria-expanded="false">
+            <span>Queried pg_stats for column cardinality</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="standard-markdown">
+        <p>You can read Postgres's own estimate directly:</p>
+        <pre><code class="language-sql">SELECT attname,
+       n_distinct,
+       correlation
+  FROM pg_stats
+ WHERE tablename = 'orders'
+ ORDER BY abs(n_distinct) DESC;</code></pre>
+        <p>A negative <code>n_distinct</code> is a ratio rather than a count —
+        <code>-1</code> means the column is entirely unique.</p>
+      </div>
+    </div>
+
+    <div data-testid="user-message">
+      <p>What about composite indexes? Does column order matter?</p>
+    </div>
+
+    <div class="font-claude-response">
+      <div class="standard-markdown">
+        <p>It matters a great deal. A composite index is usable only as a
+        left-hand prefix, so <code>(a, b, c)</code> serves queries filtering on
+        <code>a</code>, on <code>a, b</code>, or on <code>a, b, c</code> — never
+        on <code>b</code> alone.</p>
+        <table>
+          <thead>
+            <tr><th>Query predicate</th><th>Index (a, b, c)</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>a = ?</td><td>Used</td><td>Leading prefix</td></tr>
+            <tr><td>a = ? AND b = ?</td><td>Used</td><td>Two-column prefix</td></tr>
+            <tr><td>b = ?</td><td>Not used</td><td>Skips the leading column</td></tr>
+            <tr><td>a = ? AND c = ?</td><td>Partly used</td><td>Seeks on a, filters c</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-cols-1 grid">
+        <div>
+          <button type="button" aria-expanded="false">
+            <span>Checked planner behaviour for prefix matching</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="standard-markdown">
+        <p>Put the equality columns first and the range column last. This index
+        supports both the filter and the sort:</p>
+        <pre><code class="language-sql">CREATE INDEX orders_customer_created_idx
+    ON orders (customer_id, created_at DESC);</code></pre>
+      </div>
+    </div>
+
+    <div data-testid="user-message">
+      <p>How do I confirm the index is actually being used?</p>
+    </div>
+
+    <div class="font-claude-response">
+      <div class="standard-markdown">
+        <p>Run the query under <code>EXPLAIN (ANALYZE, BUFFERS)</code> and read
+        the node type. <code>Index Scan</code> or <code>Index Only Scan</code>
+        means it worked; <code>Seq Scan</code> on a large table means it did
+        not.</p>
+        <p>Two things that silently disable an index:</p>
+        <ul>
+          <li>Wrapping the column in a function — <code>WHERE lower(email) = ?</code>
+          needs an expression index on <code>lower(email)</code>.</li>
+          <li>Type mismatch between the column and the parameter, which forces
+          an implicit cast.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -7,7 +7,7 @@
 // upstream turndown's documented API.
 //
 // CRITICAL: Pitfall 1 (RESEARCH.md lines 664-669) — these declarations are
-// ONLY for the Joplin fork. The package.json's `pnpm.overrides` block aliases
+// ONLY for the Joplin fork. The `overrides` entry in pnpm-workspace.yaml aliases
 // any transitive `turndown` dependency to `@joplin/turndown` so this is the
 // only turndown surface anywhere in the build.
 

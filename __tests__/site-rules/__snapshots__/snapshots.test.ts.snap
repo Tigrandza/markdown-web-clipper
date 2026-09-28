@@ -13,7 +13,13 @@ Jane Doe, John Smith
 `;
 
 exports[`RULES-03: site-rule snapshots (CI ship-blocker) > chatgpt pipeline produces stable Markdown 1`] = `
-"How do I make sourdough bread?
+"**You said**
+
+How do I make sourdough bread?
+
+* * *
+
+**ChatGPT said**
 
 To make sourdough, you'll need:
 
@@ -33,19 +39,206 @@ Here's a basic recipe:
 
 Mix, fold, ferment, shape, and bake.
 
+* * *
+
+**You said**
+
 How long does it ferment?
+
+* * *
+
+**ChatGPT said**
 
 Typically 4-6 hours at room temperature, depending on starter activity."
 `;
 
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > chatgpt-long pipeline produces stable Markdown 1`] = `
+"**You said**
+
+I need to rate limit an API. What algorithm should I use?
+
+* * *
+
+**ChatGPT said**
+
+There are four algorithms worth knowing. Here is how they compare:
+
+| Algorithm | Memory | Burst handling | Accuracy |
+| --- | --- | --- | --- |
+| Fixed window | O(1) | Poor | Low |
+| Sliding log | O(n) | Exact | High |
+| Sliding window counter | O(1) | Good | Medium |
+| Token bucket | O(1) | Excellent | High |
+
+For most APIs, token bucket is the right default.
+
+* * *
+
+**You said**
+
+Why is the fixed window so bad at bursts?
+
+* * *
+
+**ChatGPT said**
+
+Because the counter resets on a wall-clock boundary. A client can spend its whole quota at the very end of one window and again at the start of the next, so the true peak over a sliding interval is $2R$ rather than the configured _R_.
+
+The sliding window counter smooths this by weighting the previous window:
+
+$$
+c = c_{cur} + c_{prev} \\cdot (1 - f)
+$$
+
+where _f_ is how far into the current window you are.
+
+* * *
+
+**You said**
+
+Show me a token bucket in Python.
+
+* * *
+
+**ChatGPT said**
+
+Here is a minimal, monotonic-clock implementation:
+
+\`\`\`python
+import time
+
+class TokenBucket:
+    def __init__(self, rate, capacity):
+        self.rate = rate
+        self.capacity = capacity
+        self.tokens = capacity
+        self.updated = time.monotonic()
+
+    def allow(self, cost=1):
+        now = time.monotonic()
+        self.tokens = min(
+            self.capacity,
+            self.tokens + (now - self.updated) * self.rate,
+        )
+        self.updated = now
+        if self.tokens < cost:
+            return False
+        self.tokens -= cost
+        return True
+\`\`\`
+
+Use \`time.monotonic()\`, never \`time.time()\` — the latter jumps when NTP adjusts the clock.
+
+* * *
+
+**You said**
+
+How do I make that work across several servers?
+
+* * *
+
+**ChatGPT said**
+
+Move the bucket into Redis and make the check-and-decrement atomic. Doing it in two round trips reintroduces the race you are trying to remove.
+
+\`\`\`lua
+local tokens = tonumber(redis.call("HGET", KEYS[1], "tokens") or ARGV[2])
+local updated = tonumber(redis.call("HGET", KEYS[1], "updated") or ARGV[4])
+local delta = math.max(0, ARGV[4] - updated)
+
+tokens = math.min(ARGV[2], tokens + delta * ARGV[1])
+if tokens < ARGV[3] then
+  return 0
+end
+
+redis.call("HSET", KEYS[1], "tokens", tokens - ARGV[3], "updated", ARGV[4])
+redis.call("EXPIRE", KEYS[1], ARGV[5])
+return 1
+\`\`\`
+
+Redis runs each script atomically, so the read-modify-write cannot interleave.
+
+* * *
+
+**You said**
+
+What should I return to the client when it is limited?
+
+* * *
+
+**ChatGPT said**
+
+Return \`429 Too Many Requests\` with a \`Retry-After\` header, and advertise the budget on every response:
+
+- \`RateLimit-Limit\` — the ceiling for this window
+- \`RateLimit-Remaining\` — tokens left
+- \`RateLimit-Reset\` — seconds until refill
+
+Clients that see these headers can self-throttle instead of retrying blindly."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > chatgpt-share pipeline produces stable Markdown 1`] = `
+"**You said**
+
+Give me a short Python function that computes a moving average, in a fenced code block tagged \`python\`. Then a Markdown table with 3 columns (Window, Lag, Smoothness) and 3 rows comparing window sizes 3, 7, 21.
+
+* * *
+
+**ChatGPT said**
+
+\`\`\`python
+def moving_average(values, window):
+    return [sum(values[i-window+1:i+1]) / window
+            for i in range(window - 1, len(values))]
+\`\`\`
+
+| Window | Lag | Smoothness |
+| --- | --- | --- |
+| 3   | Low | Low |
+| 7   | Medium | Medium |
+| 21  | High | High |
+
+* * *
+
+**You said**
+
+Now write the formula for the exponential moving average in LaTeX, as display math, and explain each symbol in one line.
+
+* * *
+
+**ChatGPT said**
+
+The exponential moving average (EMA) is:
+
+$$
+\\operatorname{EMA}_t = \\alpha x_t + (1-\\alpha)\\operatorname{EMA}_{t-1}
+$$
+
+- $\\operatorname{EMA}_t$: EMA at time $t$.
+    
+- $x_t$: Current value at time $t$.
+    
+- $\\alpha$: Smoothing factor, where $0 < \\alpha \\leq 1$.
+    
+- $\\operatorname{EMA}_{t-1}$: Previous EMA value.
+    
+- $1-\\alpha$: Weight assigned to the previous EMA."
+`;
+
 exports[`RULES-03: site-rule snapshots (CI ship-blocker) > claude pipeline produces stable Markdown 1`] = `
-"Can you explain the chain rule in calculus?
+"**You**
+
+Can you explain the chain rule in calculus?
+
+* * *
+
+**Claude**
 
 The chain rule is a formula for computing the derivative of a composite function.
 
 If \`y = f(g(x))\`, then:
 
-\`\`\`text
+\`\`\`
 dy/dx = f'(g(x)) * g'(x)
 \`\`\`
 
@@ -55,9 +248,163 @@ For example, if \`y = sin(x²)\`:
 2.  Inner function: u = x²
 3.  Chain rule: cos(x²) · 2x
 
+* * *
+
+**You**
+
 What about higher-order chains?
 
+* * *
+
+**Claude**
+
 For nested compositions, apply the rule recursively."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > claude-long pipeline produces stable Markdown 1`] = `
+"**You**
+
+How should I think about which columns to index in Postgres?
+
+* * *
+
+**Claude**
+
+Start from the queries, not the schema. An index earns its place only if a real query's \`WHERE\`, \`JOIN\` or \`ORDER BY\` clause can use it.
+
+The rough decision order:
+
+1.  Index foreign keys you actually join on.
+2.  Index columns used in selective equality predicates.
+3.  Add composite indexes for your hottest multi-column filters.
+4.  Stop. Every extra index taxes every write.
+
+* * *
+
+**You**
+
+How do I know if a column is selective enough?
+
+* * *
+
+**Claude**
+
+Selectivity is the fraction of rows a predicate keeps:
+
+$$
+S = \\frac{distinct}{rows}
+$$
+
+A value near $1$ means nearly every row is unique, which is ideal. Below roughly 0.01 the planner will usually prefer a sequential scan anyway.
+
+You can read Postgres's own estimate directly:
+
+\`\`\`sql
+SELECT attname,
+       n_distinct,
+       correlation
+  FROM pg_stats
+ WHERE tablename = 'orders'
+ ORDER BY abs(n_distinct) DESC;
+\`\`\`
+
+A negative \`n_distinct\` is a ratio rather than a count — \`-1\` means the column is entirely unique.
+
+* * *
+
+**You**
+
+What about composite indexes? Does column order matter?
+
+* * *
+
+**Claude**
+
+It matters a great deal. A composite index is usable only as a left-hand prefix, so \`(a, b, c)\` serves queries filtering on \`a\`, on \`a, b\`, or on \`a, b, c\` — never on \`b\` alone.
+
+| Query predicate | Index (a, b, c) | Why |
+| --- | --- | --- |
+| a =? | Used | Leading prefix |
+| a =? AND b =? | Used | Two-column prefix |
+| b =? | Not used | Skips the leading column |
+| a =? AND c =? | Partly used | Seeks on a, filters c |
+
+Put the equality columns first and the range column last. This index supports both the filter and the sort:
+
+\`\`\`sql
+CREATE INDEX orders_customer_created_idx
+    ON orders (customer_id, created_at DESC);
+\`\`\`
+
+* * *
+
+**You**
+
+How do I confirm the index is actually being used?
+
+* * *
+
+**Claude**
+
+Run the query under \`EXPLAIN (ANALYZE, BUFFERS)\` and read the node type. \`Index Scan\` or \`Index Only Scan\` means it worked; \`Seq Scan\` on a large table means it did not.
+
+Two things that silently disable an index:
+
+- Wrapping the column in a function — \`WHERE lower(email) = ?\` needs an expression index on \`lower(email)\`.
+- Type mismatch between the column and the parameter, which forces an implicit cast."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > claude-share pipeline produces stable Markdown 1`] = `
+"**You**
+
+Give me a short Python function that computes a moving average, in a  
+fenced code block tagged \`python\`. Then a Markdown table with 3 columns  
+(Window, Lag, Smoothness) and 3 rows comparing window sizes 3, 7, 21.
+
+* * *
+
+**Claude**
+
+\`\`\`python
+def moving_average(data, window):
+    if window < 1 or window > len(data):
+        raise ValueError("window must be between 1 and len(data)")
+    return [
+        sum(data[i:i + window]) / window
+        for i in range(len(data) - window + 1)
+    ]
+\`\`\`
+
+| Window | Lag | Smoothness |
+| --- | --- | --- |
+| 3   | ~1 sample — tracks turns quickly | Low — most short-term noise survives |
+| 7   | ~3 samples — noticeable delay at reversals | Moderate — good middle ground for daily data |
+| 21  | ~10 samples — slow to react to real changes | High — only the underlying trend remains |
+
+Lag is roughly \`(window - 1) / 2\` samples for a centered signal, which is where those numbers come from.
+
+* * *
+
+**You**
+
+Now write the formula for the exponential moving average in LaTeX,  
+as display math, and explain each symbol in one line.
+
+* * *
+
+**Claude**
+
+$$
+S_t = \\alpha \\, x_t + (1 - \\alpha) \\, S_{t-1}, \\qquad \\alpha = \\frac{2}{N + 1}
+$$
+
+- $S_t$ — the smoothed (EMA) value at time step $t$ ; this is the output.
+- $x_t$ — the raw observation at time step $t$ ; the new data point being folded in.
+- $S_{t-1}$ — the previous EMA value, carrying all history in a single number.
+- $\\alpha$ — the smoothing factor in $(0, 1]$ ; larger means more weight on recent data.
+- $N$ — the nominal window size, used to pick an $\\alpha$ comparable to an $N$ \\-period simple moving average.
+
+Initialization is a convention rather than part of the formula: $S_1 = x_1$ is the common choice, though seeding with the mean of the first $N$ points reduces early bias."
 `;
 
 exports[`RULES-03: site-rule snapshots (CI ship-blocker) > gemini pipeline produces stable Markdown 1`] = `
@@ -95,6 +442,193 @@ Where does it happen in the cell?
 Inside chloroplasts — specifically the thylakoid membranes (light reactions) and stroma (Calvin cycle)."
 `;
 
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > gemini-code pipeline produces stable Markdown 1`] = `
+"**You**
+
+Write a moving-average function in Python.
+
+* * *
+
+**Gemini**
+
+Here is a simple implementation:
+
+\`\`\`python
+def moving_average(data, window_size):
+    """Computes the simple moving average for a given list of numbers."""
+    if window_size <= 0 or window_size > len(data):
+        return []
+    return [
+        sum(data[i : i + window_size]) / window_size
+        for i in range(len(data) - window_size + 1)
+    ]
+\`\`\`
+
+It returns one averaged value per full window.
+
+* * *
+
+**You**
+
+How do I run it?
+
+* * *
+
+**Gemini**
+
+From a shell:
+
+\`\`\`bash
+python3 -m pip install numpy
+python3 moving_average.py --window 7
+\`\`\`
+
+That prints the smoothed series."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > gemini-long pipeline produces stable Markdown 1`] = `
+"**You**
+
+Can you explain Big-O notation?
+
+* * *
+
+**Gemini**
+
+Big-O describes how an algorithm's cost grows as the input grows. It deliberately ignores constants and lower-order terms, because those stop mattering as _n_ gets large.
+
+Formally, we write $f(n) = O(g(n))$ when there are constants _c_ and _n₀_ such that:
+
+$$
+f(n) \\leq c \\cdot g(n)
+$$
+
+for every _n_ at or above _n₀_.
+
+* * *
+
+**You**
+
+What are the common complexity classes?
+
+* * *
+
+**Gemini**
+
+These are the ones you will meet most often, from cheapest to most expensive:
+
+| Notation | Name | Example |
+| --- | --- | --- |
+| O(1) | Constant | Hash table lookup |
+| O(log n) | Logarithmic | Binary search |
+| O(n) | Linear | Scanning a list |
+| O(n log n) | Linearithmic | Merge sort |
+| O(n²) | Quadratic | Nested loops |
+| O(2ⁿ) | Exponential | Naive subset search |
+
+The jump from linearithmic to quadratic is where most real performance problems live.
+
+* * *
+
+**You**
+
+Show me an example of an accidental quadratic.
+
+* * *
+
+**Gemini**
+
+This one is common, because the quadratic part is hidden inside a method call:
+
+\`\`\`javascript
+// O(n * m) - \`includes\` rescans \`blocked\` on every iteration.
+function removeBlocked(users, blocked) {
+  return users.filter((user) => !blocked.includes(user.id));
+}
+
+// O(n + m) - hash the lookup side once.
+function removeBlockedFast(users, blocked) {
+  const denied = new Set(blocked);
+  return users.filter((user) => !denied.has(user.id));
+}
+\`\`\`
+
+Both read the same, but the first degrades sharply once both lists grow.
+
+* * *
+
+**You**
+
+Does Big-O tell me which algorithm is actually faster?
+
+* * *
+
+**Gemini**
+
+Not on its own. Big-O describes growth, not wall-clock time, and it hides the constant factor.
+
+- For small inputs, an O(n²) algorithm with a tiny constant often beats an O(n log n) one — this is why sorting libraries switch to insertion sort under a size threshold.
+- Memory locality is invisible to Big-O, yet frequently dominates on modern hardware.
+- Worst case and average case can differ sharply; quicksort is O(n²) worst case but is usually the fastest choice.
+
+Use Big-O to rule out approaches that cannot scale, then measure to choose among the survivors."
+`;
+
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > gemini-share pipeline produces stable Markdown 1`] = `
+"**You**
+
+Give me a short Python function that computes a moving average, in a
+
+fenced code block tagged \\\`python\\\`. Then a Markdown table with 3 columns
+
+(Window, Lag, Smoothness) and 3 rows comparing window sizes 3, 7, 21.
+
+* * *
+
+**Gemini**
+
+\`\`\`python
+def moving_average(data, window_size):
+    """Computes the simple moving average for a given list of numbers."""
+    if window_size <= 0 or window_size > len(data):
+        return []
+    return [
+        sum(data[i : i + window_size]) / window_size
+        for i in range(len(data) - window_size + 1)
+    ]
+\`\`\`
+
+| Window | Lag | Smoothness |
+| --- | --- | --- |
+| **3** | Low (1 period) | Low (responsive to noise) |
+| **7** | Moderate (3 periods) | Moderate (balanced signal) |
+| **21** | High (10 periods) | High (strong trend extraction) |
+
+* * *
+
+**You**
+
+Now write the formula for the exponential moving average in LaTeX,
+
+as display math, and explain each symbol in one line.
+
+* * *
+
+**Gemini**
+
+$$
+EMA_t = \\alpha Y_t + (1 - \\alpha) EMA_{t-1}
+$$
+
+- $EMA_t$: The calculated Exponential Moving Average value at the current time period $t$.
+    
+- $\\alpha$: The smoothing factor, defined as $\\frac{2}{N + 1}$ for a chosen window length $N$ (where $0 < \\alpha \\le 1$).
+    
+- $Y_t$: The actual observation or price data point at the current time period $t$.
+    
+- $EMA_{t-1}$: The Exponential Moving Average value calculated for the previous time period $t-1$."
+`;
+
 exports[`RULES-03: site-rule snapshots (CI ship-blocker) > github pipeline produces stable Markdown 1`] = `
 "## Add support for X #1
 
@@ -118,4 +652,22 @@ Working on this now. Should have a draft PR by EOW."
 
 exports[`RULES-03: site-rule snapshots (CI ship-blocker) > hackernews pipeline produces stable Markdown 1`] = `"https://example.com/post"`;
 
-exports[`RULES-03: site-rule snapshots (CI ship-blocker) > reddit pipeline produces stable Markdown 1`] = `"I've been using VSCode for years but considering switching. What do you all use?"`;
+exports[`RULES-03: site-rule snapshots (CI ship-blocker) > reddit pipeline produces stable Markdown 1`] = `
+"I've been using VSCode for years but considering switching. What do you all use?
+
+* * *
+
+## Comments
+
+> **vim_user** · [2026-05-01](https://reddit.com/r/programming/comments/abc/title/c1/) · 250 points
+> 
+> Vim. Once you learn the modal editing, nothing else feels right.
+
+> **emacs_lover** · [2026-05-01](https://reddit.com/r/programming/comments/abc/title/c2/) · 180 points
+> 
+> Emacs with evil-mode. Best of both worlds.
+> 
+> > **jetbrains_fan** · [2026-05-01](https://reddit.com/r/programming/comments/abc/title/c3/) · 95 points
+> > 
+> > IntelliJ for Java, WebStorm for everything else."
+`;

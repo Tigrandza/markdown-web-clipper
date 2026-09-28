@@ -3,28 +3,32 @@
 // Regression gate for the claude.ai multi-chunk-drop bug.
 //
 // Bug shape:
-//   Defuddle 0.18.1's ClaudeExtractor (`node_modules/defuddle/dist/extractors/
-//   claude.js` line 36) uses `article.querySelector('.standard-markdown')`
+//   Defuddle's ClaudeExtractor (`node_modules/defuddle/dist/extractors/
+//   claude.js`) uses `article.querySelector('.standard-markdown')`
 //   on each `<div class="font-claude-response">`. `querySelector` returns
 //   the FIRST match — so when claude.ai interleaves prose chunks with
 //   tool-use collapsibles inside a single assistant turn, only the FIRST
 //   .standard-markdown chunk is serialized. Subsequent prose, including the
-//   actual long-form answer, is dropped.
+//   actual long-form answer, is dropped. Still present upstream in 0.19.1.
 //
-// Fix: `patches/defuddle@0.18.1.patch` replaces the single querySelector
+// Fix: `patches/defuddle@0.19.1.patch` replaces the single querySelector
 // with `querySelectorAll(...) → concat innerHTML`, with a graceful fallback
 // to `serializeHTML(article)` when zero `.standard-markdown` children exist.
+// (Carried forward from the original `defuddle@0.18.1.patch`; plan 07-03
+// regenerated it against 0.19.1 and added a second hunk for the
+// `data-testid="assistant-message"` turn-drop.)
 //
 // DOM choice — happy-dom NOT linkedom:
-//   ConversationExtractor.extract() (defuddle/dist/extractors/_conversation.js
-//   line 17) calls `this.document.implementation.createHTMLDocument()`.
-//   linkedom does NOT expose `Document.implementation`, so the extractor
-//   throws and Defuddle silently falls through to its generic article
-//   extractor — bypassing the bug surface entirely. happy-dom DOES expose
-//   `implementation.createHTMLDocument`, so the ClaudeExtractor truly runs
-//   and the bug manifests. Same DOM choice the gemini contentSelector test
-//   in __tests__/site-rules/snapshots.test.ts:93-99 makes for the same
-//   reason.
+//   ConversationExtractor.extract() (defuddle/dist/extractors/_conversation.js)
+//   calls `this.document.implementation.createHTMLDocument()`.
+//   linkedom does NOT expose `Document.implementation`. Under 0.18.1 that made
+//   the extractor throw, and Defuddle silently fell through to its generic
+//   article extractor — bypassing the bug surface entirely. 0.19.1 added a
+//   `createTemporaryDocument()` DOMParser fallback, so linkedom now reaches
+//   the extractor too; happy-dom remains the faithful choice because it
+//   exercises the same `implementation.createHTMLDocument` path production
+//   uses. Same DOM choice the gemini contentSelector test in
+//   __tests__/site-rules/snapshots.test.ts makes for the same reason.
 //
 // Why this test must keep working:
 //   - The patch lives in node_modules; a defuddle minor bump would silently
@@ -60,7 +64,7 @@ const DefuddleFn: (doc: Document, url: string, opts?: Record<string, unknown>) =
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ((DefuddleNode as any).Defuddle ?? (DefuddleNode as any).default) as any;
 
-describe('ClaudeExtractor multi-chunk regression (patches/defuddle@0.18.1.patch)', () => {
+describe('ClaudeExtractor multi-chunk regression (patches/defuddle@0.19.1.patch)', () => {
   it('captures every .standard-markdown chunk inside a single .font-claude-response', async () => {
     const html = readFileSync(fixturePath, 'utf-8');
     const url = 'https://claude.ai/chat/e6cc6ea4-1e1e-4bfd-9059-4b543d8dd6f5';

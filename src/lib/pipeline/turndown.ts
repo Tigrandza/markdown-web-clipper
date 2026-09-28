@@ -6,6 +6,12 @@ import { gfm } from '@joplin/turndown-plugin-gfm';
 import { mathRule } from './math-rule';
 import { fencedCodeBlockRule } from './code-rule';
 import { complexTableRule } from './complex-table-rule';
+import {
+  footnoteBackrefRule,
+  footnoteItemRule,
+  footnoteListRule,
+  footnoteRefRule,
+} from './footnote-rules';
 import { buildImgRule, type ImageRuleCtx } from '@/lib/images/turndownRule';
 
 /**
@@ -63,6 +69,15 @@ export function buildTurndown(opts?: BuildOptions): TurndownService {
   // CONV-01: 8-dialect code-block language detection
   td.addRule('fencedCodeBlock', fencedCodeBlockRule);
 
+  // Footnotes — Defuddle standardizes every site to `#fn:`/`#fnref:` anchors,
+  // which turn into dead links in a Markdown note. Emit GFM/Obsidian
+  // `[^n]` + `[^n]: …` instead. Registered after `td.use(gfm)` so the
+  // footnote list/item rules win the selector race against gfm's list rules.
+  td.addRule('footnoteRef', footnoteRefRule);
+  td.addRule('footnoteBackref', footnoteBackrefRule);
+  td.addRule('footnoteList', footnoteListRule);
+  td.addRule('footnoteItem', footnoteItemRule);
+
   // Phase 2 image rule (IMG-01..04) — registered ONLY when opts provided
   // so the bare-call overload from offscreen selection-mode keeps Phase 1's
   // default img handling.
@@ -79,5 +94,19 @@ export function buildTurndown(opts?: BuildOptions): TurndownService {
     }));
   }
 
+  // Turndown escapes a leading `=` in EVERY text node (`^(=+)` in its escape
+  // table) so it can never be read as a setext-heading underline. The check is
+  // per node, not per output line, so a spreadsheet formula inside emphasis
+  // comes out as `_\=A1+A2_` — an escape that is meaningless mid-line. Undo it
+  // where the `=` is not actually starting a line.
+  const convert = td.turndown.bind(td);
+  td.turndown = (input: string | HTMLElement | Document) =>
+    unescapeMidLineEquals(convert(input));
+
   return td;
+}
+
+/** `_\=A1+A2_` → `_=A1+A2_`, leaving a genuine line-leading `\=` escaped. */
+export function unescapeMidLineEquals(markdown: string): string {
+  return markdown.replace(/(?<=\S)\\(=+)/g, '$1');
 }

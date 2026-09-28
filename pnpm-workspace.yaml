@@ -1,0 +1,14 @@
+packages:
+  - '.'
+
+allowBuilds:
+  esbuild: set this to true or false
+  spawn-sync: set this to true or false
+
+# Aliases every transitive `turndown` to the Joplin fork, so it is the only turndown in the build.
+overrides:
+  turndown: 'npm:@joplin/turndown@4.0.82'
+
+# Must cover dist/index.full.js: the offscreen document ships it. Guarded by `pnpm check:bundle-defuddle`.
+patchedDependencies:
+  defuddle@0.19.1: patches/defuddle@0.19.1.patch

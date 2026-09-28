@@ -132,3 +132,16 @@ describe('buildTurndown(opts) — Phase 2 BuildOptions overload', () => {
     expect(out).toContain('![A](data:image/png;base64,iVBORw0KGgo=)');
   });
 });
+
+describe('mid-line escape cleanup', () => {
+  it('drops the meaningless `\\=` escape inside emphasis', () => {
+    // Turndown escapes a leading `=` per TEXT NODE; inside <i> it never
+    // starts a line, so the escape is noise.
+    expect(buildTurndown().turndown('<p><i>=A1+A2</i></p>')).toBe('_=A1+A2_');
+  });
+
+  it('keeps the escape when the = really does start a line', () => {
+    // Otherwise `===` would turn the previous line into a setext heading.
+    expect(buildTurndown().turndown('<p>===</p>')).toBe('\\===');
+  });
+});

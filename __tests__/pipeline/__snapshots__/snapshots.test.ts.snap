@@ -196,9 +196,9 @@ Expected fenced output: \` \`\`\`json \` with newline-joined cm-line content."
 exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-github.html to expected Markdown 1`] = `
 "## GitHub-flavored rendered code block
 
-GitHub renders fenced code blocks from README.md into a structure that wraps a \`<pre>\` with \`class="notranslate"\` and a \`<code>\` inside that. The language is preserved as a \`language-*\` class. There is typically a "Copy" button that must NOT leak into the converted Markdown.
+GitHub renders fenced code blocks from README.md into a \`div.highlight\` wrapper whose \`highlight-source-*\` / \`highlight-text-*\` class is the ONLY place the language survives: the \`<pre>\` inside has no \`<code>\` child and no \`language-*\` class (verified against the live kepano/defuddle README, 2026-09-15). Some blocks use \`<pre lang="…">\` instead. There is typically a "Copy" button that must NOT leak into the converted Markdown.
 
-\`\`\`typescript
+\`\`\`ts
 interface User {
   id: string;
   name: string;
@@ -209,7 +209,19 @@ export function greet(user: User): string {
 }
 \`\`\`
 
-Expected fenced output: \` \`\`\`typescript \`; the Copy button text MUST be excluded."
+Expected fenced output: \` \`\`\`ts \`; the Copy button text MUST be excluded.
+
+\`\`\`html
+<p>hi</p>
+\`\`\`
+
+Expected fenced output: \` \`\`\`html \` (the \`text-html-basic\` scope is aliased).
+
+\`\`\`shell
+npm install defuddle
+\`\`\`
+
+Expected fenced output: \` \`\`\`shell \` from the \`lang\` attribute."
 `;
 
 exports[`CONV-08: fixture snapshot suite (CI ship-blocker) > converts github-code-hljs.html to expected Markdown 1`] = `

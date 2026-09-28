@@ -5,32 +5,65 @@
   <title>What's your favorite editor? : programming</title>
 </head>
 <body>
+  <!--
+    Shaped like production reddit.com (shreddit web components), NOT like a
+    generic article. Defuddle's RedditExtractor keys off <shreddit-post> for
+    canExtract(), reads the body from [slot="text-body"], and collects
+    <shreddit-comment> elements by their author/depth/score/permalink
+    attributes. A plain <article> fixture would fail canExtract() and fall
+    through to generic extraction, so the snapshot would assert nothing about
+    the extractor this row exists to guard.
+  -->
   <main>
-    <article>
-      <h1>What's your favorite text editor?</h1>
-      <div class="post-meta">
-        <span>Posted by u/dev_anon</span>
-        <span>•</span>
-        <span>2 days ago</span>
-      </div>
-      <div class="post-body">
-        <p>I've been using VSCode for years but considering switching. What do you all use?</p>
-      </div>
-      <div class="comments">
-        <div class="comment">
-          <div class="comment-meta"><strong>u/vim_user</strong> · 250 points</div>
-          <div class="comment-body"><p>Vim. Once you learn the modal editing, nothing else feels right.</p></div>
-        </div>
-        <div class="comment">
-          <div class="comment-meta"><strong>u/emacs_lover</strong> · 180 points</div>
-          <div class="comment-body"><p>Emacs with evil-mode. Best of both worlds.</p></div>
-        </div>
-        <div class="comment">
-          <div class="comment-meta"><strong>u/jetbrains_fan</strong> · 95 points</div>
-          <div class="comment-body"><p>IntelliJ for Java, WebStorm for everything else.</p></div>
+    <shreddit-post
+      author="dev_anon"
+      subreddit-prefixed-name="r/programming"
+      created-timestamp="2026-05-01T09:00:00.000Z"
+      post-title="What's your favorite text editor?"
+    >
+      <h1 slot="title">What's your favorite text editor?</h1>
+      <div slot="text-body">
+        <div class="md">
+          <p>I've been using VSCode for years but considering switching. What do you all use?</p>
         </div>
       </div>
-    </article>
+    </shreddit-post>
+
+    <shreddit-comment
+      author="vim_user"
+      depth="0"
+      score="250"
+      permalink="/r/programming/comments/abc/title/c1/"
+      created="2026-05-01T10:00:00.000Z"
+    >
+      <div slot="comment">
+        <p>Vim. Once you learn the modal editing, nothing else feels right.</p>
+      </div>
+    </shreddit-comment>
+
+    <shreddit-comment
+      author="emacs_lover"
+      depth="0"
+      score="180"
+      permalink="/r/programming/comments/abc/title/c2/"
+      created="2026-05-01T11:00:00.000Z"
+    >
+      <div slot="comment">
+        <p>Emacs with evil-mode. Best of both worlds.</p>
+      </div>
+    </shreddit-comment>
+
+    <shreddit-comment
+      author="jetbrains_fan"
+      depth="1"
+      score="95"
+      permalink="/r/programming/comments/abc/title/c3/"
+      created="2026-05-01T12:00:00.000Z"
+    >
+      <div slot="comment">
+        <p>IntelliJ for Java, WebStorm for everything else.</p>
+      </div>
+    </shreddit-comment>
   </main>
 </body>
 </html>

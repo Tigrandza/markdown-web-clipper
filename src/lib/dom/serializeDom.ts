@@ -36,5 +36,22 @@ export function serializeDom(mode: CaptureMode): string {
   }
 
   // mode === 'auto': send full document; offscreen runs Defuddle on it.
+  //
+  // Phase 07.1 plan 02: the [data-clipper-ui] strip has to hold HERE too, not
+  // only in 'full-page'. Until this phase the only extension UI in a page was
+  // transient and 'auto' relied on Defuddle to discard it; the guided-completion
+  // banner is a real, deliberately eye-catching element that sits in the page
+  // for as long as a clip is pending — and 'auto' is the DEFAULT mode, so a
+  // strip that only covered 'full-page' would leak it into essentially every
+  // guided clip. "Defuddle probably drops it" is not a contract.
+  //
+  // The clone is taken ONLY when a [data-clipper-ui] node is actually present,
+  // so the overwhelmingly common case (no extension UI in the page at all) keeps
+  // the original zero-copy `outerHTML` path and its cost profile unchanged.
+  if (document.querySelector('[data-clipper-ui]')) {
+    const clone = document.documentElement.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[data-clipper-ui]').forEach((el) => el.remove());
+    return clone.outerHTML;
+  }
   return document.documentElement.outerHTML;
 }

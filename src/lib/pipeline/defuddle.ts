@@ -19,6 +19,15 @@
 // `doc.implementation.createHTMLDocument()` and copying `documentElement.innerHTML`.
 // The caller's `doc` (the offscreen DOMParser result) is never mutated.
 import Defuddle from 'defuddle/full';
+import {
+  collapseStackedSubSup,
+  flattenFractionMarkup,
+  hasFractionMarkup,
+  normalizeInjectedWhitespace,
+  applyPreExtractionShims,
+  needsPreExtractionShims,
+  stripInjectedSubSupSpaces,
+} from './dom-fixups';
 
 export interface DefuddleResult {
   content: string;          // cleaned HTML for Turndown
@@ -41,13 +50,33 @@ export function runDefuddle(
   url: string,
   options?: RunDefuddleOptions,
 ): DefuddleResult {
-  const workingDoc =
-    options && (options.contentSelector || (options.removeSelectors?.length ?? 0) > 0)
-      ? applySelectorPrePass(doc, options)
-      : doc;
+  const needsSelectorPass =
+    !!options && !!(options.contentSelector || (options.removeSelectors?.length ?? 0) > 0);
+  // Fraction markup must be flattened BEFORE Defuddle — it removes `.sr-only`,
+  // where MediaWiki hides the fraction slash, turning 4/3 into 43. See
+  // ./dom-fixups.ts. Probe first so the clone is only paid for when needed.
+  const needsFractionPass = hasFractionMarkup(doc);
+  // Upstream shims (./dom-fixups.ts). Probed rather than run unconditionally so
+  // a page needing none of them never pays for the clone. The probe set lives
+  // NEXT TO the shim list, not inline here: spelling it out here is how the
+  // Gemini code-language shim ended up with no probe of its own and silently
+  // stopped running on app pages (debug session `gemini-code-lang-lost`).
+  const needsShimPass = needsPreExtractionShims(doc);
+
+  let workingDoc = doc;
+  if (needsSelectorPass || needsFractionPass || needsShimPass) {
+    workingDoc = cloneDocument(doc);
+    // BEFORE the selector pass: the Gemini shim creates the
+    // `div.conversation-container` elements a site rule's `contentSelector`
+    // narrows to, so running it afterwards would narrow to nothing.
+    if (needsShimPass) applyPreExtractionShims(workingDoc);
+    if (needsSelectorPass) applySelectorsInPlace(workingDoc, options!);
+    if (needsFractionPass) flattenFractionMarkup(workingDoc);
+  }
+
   const result = new Defuddle(workingDoc, { url }).parse();
   return {
-    content: result.content,
+    content: repairInlineSpacing(result.content, doc),
     title: result.title ?? '',
     author: result.author ?? '',
     published: result.published ?? '',
@@ -78,11 +107,27 @@ export function applySelectorPrePass(
   doc: Document,
   opts: RunDefuddleOptions,
 ): Document {
-  // Clone via createHTMLDocument so the offscreen DOM stays untouched.
-  // documentElement.innerHTML round-trips both <head> and <body> contents.
+  const clone = cloneDocument(doc);
+  applySelectorsInPlace(clone, opts);
+  return clone;
+}
+
+/**
+ * Clone via createHTMLDocument so the caller's DOM stays untouched.
+ * documentElement.innerHTML round-trips both <head> and <body> contents.
+ */
+function cloneDocument(doc: Document): Document {
+  // linkedom (used by the fixture tests) ships no DOMImplementation, so fall
+  // back to a deep node clone there.
+  if (typeof doc.implementation?.createHTMLDocument !== 'function') {
+    return doc.cloneNode(true) as Document;
+  }
   const clone = doc.implementation.createHTMLDocument();
   clone.documentElement.innerHTML = doc.documentElement.innerHTML;
+  return clone;
+}
 
+function applySelectorsInPlace(clone: Document, opts: RunDefuddleOptions): void {
   // 1. removeSelectors — broader cleanup applied first.
   for (const sel of opts.removeSelectors ?? []) {
     if (!sel) continue;
@@ -110,5 +155,28 @@ export function applySelectorPrePass(
     }
     // No matches → fall through to (already-cleaned) full doc — graceful.
   }
-  return clone;
+}
+
+/**
+ * Repair inline markup in Defuddle's cleaned HTML: the spaces it injects
+ * around `<sub>` / `<sup>` (`H<sub>2</sub>O` → `H <sub>2</sub> O`, which
+ * breaks every chemical formula) and the `<br>` MediaWiki uses to stack a
+ * charge over a count. See ./dom-fixups.ts for why this runs after, not
+ * before.
+ *
+ * `hostDoc` supplies the DOM implementation, so this works in the offscreen
+ * document and under linkedom in tests without touching DOMParser.
+ */
+function repairInlineSpacing(content: string, hostDoc: Document): string {
+  if (!content) return content;
+
+  // A detached container, not a second document: works in the offscreen DOM
+  // and under linkedom alike, and never touches `hostDoc` itself.
+  const scratch = hostDoc.createElement('div');
+  scratch.innerHTML = content;
+  const changed =
+    collapseStackedSubSup(scratch) +
+    stripInjectedSubSupSpaces(scratch) +
+    normalizeInjectedWhitespace(scratch);
+  return changed > 0 ? scratch.innerHTML : content;
 }

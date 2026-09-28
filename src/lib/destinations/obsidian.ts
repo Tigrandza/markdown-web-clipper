@@ -25,6 +25,26 @@
 // `__tests__/destinations/obsidian.test.ts`.
 
 import { shouldFallback } from './obsidianThreshold';
+import { sanitizeFilename } from '@/lib/utils/filename';
+
+// obsidian-opens-nothing-shown (2026-06-20): the `file=` value handed to
+// obsidian://new becomes the note's filename verbatim after Obsidian
+// percent-decodes it. A raw page title containing OS/Obsidian-illegal
+// filename chars (`: | * ? " < >` etc.) yields a syntactically-valid URI
+// that decodes to an illegal note name — Obsidian launches/focuses and
+// then SILENTLY declines to create the note. Every other destination
+// (Download, vault save) already routes the title through sanitizeFilename;
+// the short-clip Obsidian path was the one sink that skipped it.
+//
+// We sanitize PER PATH SEGMENT so intentional subfolder separators
+// (`Clippings/My Article`) survive while each leaf is made a legal note
+// name. sanitizeFilename itself strips `/`, so splitting first is required.
+function sanitizeObsidianFile(file: string): string {
+  return file
+    .split('/')
+    .map((seg) => sanitizeFilename(seg))
+    .join('/');
+}
 
 export interface ObsidianDispatch {
   /** The fully-encoded obsidian:// URI to navigate to. */
@@ -58,14 +78,27 @@ export interface DispatchOpts {
    * throws (caller-contract violation).
    */
   fsaSavedPath?: string;
+  /**
+   * obsidian-opens-nothing-shown CYCLE-2 / Fix B: force the
+   * obsidian://open?file=<fsaSavedPath> path regardless of content size.
+   * The popup now FSA-writes EVERY clip (short and long) to the vault
+   * before dispatching, so the note is always an already-existing file to
+   * open — never a create-via-obsidian://new action. When set, the size
+   * probe is bypassed and fsaConfigured + fsaSavedPath are required.
+   */
+  forceOpen?: boolean;
 }
 
 export function buildObsidianDispatch(opts: DispatchOpts): ObsidianDispatch {
-  const { content, vault, file, fsaConfigured, fsaSavedPath } = opts;
+  const { content, vault, file, fsaConfigured, fsaSavedPath, forceOpen } = opts;
 
-  if (!shouldFallback(content, vault, file)) {
+  if (!forceOpen && !shouldFallback(content, vault, file)) {
     const v = vault ? `&vault=${encodeURIComponent(vault)}` : '';
-    const f = file ? encodeURIComponent(file) : '';
+    // Sanitize the note name per-segment BEFORE encoding (see
+    // sanitizeObsidianFile note above). This is the obsidian://new "create"
+    // path, so an illegal decoded filename is the difference between a note
+    // being created vs Obsidian silently no-op-ing.
+    const f = file ? encodeURIComponent(sanitizeObsidianFile(file)) : '';
     const c = encodeURIComponent(content);
     return {
       uri: `obsidian://new?file=${f}${v}&content=${c}`,

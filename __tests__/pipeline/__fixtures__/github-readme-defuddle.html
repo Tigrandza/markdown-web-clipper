@@ -1,0 +1,619 @@
+<!doctype html>
+<!--
+  Real-world capture, 2026-09-15: the rendered README of
+  https://github.com/kepano/defuddle, decoded verbatim from the page's
+  `<script type="application/json" data-target="react-app.embeddedData">`
+  payload (GitHub renders the README client-side from that JSON, so this is
+  exactly the DOM a user clips). Wrapped in a minimal page skeleton.
+
+  What it exercises (debug session `github-code-fence-lang-lost`): every
+  fenced block is `<div class="highlight highlight-source-js …"><pre>…` —
+  language on the WRAPPER only, no `<code>` child, no `language-*` class.
+  18 blocks: js ×3, ts ×3, shell ×7, text-html-basic ×4, text-md ×1.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>kepano/defuddle: Extract the main content from web pages.</title>
+</head>
+<body>
+<article class="markdown-body entry-content container-lg">
+<article class="markdown-body entry-content container-lg" itemprop="text"><blockquote>
+<p dir="auto">de·​fud·dle /diˈfʌdl/ <em>transitive verb</em><br>
+to remove unnecessary elements from a web page, and make it easily readable.</p>
+</blockquote>
+<p dir="auto"><strong>Beware! Defuddle is very much a work in progress!</strong></p>
+<p dir="auto">Defuddle extracts the main content from web pages. It cleans up web pages by removing clutter like comments, sidebars, headers, footers, and other non-essential elements, leaving only the primary content.</p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Overview</h2><a id="user-content-overview" class="anchor" aria-label="Permalink: Overview" href="#overview"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Defuddle takes a URL or HTML, finds the main content, and returns cleaned HTML or Markdown. Defuddle was created for the browser extension <a href="https://github.com/obsidianmd/obsidian-clipper">Obsidian Web Clipper</a>, but it is designed to run in any environment.</p>
+<p dir="auto">Defuddle can be used as a replacement for <a href="https://github.com/mozilla/readability">Mozilla Readability</a> with a few differences:</p>
+<ul dir="auto">
+<li>More forgiving, removes fewer uncertain elements.</li>
+<li>Provides a consistent output for footnotes, math, code blocks, etc.</li>
+<li>Uses a page's mobile styles to guess at unnecessary elements.</li>
+<li>Extracts more metadata from the page, including schema.org data.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Browser</h3><a id="user-content-browser" class="anchor" aria-label="Permalink: Browser" href="#browser"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="import Defuddle from 'defuddle';
+
+// Parse the current document
+const defuddle = new Defuddle(document);
+const result = defuddle.parse();
+
+// Access the content and metadata
+console.log(result.content);
+console.log(result.title);
+console.log(result.author);"><pre><span class="pl-k">import</span> <span class="pl-v">Defuddle</span> <span class="pl-k">from</span> <span class="pl-s">'defuddle'</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// Parse the current document</span>
+<span class="pl-k">const</span> <span class="pl-s1">defuddle</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-s1">defuddle</span><span class="pl-kos">.</span><span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// Access the content and metadata</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">content</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">title</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">author</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Node.js</h3><a id="user-content-nodejs" class="anchor" aria-label="Permalink: Node.js" href="#nodejs"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>defuddle/node</code> accepts a DOM <code>Document</code> from any implementation (JSDOM, linkedom, happy-dom, etc.).</p>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="import { parseHTML } from 'linkedom';
+import { Defuddle } from 'defuddle/node';
+
+const { document } = parseHTML(html);
+const result = await Defuddle(document, 'https://example.com/article', {
+  markdown: true
+});
+
+console.log(result.content);
+console.log(result.title);
+console.log(result.author);"><pre><span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-s1">parseHTML</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'linkedom'</span><span class="pl-kos">;</span>
+<span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-v">Defuddle</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'defuddle/node'</span><span class="pl-kos">;</span>
+
+<span class="pl-k">const</span> <span class="pl-kos">{</span> document <span class="pl-kos">}</span> <span class="pl-c1">=</span> <span class="pl-en">parseHTML</span><span class="pl-kos">(</span><span class="pl-s1">html</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">await</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">,</span> <span class="pl-s">'https://example.com/article'</span><span class="pl-kos">,</span> <span class="pl-kos">{</span>
+  <span class="pl-c1">markdown</span>: <span class="pl-c1">true</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">content</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">title</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">author</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p dir="auto">Or with JSDOM:</p>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="import { JSDOM } from 'jsdom';
+import { Defuddle } from 'defuddle/node';
+
+const dom = new JSDOM(html, { url: 'https://example.com/article' });
+const result = await Defuddle(dom.window.document, 'https://example.com/article');"><pre><span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-c1">JSDOM</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'jsdom'</span><span class="pl-kos">;</span>
+<span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-v">Defuddle</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'defuddle/node'</span><span class="pl-kos">;</span>
+
+<span class="pl-k">const</span> <span class="pl-s1">dom</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-c1">JSDOM</span><span class="pl-kos">(</span><span class="pl-s1">html</span><span class="pl-kos">,</span> <span class="pl-kos">{</span> <span class="pl-c1">url</span>: <span class="pl-s">'https://example.com/article'</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">await</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-s1">dom</span><span class="pl-kos">.</span><span class="pl-c1">window</span><span class="pl-kos">.</span><span class="pl-c1">document</span><span class="pl-kos">,</span> <span class="pl-s">'https://example.com/article'</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p dir="auto"><em>Note: for <code>defuddle/node</code> to import properly, the module format in your <code>package.json</code> has to be set to <code>{ "type": "module" }</code></em></p>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">CLI</h3><a id="user-content-cli" class="anchor" aria-label="Permalink: CLI" href="#cli"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Defuddle includes a command-line interface for parsing web pages directly from the terminal. You can run it with <code>npx</code> or <a href="#cli-installation">install it globally</a>. The CLI accepts a file path, a URL, or HTML piped over stdin.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# Parse a local HTML file
+npx defuddle parse page.html
+
+# Parse a URL
+npx defuddle parse https://example.com/article
+
+# Parse HTML from stdin
+cat page.html | npx defuddle parse
+
+# Parse fetched HTML from stdin as markdown
+curl -L https://stephango.com/saw | npx defuddle parse --markdown
+
+# Output as markdown
+npx defuddle parse page.html --markdown
+
+# Output as JSON with metadata
+npx defuddle parse page.html --json
+
+# Extract a specific property
+npx defuddle parse page.html --property title
+
+# Save output to a file
+npx defuddle parse page.html --output result.html
+
+# Enable debug mode
+npx defuddle parse page.html --debug
+
+# Use a custom User-Agent (helps with sites that return 403 to the default UA)
+npx defuddle parse https://example.com/article --user-agent &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15&quot;"><pre><span class="pl-c"><span class="pl-c">#</span> Parse a local HTML file</span>
+npx defuddle parse page.html
+
+<span class="pl-c"><span class="pl-c">#</span> Parse a URL</span>
+npx defuddle parse https://example.com/article
+
+<span class="pl-c"><span class="pl-c">#</span> Parse HTML from stdin</span>
+cat page.html <span class="pl-k">|</span> npx defuddle parse
+
+<span class="pl-c"><span class="pl-c">#</span> Parse fetched HTML from stdin as markdown</span>
+curl -L https://stephango.com/saw <span class="pl-k">|</span> npx defuddle parse --markdown
+
+<span class="pl-c"><span class="pl-c">#</span> Output as markdown</span>
+npx defuddle parse page.html --markdown
+
+<span class="pl-c"><span class="pl-c">#</span> Output as JSON with metadata</span>
+npx defuddle parse page.html --json
+
+<span class="pl-c"><span class="pl-c">#</span> Extract a specific property</span>
+npx defuddle parse page.html --property title
+
+<span class="pl-c"><span class="pl-c">#</span> Save output to a file</span>
+npx defuddle parse page.html --output result.html
+
+<span class="pl-c"><span class="pl-c">#</span> Enable debug mode</span>
+npx defuddle parse page.html --debug
+
+<span class="pl-c"><span class="pl-c">#</span> Use a custom User-Agent (helps with sites that return 403 to the default UA)</span>
+npx defuddle parse https://example.com/article --user-agent <span class="pl-s"><span class="pl-pds">"</span>Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15<span class="pl-pds">"</span></span></pre></div>
+<div class="markdown-heading" dir="auto"><h4 tabindex="-1" class="heading-element" dir="auto">CLI Options</h4><a id="user-content-cli-options" class="anchor" aria-label="Permalink: CLI Options" href="#cli-options"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Alias</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--output &lt;file&gt;</code></td>
+<td><code>-o</code></td>
+<td>Write output to a file instead of stdout</td>
+</tr>
+<tr>
+<td><code>--markdown</code></td>
+<td><code>-m</code></td>
+<td>Convert content to markdown format</td>
+</tr>
+<tr>
+<td><code>--md</code></td>
+<td></td>
+<td>Alias for <code>--markdown</code></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td><code>-j</code></td>
+<td>Output as JSON with metadata and content</td>
+</tr>
+<tr>
+<td><code>--frontmatter</code></td>
+<td><code>-f</code></td>
+<td>Prepend YAML frontmatter (title, author, source, etc.) to the output</td>
+</tr>
+<tr>
+<td><code>--property &lt;name&gt;</code></td>
+<td><code>-p</code></td>
+<td>Extract a specific property (e.g., title, description, domain)</td>
+</tr>
+<tr>
+<td><code>--debug</code></td>
+<td></td>
+<td>Enable debug mode</td>
+</tr>
+<tr>
+<td><code>--lang &lt;code&gt;</code></td>
+<td><code>-l</code></td>
+<td>Preferred language (BCP 47, e.g. <code>en</code>, <code>fr</code>, <code>ja</code>)</td>
+</tr>
+<tr>
+<td><code>--user-agent &lt;string&gt;</code></td>
+<td><code>-u</code></td>
+<td>Custom <code>User-Agent</code> header for HTTP requests (helps with 403/FORBIDDEN responses)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">When no <code>&lt;source&gt;</code> argument is provided, <code>defuddle parse</code> reads HTML from stdin. You can also pass <code>-</code> explicitly to force stdin input.</p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install defuddle"><pre>npm install defuddle</pre></div>
+<p dir="auto">For Node.js usage, install a DOM implementation:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install linkedom"><pre>npm install linkedom</pre></div>
+<p dir="auto">Or use JSDOM:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install jsdom"><pre>npm install jsdom</pre></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">CLI installation</h3><a id="user-content-cli-installation" class="anchor" aria-label="Permalink: CLI installation" href="#cli-installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">To use the <code>defuddle</code> command globally, install it with the <code>-g</code> flag:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install -g defuddle"><pre>npm install -g defuddle</pre></div>
+<p dir="auto">Or use <code>npx</code> to run the CLI without installing globally:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npx defuddle parse https://example.com/article"><pre>npx defuddle parse https://example.com/article</pre></div>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Response</h2><a id="user-content-response" class="anchor" aria-label="Permalink: Response" href="#response"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Defuddle returns an object with the following properties:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>author</code></td>
+<td>string</td>
+<td>Author of the article</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>string</td>
+<td>Cleaned up string of the extracted content</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>Description or summary of the article</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>string</td>
+<td>Domain name of the website</td>
+</tr>
+<tr>
+<td><code>favicon</code></td>
+<td>string</td>
+<td>URL of the website's favicon</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string</td>
+<td>URL of the article's main image</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string</td>
+<td>Language of the page in <a href="https://www.rfc-editor.org/info/bcp47" rel="nofollow">BCP 47</a> format (e.g. <code>en</code>, <code>en-US</code>)</td>
+</tr>
+<tr>
+<td><code>metaTags</code></td>
+<td>object</td>
+<td>Meta tags</td>
+</tr>
+<tr>
+<td><code>parseTime</code></td>
+<td>number</td>
+<td>Time taken to parse the page in milliseconds</td>
+</tr>
+<tr>
+<td><code>published</code></td>
+<td>string</td>
+<td>Publication date of the article</td>
+</tr>
+<tr>
+<td><code>site</code></td>
+<td>string</td>
+<td>Name of the website</td>
+</tr>
+<tr>
+<td><code>schemaOrgData</code></td>
+<td>object</td>
+<td>Raw schema.org data extracted from the page</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>Title of the article</td>
+</tr>
+<tr>
+<td><code>wordCount</code></td>
+<td>number</td>
+<td>Total number of words in the extracted content</td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+<td>object</td>
+<td>Debug info including content selector and removals (when <code>debug: true</code>)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Bundles</h2><a id="user-content-bundles" class="anchor" aria-label="Permalink: Bundles" href="#bundles"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Defuddle is available in three different bundles:</p>
+<ol dir="auto">
+<li>Core bundle (<code>defuddle</code>): The main bundle for browser usage. No dependencies.</li>
+<li>Full bundle (<code>defuddle/full</code>): Includes additional features for math equation parsing and Markdown conversion.</li>
+<li>Node.js bundle (<code>defuddle/node</code>): For Node.js environments. Accepts any DOM <code>Document</code> (e.g. from linkedom, JSDOM, or happy-dom). Includes full capabilities for math and Markdown conversion.</li>
+</ol>
+<p dir="auto">The core bundle is recommended for most use cases. It still handles math content, but doesn't include fallbacks for converting between MathML and LaTeX formats. The full bundle adds the ability to create reliable <code>&lt;math&gt;</code> elements using <code>mathml-to-latex</code> and <code>temml</code> libraries.</p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Options</h2><a id="user-content-options" class="anchor" aria-label="Permalink: Options" href="#options"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>debug</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Enable debug logging and return debug info in the response</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>string</td>
+<td></td>
+<td>URL of the page being parsed</td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Convert <code>content</code> to Markdown</td>
+</tr>
+<tr>
+<td><code>separateMarkdown</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Keep <code>content</code> as HTML and return <code>contentMarkdown</code> as Markdown</td>
+</tr>
+<tr>
+<td><code>removeExactSelectors</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Remove elements matching exact selectors like ads, social buttons, etc.</td>
+</tr>
+<tr>
+<td><code>removePartialSelectors</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Remove elements matching partial selectors like ads, social buttons, etc.</td>
+</tr>
+<tr>
+<td><code>removeHiddenElements</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Remove elements hidden via CSS (display:none, visibility:hidden, etc.)</td>
+</tr>
+<tr>
+<td><code>removeLowScoring</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Remove non-content blocks by scoring (navigation, link lists, etc.)</td>
+</tr>
+<tr>
+<td><code>removeSmallImages</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Remove small images (icons, tracking pixels, etc.)</td>
+</tr>
+<tr>
+<td><code>removeImages</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Remove images.</td>
+</tr>
+<tr>
+<td><code>standardize</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Standardize HTML (footnotes, headings, code blocks, etc.)</td>
+</tr>
+<tr>
+<td><code>contentSelector</code></td>
+<td>string</td>
+<td></td>
+<td>CSS selector to use as the main content element, bypassing auto-detection</td>
+</tr>
+<tr>
+<td><code>useAsync</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Allow async extractors to fetch from third-party APIs when no local content is available.</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string</td>
+<td></td>
+<td>Preferred language (BCP 47 tag, e.g. <code>en</code>, <code>fr</code>). Sets <code>Accept-Language</code> header and selects transcript language.</td>
+</tr>
+<tr>
+<td><code>includeReplies</code></td>
+<td>boolean | 'extractors'</td>
+<td>'extractors'</td>
+<td>Include replies: <code>'extractors'</code> for site-specific extractors only, <code>true</code> for all, <code>false</code> for none.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">HTML standardization</h2><a id="user-content-html-standardization" class="anchor" aria-label="Permalink: HTML standardization" href="#html-standardization"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Defuddle attempts to standardize HTML elements to provide a consistent input for subsequent manipulation such as conversion to Markdown.</p>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Headings</h3><a id="user-content-headings" class="anchor" aria-label="Permalink: Headings" href="#headings"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>The first H1 or H2 heading is removed if it matches the title.</li>
+<li>H1s are converted to H2s.</li>
+<li>Anchor links in H1 to H6 elements are removed and become plain headings.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Code blocks</h3><a id="user-content-code-blocks" class="anchor" aria-label="Permalink: Code blocks" href="#code-blocks"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Code block are standardized. If present, line numbers and syntax highlighting are removed, but the language is retained and added as a data attribute and class.</p>
+<div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&lt;pre&gt;
+  &lt;code data-lang=&quot;js&quot; class=&quot;language-js&quot;&gt;
+    // code
+  &lt;/code&gt;
+&lt;/pre&gt;"><pre><span class="pl-kos">&lt;</span><span class="pl-ent">pre</span><span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">code</span> <span class="pl-c1">data-lang</span>="<span class="pl-s">js</span>" <span class="pl-c1">class</span>="<span class="pl-s">language-js</span>"<span class="pl-kos">&gt;</span>
+    // code
+  <span class="pl-kos">&lt;/</span><span class="pl-ent">code</span><span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;/</span><span class="pl-ent">pre</span><span class="pl-kos">&gt;</span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Footnotes</h3><a id="user-content-footnotes" class="anchor" aria-label="Permalink: Footnotes" href="#footnotes"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Inline references and footnotes are converted to a standard format:</p>
+<div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="Inline reference&lt;sup id=&quot;fnref:1&quot;&gt;&lt;a href=&quot;#fn:1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;.
+
+&lt;div id=&quot;footnotes&quot;&gt;
+  &lt;ol&gt;
+    &lt;li class=&quot;footnote&quot; id=&quot;fn:1&quot;&gt;
+      &lt;p&gt;
+        Footnote content.&amp;nbsp;&lt;a href=&quot;#fnref:1&quot; class=&quot;footnote-backref&quot;&gt;↩&lt;/a&gt;
+      &lt;/p&gt;
+    &lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/div&gt;"><pre>Inline reference<span class="pl-kos">&lt;</span><span class="pl-ent">sup</span> <span class="pl-c1">id</span>="<span class="pl-s">fnref:1</span>"<span class="pl-kos">&gt;</span><span class="pl-kos">&lt;</span><span class="pl-ent">a</span> <span class="pl-c1">href</span>="<span class="pl-s">#fn:1</span>"<span class="pl-kos">&gt;</span>1<span class="pl-kos">&lt;/</span><span class="pl-ent">a</span><span class="pl-kos">&gt;</span><span class="pl-kos">&lt;/</span><span class="pl-ent">sup</span><span class="pl-kos">&gt;</span>.
+
+<span class="pl-kos">&lt;</span><span class="pl-ent">div</span> <span class="pl-c1">id</span>="<span class="pl-s">footnotes</span>"<span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">ol</span><span class="pl-kos">&gt;</span>
+    <span class="pl-kos">&lt;</span><span class="pl-ent">li</span> <span class="pl-c1">class</span>="<span class="pl-s">footnote</span>" <span class="pl-c1">id</span>="<span class="pl-s">fn:1</span>"<span class="pl-kos">&gt;</span>
+      <span class="pl-kos">&lt;</span><span class="pl-ent">p</span><span class="pl-kos">&gt;</span>
+        Footnote content.&amp;nbsp;<span class="pl-kos">&lt;</span><span class="pl-ent">a</span> <span class="pl-c1">href</span>="<span class="pl-s">#fnref:1</span>" <span class="pl-c1">class</span>="<span class="pl-s">footnote-backref</span>"<span class="pl-kos">&gt;</span>↩<span class="pl-kos">&lt;/</span><span class="pl-ent">a</span><span class="pl-kos">&gt;</span>
+      <span class="pl-kos">&lt;/</span><span class="pl-ent">p</span><span class="pl-kos">&gt;</span>
+    <span class="pl-kos">&lt;/</span><span class="pl-ent">li</span><span class="pl-kos">&gt;</span>
+    <span class="pl-kos">&lt;/</span><span class="pl-ent">ol</span><span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;/</span><span class="pl-ent">div</span><span class="pl-kos">&gt;</span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Math</h3><a id="user-content-math" class="anchor" aria-label="Permalink: Math" href="#math"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Math elements, including MathJax and KaTeX, are converted to standard MathML:</p>
+<div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;inline&quot; data-latex=&quot;a \neq 0&quot;&gt;
+  &lt;mi&gt;a&lt;/mi&gt;
+  &lt;mo&gt;≠&lt;/mo&gt;
+  &lt;mn&gt;0&lt;/mn&gt;
+&lt;/math&gt;"><pre><span class="pl-kos">&lt;</span><span class="pl-ent">math</span> <span class="pl-c1">xmlns</span>="<span class="pl-s">http://www.w3.org/1998/Math/MathML</span>" <span class="pl-c1">display</span>="<span class="pl-s">inline</span>" <span class="pl-c1">data-latex</span>="<span class="pl-s">a \neq 0</span>"<span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">mi</span><span class="pl-kos">&gt;</span>a<span class="pl-kos">&lt;/</span><span class="pl-ent">mi</span><span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">mo</span><span class="pl-kos">&gt;</span>≠<span class="pl-kos">&lt;/</span><span class="pl-ent">mo</span><span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">mn</span><span class="pl-kos">&gt;</span>0<span class="pl-kos">&lt;/</span><span class="pl-ent">mn</span><span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;/</span><span class="pl-ent">math</span><span class="pl-kos">&gt;</span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Callouts</h3><a id="user-content-callouts" class="anchor" aria-label="Permalink: Callouts" href="#callouts"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Callout and alert elements from various sources are standardized to blockquotes with a <code>data-callout</code> attribute. When converting to Markdown, these become <a href="https://help.obsidian.md/Editing+and+formatting/Callouts" rel="nofollow">Obsidian-style callouts</a>.</p>
+<p dir="auto">Supported sources:</p>
+<ul dir="auto">
+<li>GitHub markdown alerts (<code>div.markdown-alert</code>)</li>
+<li>Obsidian callouts (<code>div.callout[data-callout]</code>)</li>
+<li>Callout asides (<code>aside.callout-*</code>)</li>
+<li>Bootstrap alerts (<code>div.alert.alert-*</code>)</li>
+</ul>
+<p dir="auto">The standardized HTML follows the <a href="https://help.obsidian.md/Editing+and+formatting/Callouts" rel="nofollow">Obsidian Publish</a> format:</p>
+<div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&lt;div data-callout=&quot;info&quot; class=&quot;callout&quot;&gt;
+  &lt;div class=&quot;callout-title&quot;&gt;
+    &lt;div class=&quot;callout-title-inner&quot;&gt;Info&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;callout-content&quot;&gt;
+    &lt;p&gt;This is an informational callout.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;"><pre><span class="pl-kos">&lt;</span><span class="pl-ent">div</span> <span class="pl-c1">data-callout</span>="<span class="pl-s">info</span>" <span class="pl-c1">class</span>="<span class="pl-s">callout</span>"<span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">div</span> <span class="pl-c1">class</span>="<span class="pl-s">callout-title</span>"<span class="pl-kos">&gt;</span>
+    <span class="pl-kos">&lt;</span><span class="pl-ent">div</span> <span class="pl-c1">class</span>="<span class="pl-s">callout-title-inner</span>"<span class="pl-kos">&gt;</span>Info<span class="pl-kos">&lt;/</span><span class="pl-ent">div</span><span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;/</span><span class="pl-ent">div</span><span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;</span><span class="pl-ent">div</span> <span class="pl-c1">class</span>="<span class="pl-s">callout-content</span>"<span class="pl-kos">&gt;</span>
+    <span class="pl-kos">&lt;</span><span class="pl-ent">p</span><span class="pl-kos">&gt;</span>This is an informational callout.<span class="pl-kos">&lt;/</span><span class="pl-ent">p</span><span class="pl-kos">&gt;</span>
+  <span class="pl-kos">&lt;/</span><span class="pl-ent">div</span><span class="pl-kos">&gt;</span>
+<span class="pl-kos">&lt;/</span><span class="pl-ent">div</span><span class="pl-kos">&gt;</span></pre></div>
+<p dir="auto">In Markdown:</p>
+<div class="highlight highlight-text-md notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&gt; [!info] Info
+&gt; This is an informational callout."><pre><span class="pl-ent"><span class="pl-ent">&gt; </span><span class="pl-s">[</span>!info<span class="pl-s">]</span> Info</span>
+<span class="pl-ent"><span class="pl-ent">&gt; </span>This is an informational callout.</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Development</h2><a id="user-content-development" class="anchor" aria-label="Permalink: Development" href="#development"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Build</h3><a id="user-content-build" class="anchor" aria-label="Permalink: Build" href="#build"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">To build the package, you'll need Node.js and npm installed. Then run:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# Install dependencies
+npm install
+
+# Clean and build
+npm run build"><pre><span class="pl-c"><span class="pl-c">#</span> Install dependencies</span>
+npm install
+
+<span class="pl-c"><span class="pl-c">#</span> Clean and build</span>
+npm run build</pre></div>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Third-party services</h2><a id="user-content-third-party-services" class="anchor" aria-label="Permalink: Third-party services" href="#third-party-services"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">When using <code>parseAsync()</code>, if no content can be extracted from the local HTML, Defuddle may fetch content from third-party APIs as a fallback. This only happens when the page HTML contains no usable content (e.g. client-side rendered SPAs). You can disable this by setting <code>useAsync: false</code> in options.</p>
+<ul dir="auto">
+<li><a href="https://github.com/FixTweet/FxTwitter">FxTwitter API</a> — Used to extract X (Twitter) article content, which is not available in server-rendered HTML.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">Debugging</h2><a id="user-content-debugging" class="anchor" aria-label="Permalink: Debugging" href="#debugging"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Debug mode</h3><a id="user-content-debug-mode" class="anchor" aria-label="Permalink: Debug mode" href="#debug-mode"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You can enable debug mode by passing an options object when creating a new Defuddle instance:</p>
+<div class="highlight highlight-source-ts notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="const result = new Defuddle(document, { debug: true }).parse();
+
+// Access debug info
+console.log(result.debug.contentSelector); // CSS selector path of chosen main content element
+console.log(result.debug.removals);        // Array of removed elements with reasons"><pre><span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">,</span> <span class="pl-kos">{</span> <span class="pl-c1">debug</span>: <span class="pl-c1">true</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// Access debug info</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">debug</span><span class="pl-kos">.</span><span class="pl-c1">contentSelector</span><span class="pl-kos">)</span><span class="pl-kos">;</span> <span class="pl-c">// CSS selector path of chosen main content element</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">result</span><span class="pl-kos">.</span><span class="pl-c1">debug</span><span class="pl-kos">.</span><span class="pl-c1">removals</span><span class="pl-kos">)</span><span class="pl-kos">;</span>        <span class="pl-c">// Array of removed elements with reasons</span></pre></div>
+<p dir="auto">When debug mode is enabled:</p>
+<ul dir="auto">
+<li>Returns a <code>debug</code> field in the response with detailed information about content extraction</li>
+<li>More verbose console logging about the parsing process</li>
+<li>Preserves HTML class and id attributes that are normally stripped</li>
+<li>Retains all data-* attributes</li>
+<li>Skips div flattening to preserve document structure</li>
+</ul>
+<p dir="auto">The <code>debug</code> field contains:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contentSelector</code></td>
+<td>string</td>
+<td>CSS selector path of the chosen main content element</td>
+</tr>
+<tr>
+<td><code>removals</code></td>
+<td>array</td>
+<td>List of elements removed during processing</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Each removal entry contains:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step</code></td>
+<td>string</td>
+<td>Pipeline step that removed the element (e.g. <code>removeLowScoring</code>, <code>removeBySelector</code>, <code>removeHiddenElements</code>)</td>
+</tr>
+<tr>
+<td><code>selector</code></td>
+<td>string</td>
+<td>CSS selector or pattern that matched (for selector-based removal)</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td>Why the element was removed (e.g. <code>score: -20</code>, <code>display:none</code>)</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>string</td>
+<td>First 200 characters of the removed element's text content</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Pipeline toggles</h3><a id="user-content-pipeline-toggles" class="anchor" aria-label="Permalink: Pipeline toggles" href="#pipeline-toggles"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You can disable individual pipeline steps to diagnose content extraction issues:</p>
+<div class="highlight highlight-source-ts notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="// Skip content scoring to see if it's removing content incorrectly
+const result = new Defuddle(document, { removeLowScoring: false }).parse();
+
+// Skip hidden element removal (useful for CSS sidenote layouts)
+const result = new Defuddle(document, { removeHiddenElements: false }).parse();
+
+// Skip small image removal
+const result = new Defuddle(document, { removeSmallImages: false }).parse();"><pre><span class="pl-c">// Skip content scoring to see if it's removing content incorrectly</span>
+<span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">,</span> <span class="pl-kos">{</span> <span class="pl-c1">removeLowScoring</span>: <span class="pl-c1">false</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// Skip hidden element removal (useful for CSS sidenote layouts)</span>
+<span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">,</span> <span class="pl-kos">{</span> <span class="pl-c1">removeHiddenElements</span>: <span class="pl-c1">false</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// Skip small image removal</span>
+<span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">,</span> <span class="pl-kos">{</span> <span class="pl-c1">removeSmallImages</span>: <span class="pl-c1">false</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">Content selector</h3><a id="user-content-content-selector" class="anchor" aria-label="Permalink: Content selector" href="#content-selector"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Use <code>contentSelector</code> to bypass Defuddle's auto-detection and specify the main content element directly:</p>
+<div class="highlight highlight-source-ts notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="const result = new Defuddle(document, {
+  contentSelector: 'article.post-content'
+}).parse();"><pre><span class="pl-k">const</span> <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Defuddle</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">,</span> <span class="pl-kos">{</span>
+  <span class="pl-c1">contentSelector</span>: <span class="pl-s">'article.post-content'</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">parse</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p dir="auto">If the selector doesn't match any element, Defuddle falls back to auto-detection.</p>
+</article>
+</article>
+</body>
+</html>

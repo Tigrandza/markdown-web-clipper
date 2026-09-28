@@ -129,10 +129,14 @@ describe('saveToVault — permission gate', () => {
       imageBlobs: new Map(),
       imageFilenames: new Map(),
     });
-    expect(res).toEqual({
-      ok: false,
-      error: { message: 'Vault permission needs re-grant', code: 'NEEDS_REPROMPT' },
-    });
+    // The CODE is the contract every caller branches on; the message is UX
+    // copy the guided banner renders verbatim, so it is asserted for INTENT
+    // (it must name an action — LIVE-17) rather than pinned word-for-word.
+    expect(res.ok).toBe(false);
+    expect((res as { error: { code?: string } }).error.code).toBe('NEEDS_REPROMPT');
+    const msg = (res as { error: { message: string } }).error.message;
+    expect(msg).toMatch(/re-grant/i);
+    expect(msg).toMatch(/vault button|open clipper/i);
     // canRequest:false discipline: requestPermission MUST NOT be called from
     // this offscreen-side helper.
     expect(dir.requestPermission).not.toHaveBeenCalled();

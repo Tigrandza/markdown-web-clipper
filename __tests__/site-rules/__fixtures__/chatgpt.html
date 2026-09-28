@@ -5,17 +5,33 @@
   <title>How to make sourdough — ChatGPT</title>
 </head>
 <body>
+  <!--
+    Plan 07-03 fidelity fix: each turn is wrapped in
+    <article data-testid="conversation-turn-N">, and message bodies use the
+    real chatgpt.com content classes (.whitespace-pre-wrap for user turns,
+    .markdown for assistant turns).
+
+    WHY: Defuddle's ChatGPTExtractor keys entirely off
+    `[data-testid^="conversation-turn-"]` (extractors/chatgpt.js) — its
+    `canExtract()` returns false without those wrappers. The pre-07-03 fixture
+    had only `data-message-author-role` divs, so the extractor never ran and
+    this fixture silently exercised the GENERIC article extractor instead. Its
+    snapshot therefore carried no speaker attribution at all, which cannot
+    satisfy D-43 ("correct speaker labels") for chatgpt.com.
+  -->
   <main>
-    <article>
+    <article data-testid="conversation-turn-1">
       <div data-message-author-role="user">
         <h6 class="sr-only">You said:</h6>
-        <div class="prose">
+        <div class="whitespace-pre-wrap">
           <p>How do I make sourdough bread?</p>
         </div>
       </div>
+    </article>
+    <article data-testid="conversation-turn-2">
       <div data-message-author-role="assistant">
         <h6 class="sr-only">ChatGPT said:</h6>
-        <div class="prose">
+        <div class="markdown">
           <p>To make sourdough, you'll need:</p>
           <ul>
             <li>Active sourdough starter</li>
@@ -31,15 +47,19 @@
           <p>Mix, fold, ferment, shape, and bake.</p>
         </div>
       </div>
+    </article>
+    <article data-testid="conversation-turn-3">
       <div data-message-author-role="user">
         <h6 class="sr-only">You said:</h6>
-        <div class="prose">
+        <div class="whitespace-pre-wrap">
           <p>How long does it ferment?</p>
         </div>
       </div>
+    </article>
+    <article data-testid="conversation-turn-4">
       <div data-message-author-role="assistant">
         <h6 class="sr-only">ChatGPT said:</h6>
-        <div class="prose">
+        <div class="markdown">
           <p>Typically 4-6 hours at room temperature, depending on starter activity.</p>
         </div>
       </div>

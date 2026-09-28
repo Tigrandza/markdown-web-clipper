@@ -7,14 +7,17 @@
 <body>
   <article>
     <h1>GitHub-flavored rendered code block</h1>
-    <p>GitHub renders fenced code blocks from README.md into a structure that
-    wraps a <code>&lt;pre&gt;</code> with <code>class="notranslate"</code> and
-    a <code>&lt;code&gt;</code> inside that. The language is preserved as a
-    <code>language-*</code> class. There is typically a "Copy" button that
-    must NOT leak into the converted Markdown.</p>
+    <p>GitHub renders fenced code blocks from README.md into a
+    <code>div.highlight</code> wrapper whose <code>highlight-source-*</code> /
+    <code>highlight-text-*</code> class is the ONLY place the language
+    survives: the <code>&lt;pre&gt;</code> inside has no
+    <code>&lt;code&gt;</code> child and no <code>language-*</code> class
+    (verified against the live kepano/defuddle README, 2026-09-15). Some
+    blocks use <code>&lt;pre lang="…"&gt;</code> instead. There is typically
+    a "Copy" button that must NOT leak into the converted Markdown.</p>
 
-    <div class="highlight highlight-source-typescript notranslate position-relative overflow-auto" dir="auto">
-      <pre class="notranslate"><code class="language-typescript"><span class="pl-k">interface</span> <span class="pl-en">User</span> {
+    <div class="highlight highlight-source-ts notranslate position-relative overflow-auto" dir="auto">
+      <pre><span class="pl-k">interface</span> <span class="pl-en">User</span> {
   <span class="pl-c1">id</span>: <span class="pl-en">string</span>;
   <span class="pl-c1">name</span>: <span class="pl-en">string</span>;
 }
@@ -22,11 +25,21 @@
 <span class="pl-k">export</span> <span class="pl-k">function</span> <span class="pl-en">greet</span>(user: <span class="pl-en">User</span>): <span class="pl-en">string</span> {
   <span class="pl-k">return</span> <span class="pl-s">`Hello, <span class="pl-s1"><span class="pl-kos">${</span>user.name<span class="pl-kos">}</span></span>!`</span>;
 }
-</code></pre>
+</pre>
       <button class="ClipboardButton" aria-label="Copy">Copy</button>
     </div>
 
-    <p>Expected fenced output: <code>```typescript</code>; the Copy button text MUST be excluded.</p>
+    <p>Expected fenced output: <code>```ts</code>; the Copy button text MUST be excluded.</p>
+
+    <div class="highlight highlight-text-html-basic notranslate position-relative overflow-auto" dir="auto">
+      <pre><span class="pl-kos">&lt;</span><span class="pl-ent">p</span><span class="pl-kos">&gt;</span>hi<span class="pl-kos">&lt;/</span><span class="pl-ent">p</span><span class="pl-kos">&gt;</span></pre>
+    </div>
+
+    <p>Expected fenced output: <code>```html</code> (the <code>text-html-basic</code> scope is aliased).</p>
+
+    <pre lang="shell"><code>npm install defuddle</code></pre>
+
+    <p>Expected fenced output: <code>```shell</code> from the <code>lang</code> attribute.</p>
   </article>
 </body>
 </html>

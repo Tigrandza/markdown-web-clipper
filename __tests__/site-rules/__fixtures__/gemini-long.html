@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gemini</title>
+</head>
+<body>
+  <!--
+    ===================================================================
+    PROVENANCE — READ BEFORE TRUSTING THIS FILE AS EVIDENCE (plan 07-03)
+    ===================================================================
+    This is a STRUCTURE-FAITHFUL SYNTHETIC long conversation. It is NOT a
+    capture of a real gemini.google.com URL, and no source share-URL exists
+    for it.
+
+    What IS faithful (and is what the regression corpus actually tests):
+      - the custom-element contract Defuddle's GeminiExtractor keys off:
+        paired user-query / model-response custom elements inside
+        `div.conversation-container`, with prose under
+        `.model-response-text > .markdown` and the query under `.query-text`.
+
+      NOTE: this comment deliberately names those custom elements WITHOUT
+      angle brackets. Literal tag syntax inside an HTML comment still gets
+      parsed into a real element by the HTML parser, which would inflate the
+      fixture's turn count and silently corrupt the rubric's turn assertions.
+      - `h1.conversation-title`, which the `builtin:gemini` site rule's
+        contentSelector promotes into extracted scope. The page <title> is the
+        literal "Gemini" exactly as the real app renders it — that is what
+        makes the G2 title-extraction gate meaningful (a fixture with a
+        descriptive <title> would mask the bug).
+      - the KaTeX render shape for math, matching
+        __tests__/fixtures/katex.html.
+    Derived from the proven shape in `gemini.html` (same directory), extended
+    to long-conversation length with a language-tagged fenced code block, a
+    GFM table, and inline + block math.
+
+    What is NOT faithful: the prose, and the Angular runtime attributes
+    (_ngcontent-*, jslog, etc.) a real capture would carry. This file must NOT
+    be presented as a real-world capture.
+
+    CONSEQUENCE FOR PLAN 07-07 (weekly live canary, D-48): there is no
+    share-URL here to reuse. 07-07 must source its own live, publicly
+    reachable conversation URL per site. Gemini is the known schedule risk
+    (D-43 planner note) precisely because its DOM churns.
+  -->
+  <main>
+    <div class="conversation-container">
+      <h1 class="conversation-title">Understanding Big-O notation</h1>
+      <user-query>
+        <div class="query-text">
+          <p>Can you explain Big-O notation?</p>
+        </div>
+      </user-query>
+      <model-response>
+        <div class="model-response-text"><div class="markdown">
+          <p>Big-O describes how an algorithm's cost grows as the input grows.
+          It deliberately ignores constants and lower-order terms, because those
+          stop mattering as <em>n</em> gets large.</p>
+          <p>Formally, we write
+          <span class="katex">
+            <span class="katex-mathml">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <semantics>
+                  <mrow>
+                    <mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo>
+                    <mo>=</mo><mi>O</mi><mo>(</mo><mi>g</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>)</mo>
+                  </mrow>
+                  <annotation encoding="application/x-tex">f(n) = O(g(n))</annotation>
+                </semantics>
+              </math>
+            </span>
+            <span class="katex-html" aria-hidden="true">f(n) = O(g(n))</span>
+          </span>
+          when there are constants
+          <em>c</em> and <em>n₀</em> such that:</p>
+          <span class="katex-display">
+            <span class="katex">
+              <span class="katex-mathml">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                  <semantics>
+                    <mrow>
+                      <mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo>
+                      <mo>≤</mo><mi>c</mi><mo>·</mo><mi>g</mi><mo>(</mo><mi>n</mi><mo>)</mo>
+                    </mrow>
+                    <annotation encoding="application/x-tex">f(n) \leq c \cdot g(n)</annotation>
+                  </semantics>
+                </math>
+              </span>
+            </span>
+          </span>
+          <p>for every <em>n</em> at or above <em>n₀</em>.</p>
+        </div></div>
+      </model-response>
+    </div>
+
+    <div class="conversation-container">
+      <user-query>
+        <div class="query-text">
+          <p>What are the common complexity classes?</p>
+        </div>
+      </user-query>
+      <model-response>
+        <div class="model-response-text"><div class="markdown">
+          <p>These are the ones you will meet most often, from cheapest to most
+          expensive:</p>
+          <table>
+            <thead>
+              <tr><th>Notation</th><th>Name</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>O(1)</td><td>Constant</td><td>Hash table lookup</td></tr>
+              <tr><td>O(log n)</td><td>Logarithmic</td><td>Binary search</td></tr>
+              <tr><td>O(n)</td><td>Linear</td><td>Scanning a list</td></tr>
+              <tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge sort</td></tr>
+              <tr><td>O(n²)</td><td>Quadratic</td><td>Nested loops</td></tr>
+              <tr><td>O(2ⁿ)</td><td>Exponential</td><td>Naive subset search</td></tr>
+            </tbody>
+          </table>
+          <p>The jump from linearithmic to quadratic is where most real
+          performance problems live.</p>
+        </div></div>
+      </model-response>
+    </div>
+
+    <div class="conversation-container">
+      <user-query>
+        <div class="query-text">
+          <p>Show me an example of an accidental quadratic.</p>
+        </div>
+      </user-query>
+      <model-response>
+        <div class="model-response-text"><div class="markdown">
+          <p>This one is common, because the quadratic part is hidden inside a
+          method call:</p>
+          <pre><code class="language-javascript">// O(n * m) - `includes` rescans `blocked` on every iteration.
+function removeBlocked(users, blocked) {
+  return users.filter((user) => !blocked.includes(user.id));
+}
+
+// O(n + m) - hash the lookup side once.
+function removeBlockedFast(users, blocked) {
+  const denied = new Set(blocked);
+  return users.filter((user) => !denied.has(user.id));
+}</code></pre>
+          <p>Both read the same, but the first degrades sharply once both lists
+          grow.</p>
+        </div></div>
+      </model-response>
+    </div>
+
+    <div class="conversation-container">
+      <user-query>
+        <div class="query-text">
+          <p>Does Big-O tell me which algorithm is actually faster?</p>
+        </div>
+      </user-query>
+      <model-response>
+        <div class="model-response-text"><div class="markdown">
+          <p>Not on its own. Big-O describes growth, not wall-clock time, and it
+          hides the constant factor.</p>
+          <ul>
+            <li>For small inputs, an O(n²) algorithm with a tiny constant often
+            beats an O(n log n) one — this is why sorting libraries switch to
+            insertion sort under a size threshold.</li>
+            <li>Memory locality is invisible to Big-O, yet frequently dominates
+            on modern hardware.</li>
+            <li>Worst case and average case can differ sharply; quicksort is
+            O(n²) worst case but is usually the fastest choice.</li>
+          </ul>
+          <p>Use Big-O to rule out approaches that cannot scale, then measure to
+          choose among the survivors.</p>
+        </div></div>
+      </model-response>
+    </div>
+  </main>
+</body>
+</html>

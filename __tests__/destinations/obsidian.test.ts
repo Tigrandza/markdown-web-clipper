@@ -125,4 +125,38 @@ describe('buildObsidianDispatch', () => {
     });
     expect(r.uri).toContain('Clippings%2FSub%2FMy%20Article');
   });
+
+  // Regression: obsidian-opens-nothing-shown (2026-06-20).
+  // The short-clip path passed the RAW page title as `file=`. Titles with
+  // OS/Obsidian-illegal filename chars (: | * ? " < >) yield a syntactically
+  // valid URI that decodes to an ILLEGAL note name → Obsidian focuses but
+  // silently creates nothing. The builder MUST sanitize the leaf filename.
+  it('short content → sanitizes illegal filename chars in `file` (colon/pipe)', () => {
+    const r = buildObsidianDispatch({
+      content: '# Hi',
+      file: 'Foo: Bar | Site Name',
+      fsaConfigured: false,
+    });
+    const u = new URL(r.uri);
+    const decodedFile = u.searchParams.get('file');
+    // No raw OS/Obsidian-illegal filename chars survive into the note name.
+    expect(decodedFile).not.toMatch(/[/\\:*?"<>|]/);
+    // Title text is preserved (chars replaced, not dropped).
+    expect(decodedFile).toContain('Foo');
+    expect(decodedFile).toContain('Bar');
+    expect(decodedFile).toContain('Site Name');
+  });
+
+  it('short content → preserves intentional subfolder slashes while sanitizing leaf', () => {
+    const r = buildObsidianDispatch({
+      content: '# Hi',
+      file: 'Clippings/Foo: Bar',
+      fsaConfigured: false,
+    });
+    const u = new URL(r.uri);
+    const decodedFile = u.searchParams.get('file');
+    // Subfolder separators stay; the colon in the leaf is sanitized away.
+    expect(decodedFile).toMatch(/^Clippings\/Foo/);
+    expect(decodedFile).not.toContain(':');
+  });
 });

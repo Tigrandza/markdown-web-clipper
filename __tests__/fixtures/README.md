@@ -34,7 +34,7 @@ If a fixture is later replaced with a real-world capture, update the
 | github-code-shiki.html | CONV-01 | hand-crafted | Shiki `data-lang="*"` attribute on `<pre>` (no language-* class) |
 | github-code-rouge.html | CONV-01 | hand-crafted | Rouge `language-* highlighter-rouge` class on wrapper div |
 | github-code-pygments.html | CONV-01 | hand-crafted | Pygments `data-language="*"` attribute on wrapper div |
-| github-code-github.html | CONV-01 | hand-crafted | GitHub README rendered code (Copy button must be excluded) |
+| github-code-github.html | CONV-01 | hand-crafted (shape verified against live kepano/defuddle README, 2026-09-15) | GitHub README rendered code: language only on the `div.highlight.highlight-source-*` / `highlight-text-*` wrapper (no `<code>`), plus `<pre lang>`; Copy button must be excluded |
 | github-code-codemirror.html | CONV-01 | hand-crafted | CodeMirror 6 `cm-line` divs (no `<pre>`); language via `data-language` on `cm-editor` |
 | github-code-plain.html | CONV-01 | hand-crafted | Plain `<pre><code>` no language indicator (bare-fence fallback) |
 | gfm-tables-pipes-in-cells.html | CONV-03 | hand-crafted | Cells contain literal `|`; must escape as `\|` |

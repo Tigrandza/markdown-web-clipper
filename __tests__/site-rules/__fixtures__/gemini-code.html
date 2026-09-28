@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Deliberately useless <title>, same as the other two Gemini fixtures: it
+       proves the h1.conversation-title pre-pass really ran. -->
+  <title>Gemini</title>
+</head>
+<!--
+  gemini-code.html — gemini.google.com APP page (the logged-in shape), carrying
+  Gemini's REAL code-block markup.
+
+  WHY THIS FIXTURE EXISTS (debug session gemini-code-lang-lost, 2026-09-05):
+  Gemini puts the code language in a HEADER LABEL, never in a class or attribute
+  on <code>. `restoreGeminiCodeLanguages` (src/lib/pipeline/dom-fixups.ts) copies
+  that label onto the <code> as `data-language` so `code-rule.ts` can emit
+  ```python. Until this fixture existed, that markup appeared ONLY in
+  `gemini-share.html` — the SHARE shape — so nothing covered
+  "app shape + real code-block", which is what a logged-in user actually clips.
+  On an app page `runDefuddle` was skipping the shim pass entirely and every
+  fence came out bare.
+
+  PROVENANCE, exactly:
+  - The <code-block> wrapper and the Python body are VERBATIM from
+    `gemini-share.html`, itself a real logged-out capture of
+    https://gemini.google.com/share/9744fd6c6a40 taken 2026-08-22 by the D-48
+    live canary. Angular attributes, <!----> comment anchors, gem-icon-button
+    chrome and hljs-* spans are all as Gemini served them.
+  - The second (Bash) block reuses that same verbatim wrapper with a different
+    label and body, so the fixture proves the shim tags EVERY block, not just
+    the first one.
+  - The conversation frame around them (div.conversation-container / user-query
+    / model-response / .model-response-text > .markdown) is the app shape
+    modelled by `gemini.html`, which is what Defuddle's GeminiExtractor reads.
+-->
+<body>
+  <main>
+    <div class="conversation-container">
+      <h1 class="conversation-title">Moving average in Python</h1>
+      <user-query>
+        <div class="query-text">
+          <p>Write a moving-average function in Python.</p>
+        </div>
+      </user-query>
+      <model-response>
+        <div class="model-response-text"><div class="markdown">
+          <p>Here is a simple implementation:</p>
+          <code-block class="enable-luminous-code-block" style=""><!----><!----><div class="code-block" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahcKEwjk_IDF9bOWAxUAAAAAHQAAAAAQFg" style="display: block;"><!----><div class="formatted-code-block-internal-container"><div class="animated-opacity"><div class="code-block-decoration header-formatted gds-emphasized-body-m" style=""><span>Python</span><div class="buttons"><gem-icon-button tabindex="-1" type="onSurface" size="small" fonticonname="arrow_circle_down" theme="lm" arialabel="Download code" gemtooltip="Download code" class="download-button gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled" aria-describedby="cdk-describedby-message-ng-1-9" cdk-describedby-host="ng-1"><!----><!----><button maticonbutton="" matbadgeposition="after" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Download code"><span></span><gem-icon><mat-icon role="img" class="notranslate lm-icon-l lumi-symbols" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down"></mat-icon><!----><!----><!----></gem-icon><!----><span></span><span></span></button><!----><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button tabindex="-1" type="onSurface" size="small" fonticonname="copy" theme="lm" arialabel="Copy code" gemtooltip="Copy code" data-test-id="gem-copy-button" class="copy-button gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled" aria-describedby="cdk-describedby-message-ng-1-10" cdk-describedby-host="ng-1"><!----><!----><button maticonbutton="" matbadgeposition="after" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copy code"><span></span><gem-icon><mat-icon role="img" class="notranslate lm-icon-l lumi-symbols" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy"></mat-icon><!----><!----><!----></gem-icon><!----><span></span><span></span></button><!----><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre><code role="text" data-test-id="code-content" class="code-container formatted"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">moving_average</span>(<span class="hljs-params">data, window_size</span>):</span>
+    <span class="hljs-string">"""Computes the simple moving average for a given list of numbers."""</span>
+    <span class="hljs-keyword">if</span> window_size &lt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> window_size &gt; <span class="hljs-built_in">len</span>(data):
+        <span class="hljs-keyword">return</span> []
+    <span class="hljs-keyword">return</span> [
+        <span class="hljs-built_in">sum</span>(data[i : i + window_size]) / window_size
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(data) - window_size + <span class="hljs-number">1</span>)
+    ]
+</code></pre><!----></div></div></div><!----><!----><!----></code-block>
+          <p>It returns one averaged value per full window.</p>
+        </div></div>
+      </model-response>
+    </div>
+    <div class="conversation-container">
+      <user-query>
+        <div class="query-text">
+          <p>How do I run it?</p>
+        </div>
+      </user-query>
+      <model-response>
+        <div class="model-response-text"><div class="markdown">
+          <p>From a shell:</p>
+          <code-block class="enable-luminous-code-block" style=""><!----><!----><div class="code-block" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahcKEwjk_IDF9bOWAxUAAAAAHQAAAAAQFg" style="display: block;"><!----><div class="formatted-code-block-internal-container"><div class="animated-opacity"><div class="code-block-decoration header-formatted gds-emphasized-body-m" style=""><span>Bash</span><div class="buttons"><gem-icon-button tabindex="-1" type="onSurface" size="small" fonticonname="arrow_circle_down" theme="lm" arialabel="Download code" gemtooltip="Download code" class="download-button gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled" aria-describedby="cdk-describedby-message-ng-1-9" cdk-describedby-host="ng-1"><!----><!----><button maticonbutton="" matbadgeposition="after" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Download code"><span></span><gem-icon><mat-icon role="img" class="notranslate lm-icon-l lumi-symbols" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down"></mat-icon><!----><!----><!----></gem-icon><!----><span></span><span></span></button><!----><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button tabindex="-1" type="onSurface" size="small" fonticonname="copy" theme="lm" arialabel="Copy code" gemtooltip="Copy code" data-test-id="gem-copy-button" class="copy-button gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled" aria-describedby="cdk-describedby-message-ng-1-10" cdk-describedby-host="ng-1"><!----><!----><button maticonbutton="" matbadgeposition="after" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copy code"><span></span><gem-icon><mat-icon role="img" class="notranslate lm-icon-l lumi-symbols" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy"></mat-icon><!----><!----><!----></gem-icon><!----><span></span><span></span></button><!----><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre><code role="text" data-test-id="code-content" class="code-container formatted"><span class="hljs-built_in">python3</span> -m pip install numpy
+<span class="hljs-built_in">python3</span> moving_average.py --window <span class="hljs-number">7</span>
+</code></pre><!----></div></div></div><!----><!----><!----></code-block>
+          <p>That prints the smoothed series.</p>
+        </div></div>
+      </model-response>
+    </div>
+  </main>
+</body>
+</html>

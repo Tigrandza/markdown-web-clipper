@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import TurndownService from '@joplin/turndown';
-import { fencedCodeBlockRule, extractLangFromClass } from '../../src/lib/pipeline/code-rule';
+import {
+  fencedCodeBlockRule,
+  extractLangFromClass,
+  githubHighlightLanguage,
+} from '../../src/lib/pipeline/code-rule';
 
 /**
  * Construct a fresh TurndownService instance with codeBlockStyle: 'fenced'
@@ -95,5 +99,59 @@ describe('extractLangFromClass', () => {
 
   it('extracts c++ from language-c++ (special chars allowed)', () => {
     expect(extractLangFromClass('language-c++')).toBe('c++');
+  });
+});
+
+// GitHub README markup — debug session `github-code-fence-lang-lost`
+// (2026-09-15). On the production path Defuddle strips the wrapper before this
+// rule runs (see restoreGitHubCodeLanguages); these cover raw input.
+describe('fencedCodeBlockRule — GitHub README markup', () => {
+  it('reads <pre lang="…">', () => {
+    const out = tdWithCode().turndown('<pre lang="js"><code>let a</code></pre>').trim();
+    expect(out).toBe('```js\nlet a\n```');
+  });
+
+  it('reads data-lang on <pre>', () => {
+    const out = tdWithCode().turndown('<pre data-lang="shell"><code>ls</code></pre>').trim();
+    expect(out).toBe('```shell\nls\n```');
+  });
+
+  it('reads highlight-source-<lang> from an ancestor div.highlight', () => {
+    const html =
+      '<div class="highlight highlight-source-ts notranslate position-relative overflow-auto">' +
+      '<pre><code>const a: number = 1;</code></pre></div>';
+    expect(tdWithCode().turndown(html).trim()).toBe('```ts\nconst a: number = 1;\n```');
+  });
+
+  it('maps highlight-text-html-basic to html', () => {
+    const html = '<div class="highlight highlight-text-html-basic"><pre><code>&lt;p&gt;</code></pre></div>';
+    expect(tdWithCode().turndown(html).trim()).toBe('```html\n<p>\n```');
+  });
+
+  it('prefers a language-* class on <code> over the wrapper', () => {
+    const html = '<div class="highlight highlight-source-js"><pre><code class="language-typescript">x</code></pre></div>';
+    expect(tdWithCode().turndown(html).trim()).toBe('```typescript\nx\n```');
+  });
+});
+
+describe('githubHighlightLanguage', () => {
+  it.each([
+    ['highlight highlight-source-js notranslate', 'js'],
+    ['highlight highlight-source-ts', 'ts'],
+    ['highlight highlight-source-shell', 'shell'],
+    ['highlight highlight-text-html-basic', 'html'],
+    ['highlight highlight-text-md', 'md'],
+    ['highlight highlight-source-python', 'python'],
+    ['highlight highlight-source-c++', 'c++'],
+    ['highlight-source-C', 'c'],
+  ])('%s → %s', (className, expected) => {
+    expect(githubHighlightLanguage(className)).toBe(expected);
+  });
+
+  it('returns empty for a plain .highlight or unrelated classes', () => {
+    expect(githubHighlightLanguage('highlight')).toBe('');
+    expect(githubHighlightLanguage('highlight-source')).toBe('');
+    expect(githubHighlightLanguage('no-highlight-source-js')).toBe('');
+    expect(githubHighlightLanguage('')).toBe('');
   });
 });

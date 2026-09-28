@@ -57,3 +57,63 @@ describe('mathRule', () => {
     expect(out).toMatch(/\$\$\n\n\$\$/);
   });
 });
+
+/**
+ * Wikipedia / MediaWiki LaTeX normalization (bug: clipped en.wikipedia.org/wiki/Formula).
+ *
+ * MediaWiki emits a11y MathML whose `alttext` — which Defuddle copies verbatim
+ * into `data-latex` — wraps every formula in `{\displaystyle …}` and, for
+ * `<chem>` extension tags, additionally in `{\ce {…}}`. Both wrappers are
+ * rendering hints for MediaWiki's own texvc renderer, not part of the source
+ * formula, and the `\ce` one makes structural formulas unrenderable: mhchem
+ * (MathJax AND KaTeX) fails on a braced `{\overset …}` group inside `\ce{}`
+ * with "Missing argument for \text".
+ */
+describe('mathRule — MediaWiki LaTeX normalization', () => {
+  const run = (latex: string): string => {
+    const td = tdWithMath();
+    const el = `<math display="inline" data-latex="LATEX"><annotation>x</annotation></math>`
+      .replace('LATEX', latex.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'));
+    return td.turndown(el).trim();
+  };
+
+  it('strips the outer {\\displaystyle …} wrapper', () => {
+    expect(run('{\\displaystyle 8x-5}')).toBe('$8x-5$');
+  });
+
+  it('strips the outer {\\textstyle …} wrapper', () => {
+    expect(run('{\\textstyle \\sum _{i}a_{i}}')).toBe('$\\sum _{i}a_{i}$');
+  });
+
+  it('keeps \\displaystyle that is NOT a full-span wrapper', () => {
+    // Two sibling groups — the leading `{` does not close at the final `}`.
+    expect(run('{\\displaystyle a}+{\\displaystyle b}')).toBe('${\\displaystyle a}+{\\displaystyle b}$');
+  });
+
+  it('keeps inner \\displaystyle inside the formula body', () => {
+    expect(run('{\\displaystyle {\\overset {\\displaystyle H}{C}}}')).toBe('${\\overset {\\displaystyle H}{C}}$');
+  });
+
+  it('unwraps \\ce when its body has a braced \\overset/\\underset group (mhchem cannot parse it)', () => {
+    const unit = '{\\overset {\\displaystyle H \\atop |}{\\underset {| \\atop \\displaystyle H}{C}}}';
+    expect(run(`{\\displaystyle {\\ce {H-${unit}-H}}}`)).toBe(`$H-${unit}-H$`);
+  });
+
+  it('keeps \\ce for ordinary chemistry (mhchem renders it)', () => {
+    expect(run('{\\displaystyle {\\ce {CO2 + C -> 2CO}}}')).toBe('${\\ce {CO2 + C -> 2CO}}$');
+  });
+
+  it('keeps \\ce for an unbraced \\overset oxidation number (mhchem renders it)', () => {
+    expect(run('{\\displaystyle {\\ce {\\overset {0}{Zn}}}}')).toBe('${\\ce {\\overset {0}{Zn}}}$');
+  });
+
+  it('leaves non-MediaWiki LaTeX untouched', () => {
+    expect(run('E=mc^2')).toBe('$E=mc^2$');
+  });
+
+  it('block math strips the wrapper too', () => {
+    const td = tdWithMath();
+    const out = td.turndown('<math display="block" data-latex="{\\displaystyle F=ma}"><annotation>x</annotation></math>');
+    expect(out).toMatch(/\$\$\nF=ma\n\$\$/);
+  });
+});

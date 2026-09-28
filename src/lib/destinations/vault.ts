@@ -105,7 +105,17 @@ export async function saveToVault(
     if (perm.reason === 'needs-reprompt') {
       return {
         ok: false,
-        error: { message: 'Vault permission needs re-grant', code: 'NEEDS_REPROMPT' },
+        error: {
+          // LIVE-17: this string is the WHOLE explanation a user gets when a
+          // guided clip dies at the save step — the banner renders it verbatim
+          // and there is no popup open to elaborate. "needs re-grant" told
+          // them a fact without an action. English-only on purpose: it rides
+          // the existing error channel rather than a new locale key, and the
+          // bundle is 5KB from its hard cap.
+          message:
+            'Vault access expired. Open Clipper and click the vault button once to re-grant, then clip again.',
+          code: 'NEEDS_REPROMPT',
+        },
       };
     }
     if (perm.reason === 'denied') {

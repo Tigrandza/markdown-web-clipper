@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rate limiter design — ChatGPT</title>
+</head>
+<body>
+  <!--
+    ===================================================================
+    PROVENANCE — READ BEFORE TRUSTING THIS FILE AS EVIDENCE (plan 07-03)
+    ===================================================================
+    This is a STRUCTURE-FAITHFUL SYNTHETIC long conversation. It is NOT a
+    capture of a real chatgpt.com share URL, and no source share-URL exists
+    for it.
+
+    What IS faithful (and is what the regression corpus actually tests):
+      - the wrapper/attribute contract Defuddle's ChatGPTExtractor keys off:
+        `article[data-testid="conversation-turn-N"]` per turn,
+        `div[data-message-author-role]`, the `h6.sr-only` author label
+        ("You said:" / "ChatGPT said:"), and the real content classes
+        `.whitespace-pre-wrap` (user) / `.markdown` (assistant).
+      - the KaTeX render shape chatgpt.com emits for math
+        (`span.katex > span.katex-mathml > math` carrying an
+        annotation element with `encoding="application/x-tex"`), matching
+        __tests__/fixtures/katex.html.
+
+      NOTE: this comment deliberately names elements WITHOUT angle brackets.
+      Literal tag syntax inside an HTML comment still gets parsed into a real
+      element by the HTML parser, polluting the fixture DOM.
+    Derived from the proven shape in `chatgpt.html` (same directory),
+    extended to long-conversation length with a language-tagged fenced code
+    block, a GFM table, and inline + block math.
+
+    What is NOT faithful: the prose, and the fact that a real capture would
+    also carry chatgpt.com's runtime wrapper divs, Tailwind classes and
+    hydration attributes. Those are irrelevant to extraction but mean this
+    file must NOT be presented as a real-world capture.
+
+    CONSEQUENCE FOR PLAN 07-07 (weekly live canary, D-48): there is no
+    share-URL here to reuse. 07-07 must source its own live, publicly
+    reachable conversation URL per site.
+  -->
+  <main>
+    <article data-testid="conversation-turn-1">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>I need to rate limit an API. What algorithm should I use?</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-2">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>There are four algorithms worth knowing. Here is how they compare:</p>
+          <table>
+            <thead>
+              <tr><th>Algorithm</th><th>Memory</th><th>Burst handling</th><th>Accuracy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fixed window</td><td>O(1)</td><td>Poor</td><td>Low</td></tr>
+              <tr><td>Sliding log</td><td>O(n)</td><td>Exact</td><td>High</td></tr>
+              <tr><td>Sliding window counter</td><td>O(1)</td><td>Good</td><td>Medium</td></tr>
+              <tr><td>Token bucket</td><td>O(1)</td><td>Excellent</td><td>High</td></tr>
+            </tbody>
+          </table>
+          <p>For most APIs, token bucket is the right default.</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-3">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>Why is the fixed window so bad at bursts?</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-4">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>Because the counter resets on a wall-clock boundary. A client can
+          spend its whole quota at the very end of one window and again at the
+          start of the next, so the true peak over a sliding interval is
+          <span class="katex">
+            <span class="katex-mathml">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <semantics>
+                  <mrow><mn>2</mn><mi>R</mi></mrow>
+                  <annotation encoding="application/x-tex">2R</annotation>
+                </semantics>
+              </math>
+            </span>
+            <span class="katex-html" aria-hidden="true">2R</span>
+          </span>
+          rather than the configured <em>R</em>.</p>
+          <p>The sliding window counter smooths this by weighting the previous
+          window:</p>
+          <span class="katex-display">
+            <span class="katex">
+              <span class="katex-mathml">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                  <semantics>
+                    <mrow>
+                      <mi>c</mi><mo>=</mo><msub><mi>c</mi><mi>cur</mi></msub>
+                      <mo>+</mo><msub><mi>c</mi><mi>prev</mi></msub>
+                      <mo>·</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo>)</mo></mrow>
+                    </mrow>
+                    <annotation encoding="application/x-tex">c = c_{cur} + c_{prev} \cdot (1 - f)</annotation>
+                  </semantics>
+                </math>
+              </span>
+            </span>
+          </span>
+          <p>where <em>f</em> is how far into the current window you are.</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-5">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>Show me a token bucket in Python.</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-6">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>Here is a minimal, monotonic-clock implementation:</p>
+          <pre><code class="language-python">import time
+
+
+class TokenBucket:
+    def __init__(self, rate, capacity):
+        self.rate = rate
+        self.capacity = capacity
+        self.tokens = capacity
+        self.updated = time.monotonic()
+
+    def allow(self, cost=1):
+        now = time.monotonic()
+        self.tokens = min(
+            self.capacity,
+            self.tokens + (now - self.updated) * self.rate,
+        )
+        self.updated = now
+        if self.tokens &lt; cost:
+            return False
+        self.tokens -= cost
+        return True</code></pre>
+          <p>Use <code>time.monotonic()</code>, never <code>time.time()</code> —
+          the latter jumps when NTP adjusts the clock.</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-7">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>How do I make that work across several servers?</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-8">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>Move the bucket into Redis and make the check-and-decrement atomic.
+          Doing it in two round trips reintroduces the race you are trying to
+          remove.</p>
+          <pre><code class="language-lua">local tokens = tonumber(redis.call("HGET", KEYS[1], "tokens") or ARGV[2])
+local updated = tonumber(redis.call("HGET", KEYS[1], "updated") or ARGV[4])
+local delta = math.max(0, ARGV[4] - updated)
+
+tokens = math.min(ARGV[2], tokens + delta * ARGV[1])
+if tokens &lt; ARGV[3] then
+  return 0
+end
+
+redis.call("HSET", KEYS[1], "tokens", tokens - ARGV[3], "updated", ARGV[4])
+redis.call("EXPIRE", KEYS[1], ARGV[5])
+return 1</code></pre>
+          <p>Redis runs each script atomically, so the read-modify-write cannot
+          interleave.</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-9">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>What should I return to the client when it is limited?</p>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="conversation-turn-10">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>Return <code>429 Too Many Requests</code> with a
+          <code>Retry-After</code> header, and advertise the budget on every
+          response:</p>
+          <ul>
+            <li><code>RateLimit-Limit</code> — the ceiling for this window</li>
+            <li><code>RateLimit-Remaining</code> — tokens left</li>
+            <li><code>RateLimit-Reset</code> — seconds until refill</li>
+          </ul>
+          <p>Clients that see these headers can self-throttle instead of
+          retrying blindly.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

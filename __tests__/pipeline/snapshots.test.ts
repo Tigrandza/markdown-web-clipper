@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
 import * as DefuddleNode from 'defuddle/node';
 import { buildTurndown } from '../../src/lib/pipeline/turndown';
+import { applyPreExtractionShims } from '../../src/lib/pipeline/dom-fixups';
 
 // Resolve to __tests__/fixtures/ regardless of where vitest is invoked from.
 const __filename = fileURLToPath(import.meta.url);
@@ -52,6 +53,11 @@ interface PipelineRun {
 async function runPipeline(name: string, url: string): Promise<PipelineRun> {
   const html = loadFixture(name);
   const { document } = parseHTML(html);
+  // Mirror the production path (`runDefuddle`): the pre-extraction shims run
+  // BEFORE Defuddle. Without this the GitHub README fixture snapshots a bare
+  // fence that the extension never produces (debug session
+  // `github-code-fence-lang-lost`). Same as the site-rules harness.
+  applyPreExtractionShims(document as unknown as Document);
   // === A2 PROBE OUTCOME (Plan 02): async-function shape, NOT class ===
   const result = await DefuddleFn(document as unknown as Document, url, {});
   const td = buildTurndown();
@@ -90,7 +96,7 @@ describe('CONV-01: code highlighter language detection', () => {
     ['github-code-shiki.html', 'language tag from data-lang'],
     ['github-code-rouge.html', 'language tag from parent <pre> class'],
     ['github-code-pygments.html', 'language tag from parent <pre> class'],
-    ['github-code-github.html', 'language tag from class'],
+    ['github-code-github.html', 'language tag from GitHub wrapper class / <pre lang>'],
     ['github-code-codemirror.html', 'language tag (or empty) from CodeMirror DOM'],
     ['github-code-plain.html', 'empty language tag for plain pre/code'],
   ];

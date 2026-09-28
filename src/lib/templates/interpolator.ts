@@ -18,6 +18,7 @@
 // stays intact. Surrounding quotes are stripped before invoking the filter.
 
 import { FILTERS } from './filters';
+import { localDateString, localDateTimeString } from '@/lib/utils/date';
 
 const PLACEHOLDER_RE = /\{\{([^}]+)\}\}/g;
 
@@ -165,8 +166,8 @@ export function buildInterpolatorCtx(
     domain: safeHostname(input.url),
     author: input.author,
     published: input.published,
-    date: now.toISOString().slice(0, 10),
-    datetime: now.toISOString(),
+    date: localDateString(now),
+    datetime: localDateTimeString(now),
     description: input.description,
     site: input.site,
     content: input.content,
