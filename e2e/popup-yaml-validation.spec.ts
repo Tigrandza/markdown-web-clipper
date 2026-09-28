@@ -67,10 +67,13 @@ test.describe('Clipper e2e — popup YAML validation (D-18)', () => {
     // The 11px inline error appears under the textarea.
     const errorLine = popup.getByText(/Invalid YAML at line \d+:/);
     await expect(errorLine).toBeVisible();
-    // UI-SPEC §Inline error: 11px red text. Verify the class signature so a
-    // future restyle that breaks this spec is intentional.
+    // UI-SPEC §Inline error: 11px destructive-token text. Verify the class
+    // signature so a future restyle that breaks this spec is intentional.
+    // (Post-redesign — May 2026 — the literal color class is `text-destructive`
+    // which resolves via the @theme inline token to the rust palette's danger
+    // hue; the previous `text-red-600` literal was retired.)
     await expect(errorLine).toHaveClass(/text-\[11px\]/);
-    await expect(errorLine).toHaveClass(/text-red-600/);
+    await expect(errorLine).toHaveClass(/text-destructive/);
 
     // Fix it — restore the original valid YAML.
     await textarea.fill(validYaml);

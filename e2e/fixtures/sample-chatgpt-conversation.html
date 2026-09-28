@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How to make sourdough — ChatGPT</title>
+</head>
+<body>
+  <!--
+    Phase 07.1 plan-03 — e2e round-trip fixture for the template pipeline.
+
+    Structurally identical to __tests__/site-rules/__fixtures__/chatgpt.html:
+    each turn is wrapped in <article data-testid="conversation-turn-N"> with
+    the real chatgpt.com content classes, because Defuddle's ChatGPTExtractor
+    keys entirely off `[data-testid^="conversation-turn-"]`
+    (extractors/chatgpt.js). Without those wrappers `canExtract()` returns
+    false, the generic article extractor runs instead, and the produced
+    Markdown carries no speaker attribution — which would make this spec pass
+    for the wrong reason.
+
+    This copy lives under e2e/fixtures/ (not __tests__/) because Playwright
+    serves it over the worker-scoped static server / opens it as a file:// tab,
+    and e2e fixtures are deliberately kept separate from the vitest snapshot
+    corpus so a snapshot refresh cannot silently change what the round-trip
+    spec asserts.
+  -->
+  <main>
+    <article data-testid="conversation-turn-1">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>How do I make sourdough bread?</p>
+        </div>
+      </div>
+    </article>
+    <article data-testid="conversation-turn-2">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>To make sourdough, you'll need:</p>
+          <ul>
+            <li>Active sourdough starter</li>
+            <li>Bread flour</li>
+            <li>Water</li>
+            <li>Salt</li>
+          </ul>
+          <p>Here's a basic recipe:</p>
+          <pre><code class="language-text">500g bread flour
+375g water
+100g starter
+10g salt</code></pre>
+          <p>Mix, fold, ferment, shape, and bake.</p>
+        </div>
+      </div>
+    </article>
+    <article data-testid="conversation-turn-3">
+      <div data-message-author-role="user">
+        <h6 class="sr-only">You said:</h6>
+        <div class="whitespace-pre-wrap">
+          <p>How long does it ferment?</p>
+        </div>
+      </div>
+    </article>
+    <article data-testid="conversation-turn-4">
+      <div data-message-author-role="assistant">
+        <h6 class="sr-only">ChatGPT said:</h6>
+        <div class="markdown">
+          <p>Typically 4-6 hours at room temperature, depending on starter activity.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

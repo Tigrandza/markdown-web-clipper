@@ -112,6 +112,50 @@ export async function installPermissionStubs(
         'http://*/*',
       ] as const;
 
+      // -----------------------------------------------------------------
+      // Phase 07.1 plan 04: SUBSET patterns.
+      //
+      // The prior model only accepted the two manifest patterns verbatim,
+      // so `request({origins:['https://chatgpt.com/*']})` resolved true
+      // and then quietly granted NOTHING — `contains` for that pattern
+      // stayed false forever. Real Chrome grants a subset of a declared
+      // optional_host_permissions pattern verbatim and reports it back
+      // through `contains`, which is exactly what the per-site
+      // observe-from-load rows depend on.
+      //
+      // `covers(granted, requested)` also models the other half of the
+      // real contract: holding `https://*/*` makes `contains` true for
+      // any https host under it. `remove` is deliberately NOT changed —
+      // it stays exact-match, because that asymmetry is the real Chrome
+      // behaviour the Phase 4 plan-12 regression test pins down.
+      // -----------------------------------------------------------------
+      const parsePattern = (
+        p: string,
+      ): { scheme: string; host: string } | null => {
+        const i = p.indexOf('://');
+        if (i < 0) return null;
+        const scheme = p.slice(0, i);
+        const rest = p.slice(i + 3);
+        const slash = rest.indexOf('/');
+        if (slash < 0) return null;
+        return { scheme, host: rest.slice(0, slash) };
+      };
+
+      const covers = (granted: string, requested: string): boolean => {
+        if (granted === requested) return true;
+        if (granted === '<all_urls>') return true;
+        const g = parsePattern(granted);
+        const r = parsePattern(requested);
+        if (!g || !r) return false;
+        if (g.scheme !== r.scheme) return false;
+        return g.host === '*' || g.host === r.host;
+      };
+
+      /** Is `o` a pattern the manifest's optional permissions can grant? */
+      const isRequestable = (o: string): boolean =>
+        o === '<all_urls>' ||
+        MANIFEST_OPTIONAL_HOST_PERMISSIONS.some((p) => covers(p, o));
+
       const mock: PermMockState = {
         requestCalls: [],
         removeCalls: [],
@@ -169,7 +213,9 @@ export async function installPermissionStubs(
           mock.containsCalls.push({ origins: reqOrigins });
           const granted = await readGrantedSet();
           if (reqOrigins.length === 0) return true;
-          return reqOrigins.every((o) => granted.has(o));
+          return reqOrigins.every((o) =>
+            [...granted].some((g) => covers(g, o)),
+          );
         };
         try {
           chrome.permissions.contains = wrapped as typeof chrome.permissions.contains;
@@ -201,16 +247,18 @@ export async function installPermissionStubs(
           for (const o of reqOrigins) {
             if (o === '<all_urls>') {
               for (const p of MANIFEST_OPTIONAL_HOST_PERMISSIONS) next.add(p);
-            } else if (
-              (MANIFEST_OPTIONAL_HOST_PERMISSIONS as readonly string[]).includes(o)
-            ) {
+            } else if (isRequestable(o)) {
+              // The declared patterns AND any subset of them (e.g.
+              // 'https://chatgpt.com/*') are granted VERBATIM, matching
+              // Chrome: the granted-set entry is the pattern that was
+              // asked for, which is also the pattern `remove` must later
+              // exact-match.
               next.add(o);
             }
-            // Patterns NOT in the manifest's optional_host_permissions
-            // and NOT the <all_urls> placeholder are silently dropped
-            // (real Chrome would reject the request entirely; here we
-            // resolve true only for the documented shapes — sufficient
-            // for current test coverage).
+            // Anything the manifest cannot grant (a non-http(s) scheme,
+            // say) is silently dropped — real Chrome rejects the request
+            // outright; here we resolve true only for shapes the manifest
+            // actually covers, which is sufficient for current coverage.
           }
           await writeGrantedSet(next);
           return true;
@@ -410,4 +458,25 @@ export async function setPermGranted(page: Page, granted: boolean): Promise<void
     const next = g ? ['https://*/*', 'http://*/*'] : [];
     await chrome.storage.local.set({ '__permMock:granted-origins': next });
   }, granted);
+}
+
+/**
+ * Replace the granted-origin set with an EXACT list of patterns.
+ *
+ * `setPermGranted` above is the boolean shorthand for the batch flow and it
+ * writes the two manifest wildcards; the per-site observe-from-load rows need
+ * to revoke one single-host pattern while leaving the rest of the set alone, so
+ * they need to say precisely what the set becomes. Writing through
+ * chrome.storage.local means the onChanged → onRemoved bridge fires exactly as
+ * it does for a real external revoke.
+ *
+ * Phase 07.1 plan 04.
+ */
+export async function setPermGrantedOrigins(
+  page: Page,
+  origins: string[],
+): Promise<void> {
+  await page.evaluate(async (next) => {
+    await chrome.storage.local.set({ '__permMock:granted-origins': next });
+  }, origins);
 }

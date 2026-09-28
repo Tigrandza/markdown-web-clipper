@@ -85,6 +85,24 @@ export const SAMPLE_ARTICLE_WITH_IMAGES_URL = pathToFileURL(
   path.join(__dirname, 'sample-page-with-images.html'),
 ).href;
 
+/**
+ * File URL of the ChatGPT-conversation fixture (Phase 07.1 plan-03).
+ * Structurally shaped for Defuddle's ChatGPTExtractor — see the comment
+ * inside the file. Pair it with `reportedTabUrl: CHATGPT_CONVERSATION_URL`
+ * so the whole pipeline sees a conversation URL rather than a file:// one.
+ */
+export const SAMPLE_CHATGPT_CONVERSATION_URL = pathToFileURL(
+  path.join(__dirname, 'sample-chatgpt-conversation.html'),
+).href;
+
+/**
+ * The URL every layer of the extension should BELIEVE the conversation
+ * fixture lives at. `https://chatgpt.com/c/…` is the app-page shape from the
+ * 2026-08-26 diagnosis, and the one `autoPickTemplate` must resolve to
+ * `builtin:ai-chat`.
+ */
+export const CHATGPT_CONVERSATION_URL = 'https://chatgpt.com/c/e2e-test';
+
 export interface OpenPopupWithArticleOptions {
   context: BrowserContext;
   extensionId: string;
@@ -122,6 +140,19 @@ export interface OpenPopupWithArticleOptions {
    * captureMode regardless, so this rarely matters.
    */
   stubMode?: CaptureMode;
+  /**
+   * Phase 07.1 plan-03 — pretend the article tab lives at THIS url instead of
+   * the real `articleUrl`. Both the `chrome.tabs.query` shim and the stubbed
+   * CLIP_TAB envelope report it, so every URL-driven decision downstream
+   * (autoPickTemplate in the SW, `{{url}}` interpolation in offscreen, site-
+   * rule resolution in the popup) sees a production-shaped URL while the DOM
+   * still comes from a local fixture.
+   *
+   * Needed because template auto-pick is URL-driven and no local fixture can
+   * be served from `https://chatgpt.com/c/…`. Leaving it unset preserves the
+   * historical behavior exactly (report the real fixture URL).
+   */
+  reportedTabUrl?: string;
 }
 
 export interface PopupWithArticle {
@@ -167,7 +198,9 @@ export async function openPopupWithArticle(
     const html = await articlePage.evaluate(
       () => document.documentElement.outerHTML,
     );
-    const articleHref = await articlePage.evaluate(() => location.href);
+    const articleHref =
+      opts.reportedTabUrl ??
+      (await articlePage.evaluate(() => location.href));
     const articleTitleForStub = await articlePage.title();
     await seedTabStubResponses(popup, {
       CLIP_TAB: {
@@ -190,8 +223,17 @@ export async function openPopupWithArticle(
   // article URL.
   if (opts.injectActiveTabUrl !== false) {
     const articleTitle = await articlePage.title();
+    const reportedUrl = opts.reportedTabUrl ?? url;
     await popup.addInitScript(
-      ({ url, title }: { url: string; title: string }) => {
+      ({
+        url,
+        title,
+        force,
+      }: {
+        url: string;
+        title: string;
+        force: boolean;
+      }) => {
         if (typeof chrome === 'undefined' || !chrome.tabs?.query) return;
         type ChromeTabsQuery = typeof chrome.tabs.query;
         const real = chrome.tabs.query.bind(chrome.tabs) as ChromeTabsQuery;
@@ -202,7 +244,12 @@ export async function openPopupWithArticle(
           if (info.active === true) {
             return tabs.map((t) => ({
               ...t,
-              url: t.url || url,
+              // `force` (reportedTabUrl) OVERRIDES a present t.url rather
+              // than filling a blank one: the caller is deliberately
+              // relabelling a local fixture tab as a production URL, and a
+              // Chromium build that does expose file:// urls to
+              // chrome.tabs.query would otherwise silently defeat that.
+              url: force ? url : t.url || url,
               title: t.title || title,
             }));
           }
@@ -214,7 +261,11 @@ export async function openPopupWithArticle(
           /* noop */
         }
       },
-      { url, title: articleTitle },
+      {
+        url: reportedUrl,
+        title: articleTitle,
+        force: opts.reportedTabUrl !== undefined,
+      },
     );
   }
 
