@@ -26,7 +26,7 @@ export default defineConfig({
     name: '__MSG_appName__',
     description: '__MSG_appDesc__',
     default_locale: 'en',
-    version: '0.1.0',
+    version: '0.10.0',
     // Toolbar + extensions-page icon (committed PNGs under public/icon/).
     // Chrome MV3 picks the closest size for each surface: 16/32 for the
     // toolbar action button, 48 for extensions-page cards, 128 for install

@@ -1,9 +1,10 @@
 {
   "name": "markdown-web-clipper",
-  "version": "0.1.0",
+  "version": "0.10.0",
   "description": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
   "license": "MIT",
   "type": "module",
+  "packageManager": "pnpm@10.33.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/Tigrandza/markdown-web-clipper.git"
