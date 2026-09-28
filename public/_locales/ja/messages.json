@@ -7,10 +7,6 @@
     "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
     "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
   },
-  "ui_pro": {
-    "message": "プロ",
-    "description": "Settings sidebar slot 0 label (UI-SPEC line 120)."
-  },
   "ui_advanced": {
     "message": "上級",
     "description": "Settings sidebar section label."
@@ -52,19 +48,15 @@
     "description": "ARIA label for the Settings sidebar."
   },
   "ui_clipper_settings": {
-    "message": "クリッパー設定",
+    "message": "Clipperの設定",
     "description": "Options page heading."
   },
-  "ui_clipper_batch": {
-    "message": "クリッパー - バッチ",
-    "description": "Batch entrypoint page title."
-  },
   "ui_clip_all_tabs": {
-    "message": "すべてのタブをクリップする",
+    "message": "すべてのタブをクリップ",
     "description": "Popup batch button label."
   },
   "ui_more_clip_actions": {
-    "message": "その他のクリップアクション",
+    "message": "その他のクリップ操作",
     "description": "Popup overflow-menu button label."
   },
   "ui_destination": {
@@ -112,7 +104,7 @@
     "description": "Image mode option label."
   },
   "ui_image_mode_auto_per_tab": {
-    "message": "オート（タブごと）",
+    "message": "自動（タブごと）",
     "description": "Image mode option label."
   },
   "ui_full_page": {
@@ -132,7 +124,7 @@
     "description": "Destination option label."
   },
   "ui_destination_fsa_vault": {
-    "message": "金融庁保管庫",
+    "message": "FSA Vault",
     "description": "Destination option label."
   },
   "ui_destination_download": {
@@ -360,19 +352,19 @@
     "description": "Toast on FSA picker cancel."
   },
   "toast_vault_cleared": {
-    "message": "ヴォールトクリア",
+    "message": "Vaultがクリアされました",
     "description": "Toast on vault disconnect."
   },
   "toast_vault_row_cleared": {
-    "message": "ヴォールト列クリア",
+    "message": "Vault行がクリアされました",
     "description": "Toast on vault-row clear."
   },
   "toast_vault_re_selected": {
-    "message": "保管庫フォルダを選択し直し、保存。",
+    "message": "Vaultフォルダを再選択しました — 保存されました。",
     "description": "Toast on vault re-pick after permission revocation."
   },
   "toast_obsidian_vault_detected": {
-    "message": "オブシディアンボールト検出",
+    "message": "Obsidian Vault が検出されました",
     "description": "Toast on auto-detected Obsidian vault folder."
   },
   "toast_copied_to_clipboard": {
@@ -403,52 +395,44 @@
     "message": "デバッグログクリア",
     "description": "Toast on debug-log clear."
   },
-  "toast_template_cache_cleared": {
-    "message": "テンプレート自動選択キャッシュクリア",
-    "description": "Toast on template-auto-pick cache clear."
-  },
   "toast_settings_reset": {
-    "message": "すべてのクリッパー設定をデフォルトにリセット",
+    "message": "Clipperの設定はすべてデフォルト値にリセットされます",
     "description": "Toast on full settings reset."
   },
   "toast_long_clip_clipboard_obsidian_uri": {
-    "message": "長いクリップ - クリップボードにコピー。ObsidianのAdvanced URIで開く。",
+    "message": "ロングクリップ — クリップボードにコピーされます。Obsidianの「詳細URI」から開くことができます。",
     "description": "Toast on long-clip clipboard fallback."
   },
   "toast_long_clip_saved_obsidian": {
-    "message": "長いクリップ - ヴォールトに保存し、オブシディアンで開く。",
+    "message": "ロングクリップ — ヴォールトに保存され、Obsidianで開かれます。",
     "description": "Toast on long-clip vault-save + Obsidian-open success."
   },
   "toast_vault_access_denied": {
-    "message": "保管庫へのアクセスが拒否されました - 再保存をクリックして再試行してください。",
+    "message": "Vaultへのアクセスが拒否されました — 「再保存」をもう一度クリックして再試行してください",
     "description": "Toast on FSA permission-denied during save."
   },
   "toast_vault_not_configured": {
-    "message": "Vaultが設定されていない - Clipタブでフォルダを選び直してください。",
+    "message": "Vaultが設定されていません — 「Clip」タブでフォルダを再選択してください",
     "description": "Toast on missing FSA vault configuration."
   },
   "toast_original_fsa_save_not_found": {
-    "message": "オリジナルのFSAセーブが見つかりません。",
+    "message": "元のFSA保存データが見つかりません — リセットするには再クリップしてください",
     "description": "Toast on missing original-save reference."
   },
   "toast_no_tabs_to_clip": {
-    "message": "現在のウィンドウにクリップするタブがない",
+    "message": "現在のウィンドウにはクリップするタブがありません",
     "description": "Toast on empty-tab-list batch attempt."
   },
   "toast_open_webpage_first": {
-    "message": "ウェブページを別のタブで開いてから、もう一度タブをクリックしてください。",
+    "message": "まず別のタブでウェブページを開き、その後、タブで「Pick」を再度試してみてください",
     "description": "Toast on FSA pick attempt with no qualifying tab."
-  },
-  "toast_batch_stopped_revoked": {
-    "message": "バッチが停止 - マルチタブアクセスが取り消された。",
-    "description": "Toast on multi-tab access revocation during in-flight batch."
   },
   "toast_multi_tab_access_revoked": {
     "message": "全サイトへのアクセスを取り消しました",
     "description": "Toast on host-access (<all_urls>) revocation event."
   },
   "toast_stopping_after_in_flight": {
-    "message": "現在のタブが終了した後に停止 - 飛行中のタブは正常に保存されます。",
+    "message": "現在のタブの処理が完了した後に停止します。処理中のタブは通常通り保存されます。",
     "description": "Toast on user-initiated batch stop."
   },
   "toast_defuddle_low_content": {
@@ -464,7 +448,7 @@
     "description": "Empty-state copy in debug log viewer."
   },
   "ui_no_vault_configured": {
-    "message": "金庫は設定されていない。",
+    "message": "Vaultが設定されていません。",
     "description": "Empty-state copy when no FSA vault is set."
   },
   "ui_obsidian_uri_helper_long_clip_clipboard": {
@@ -472,7 +456,7 @@
     "description": "Helper text shown when destination is forced to Download for long clips."
   },
   "ui_obsidian_vault_warning": {
-    "message": "このフォルダはObsidianの保管庫ではありません。",
+    "message": "このフォルダは、ObsidianのVaultではありません。",
     "description": "Warning text when picked FSA folder is not an Obsidian vault."
   },
   "ui_multi_tab_batch": {
@@ -508,7 +492,7 @@
     "description": "Popup status line during save dispatch (StatusLine.tsx)."
   },
   "ui_status_clipping_ellipsis": {
-    "message": "クリッピング...",
+    "message": "クリッピング中…",
     "description": "Batch row status while a tab is being clipped (entrypoints/batch/App.tsx). Distinct from `ui_status_clipping` (Phase 1 status badge — no ellipsis)."
   },
   "ui_status_validating": {
@@ -548,7 +532,7 @@
     }
   },
   "ui_path_chip_vault_aria": {
-    "message": "Vault：$1",
+    "message": "Vault: $1",
     "description": "PathChip aria-label format (entrypoints/popup/components/PathChip.tsx). $1 is the vault folder name.",
     "placeholders": {
       "name": {
@@ -580,11 +564,11 @@
     }
   },
   "ui_cloud_sync_alert_body": {
-    "message": "同期の衝突は、ノートを書いている途中で破損する可能性があります。",
+    "message": "同期の競合により、書き込み中のノートが破損する可能性があります。",
     "description": "CloudSyncAlert dialog body (CloudSyncAlert.tsx)."
   },
   "ui_cloud_sync_alert_body_long": {
-    "message": "同期の衝突は、ノートを書いている途中で破損する可能性があります。次のプローブに進みます。",
+    "message": "同期の競合により、書き込み中のノートが破損する可能性があります。続行する場合は、次の確認画面に進みます。",
     "description": "Settings → Destinations cloud-sync long-form alert body (Destinations.tsx)."
   },
   "ui_pick_different_folder": {
@@ -596,7 +580,7 @@
     "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — proceed with the chosen folder."
   },
   "ui_obsidian_vault_warning_body": {
-    "message": "ここにファイルを保存することはできますが、「Obsidianで開く」では開くことができません。Obsidianの保存先を使用するには、代わりにObsidianの保管庫フォルダを選んでください。",
+    "message": "ここにファイルを保存することはできますが、「Obsidianで開く」ではそれらを開くことはできません。Obsidianを保存先として使用するには、代わりにObsidianのVaultフォルダを選択してください。",
     "description": "ObsidianBridgeAlert body explaining the vault mismatch (ObsidianBridgeAlert.tsx, Destinations.tsx)."
   },
   "ui_save_to_vault_tooltip": {
@@ -610,15 +594,15 @@
     }
   },
   "ui_save_to_vault": {
-    "message": "保管庫に保存",
+    "message": "Vaultに保存",
     "description": "DestinationRow vault button aria-label when configured (DestinationRow.tsx)."
   },
   "ui_choose_vault_folder_tooltip": {
-    "message": "保管庫フォルダを選択...",
+    "message": "Vaultフォルダを選択…",
     "description": "DestinationRow vault button tooltip when not configured (DestinationRow.tsx)."
   },
   "ui_choose_vault_folder": {
-    "message": "保管庫フォルダを選択",
+    "message": "Vaultフォルダを選択",
     "description": "DestinationRow vault button aria-label when not configured (DestinationRow.tsx)."
   },
   "ui_image_mode_skip": {
@@ -709,16 +693,12 @@
     "message": "更新トークン",
     "description": "Settings → Destinations action to replace an existing PAT (Destinations.tsx)."
   },
-  "ui_no_token_saved_helper": {
-    "message": "トークンが保存されていません。GitHub パーソナルアクセストークン (classic) を gist スコープに入力して、この送信先を有効にします。",
-    "description": "Settings → Destinations Gist-section helper when no PAT is configured (Destinations.tsx)."
-  },
   "ui_loading_editor": {
     "message": "エディターの読み込み中...",
     "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
   },
   "ui_re_save_to_vault": {
-    "message": "ボールトに再保存",
+    "message": "Vaultに再保存",
     "description": "EditTab Re-save button label (entrypoints/popup/components/EditTab.tsx)."
   },
   "ui_re_copy": {
@@ -770,7 +750,7 @@
     }
   },
   "error_no_active_tab": {
-    "message": "アクティブなタブがない",
+    "message": "アクティブなタブなし",
     "description": "ClipTab inline error when chrome.tabs.query returns no active tab (entrypoints/popup/components/ClipTab.tsx)."
   },
   "error_capture_returned_no_response": {
@@ -864,7 +844,7 @@
     "description": "ClipTab download-save error toast (ClipTab.tsx)."
   },
   "toast_vault_access_lost_mid_save": {
-    "message": "保管庫へのアクセスが保存の途中で失われました。",
+    "message": "保存中にVaultへのアクセスが失われました。再度Vaultをクリックして再試行してください。",
     "description": "ClipTab toast when FSA permission is lost during save (ClipTab.tsx)."
   },
   "toast_opened_in_obsidian_format": {
@@ -972,16 +952,12 @@
     "description": "Settings → Privacy clear-history helper paragraph (Privacy.tsx). NOTE: source has &rsquo; / &ldquo; / &rdquo; HTML entities; this catalog stores decoded forms ('/\")."
   },
   "ui_clear_fsa_vault_row": {
-    "message": "クリアFSAボールトロー",
+    "message": "FSA ボールト行をクリア",
     "description": "Settings → Privacy clear-vault button (Privacy.tsx)."
   },
   "ui_clear_last_used_destinations_modes": {
     "message": "最後に使用した目的地とモードを消去",
     "description": "Settings → Privacy clear-destinations button (Privacy.tsx)."
-  },
-  "ui_clear_template_auto_pick_cache": {
-    "message": "テンプレート自動ピックキャッシュのクリア",
-    "description": "Settings → Privacy clear-cache button (Privacy.tsx)."
   },
   "ui_clear_debug_logs": {
     "message": "デバッグ・ログを消去する",
@@ -1034,7 +1010,7 @@
     "description": "Settings → General default-destination Select label (General.tsx)."
   },
   "ui_default_destination_helper": {
-    "message": "デフォルトクリップをトリガーしたら、ここに保存します。",
+    "message": "デフォルトのクリップを実行した際は、ここに保存してください。",
     "description": "Settings → General default-destination helper text (General.tsx)."
   },
   "ui_default_template_label": {
@@ -1046,7 +1022,7 @@
     "description": "Settings → General default-template helper text (General.tsx)."
   },
   "ui_default_note_name_format": {
-    "message": "デフォルトのノート名フォーマット",
+    "message": "ノートのデフォルトの命名形式",
     "description": "Settings → General default-note-name-format Input label (General.tsx)."
   },
   "ui_include_frontmatter_by_default": {
@@ -1054,7 +1030,7 @@
     "description": "Settings → General Switch label (General.tsx)."
   },
   "ui_include_frontmatter_helper": {
-    "message": "オンにすると、新しいクリップに YAML frontmatter ブロックが自動的に含まれます。ポップアップでクリップごとに切り替えることもできます。",
+    "message": "この機能がオンの場合、新しいクリップにはYAMLのフロントマターブロックが自動的に含まれます。ポップアップからクリップごとにこの設定を切り替えることも可能です。",
     "description": "Settings → General include-frontmatter helper text (General.tsx)."
   },
   "ui_loading_shortcuts": {
@@ -1126,11 +1102,11 @@
     "description": "SiteRuleEditor clone action (SiteRuleEditor.tsx)."
   },
   "ui_test_on_current_tab": {
-    "message": "現在のタブでのテスト",
+    "message": "現在のタブでテスト",
     "description": "SiteRuleEditor test-rule button (SiteRuleEditor.tsx)."
   },
   "ui_pick_on_tab": {
-    "message": "タブを選ぶ",
+    "message": "タブを選択",
     "description": "SiteRuleEditor pick-selector-on-page button (SiteRuleEditor.tsx)."
   },
   "ui_url_pattern_glob_label": {
@@ -1186,11 +1162,11 @@
     "description": "TemplateEditor preview-fixture description (TemplateEditor.tsx)."
   },
   "ui_preview_uses_last_clipped_helper": {
-    "message": "プレビューは最後に切り取ったページがあればそれを使い、なければフィクスチャを使う。",
+    "message": "プレビューには、利用可能な場合は最後にクリップしたページが使用され、利用できない場合は固定画像が表示されます。",
     "description": "TemplateEditor preview helper (TemplateEditor.tsx)."
   },
   "ui_built_in_templates_ship_helper": {
-    "message": "ビルトインテンプレートはクリッパーに同梱され、URLパターンがマッチすると自動的に適用されます。ユーザーテンプレートはビルトインテンプレートよりも優先されます。",
+    "message": "Clipperには組み込みテンプレートが付属しており、URLパターンが一致すると自動的に適用されます。ユーザー作成のテンプレートは、組み込みテンプレートよりも優先されます。",
     "description": "Templates section helper paragraph (Templates.tsx)."
   },
   "ui_site_rules_helper": {
@@ -1326,7 +1302,7 @@
     }
   },
   "ui_notes_subfolder": {
-    "message": "ノートサブフォルダ",
+    "message": "Notes サブフォルダ",
     "description": "Settings → Destinations notes-subfolder Input label (entrypoints/options/sections/Destinations.tsx)."
   },
   "ui_attachments_subfolder": {
@@ -1346,11 +1322,11 @@
     "description": "Settings → Destinations Obsidian-URI threshold Input label (Destinations.tsx)."
   },
   "ui_clear_fsa_vault_row_confirm": {
-    "message": "FSAボールトの行をクリアしますか？フォルダを選択し直す必要があります。",
+    "message": "FSA ボールトの行をクリアしますか？その場合、フォルダを再選択する必要があります。",
     "description": "Settings → Destinations clear-vault confirm() prompt (Destinations.tsx)."
   },
   "toast_vault_set_to": {
-    "message": "Vaultの設定を「$1」に変更",
+    "message": "Vaultが「$1」に設定されている",
     "description": "Settings → Destinations vault-pick success toast (Destinations.tsx). $1=vault name.",
     "placeholders": {
       "name": {
@@ -1360,7 +1336,7 @@
     }
   },
   "toast_vault_folder_set": {
-    "message": "Vaultフォルダセット：$1",
+    "message": "Vaultフォルダの設定：$1",
     "description": "Batch FSA pick success toast (batch/App.tsx). $1=vault name.",
     "placeholders": {
       "name": {
@@ -1422,7 +1398,7 @@
     "description": "Settings → Image Handling cap-images helper (ImageHandling.tsx)."
   },
   "ui_advanced_reset_helper": {
-    "message": "すべての設定、テンプレート、サイトルール、データ保管庫の行、および履歴をクリアします。元に戻すことはできません。",
+    "message": "すべての設定、テンプレート、サイトルール、Vaultの行、および履歴を削除します。この操作は元に戻せません。",
     "description": "Settings → Advanced reset helper text (entrypoints/options/sections/Advanced.tsx)."
   },
   "ui_reset_keyword_token": {
@@ -1430,7 +1406,7 @@
     "description": "Settings → Advanced literal token user must type to confirm reset (Advanced.tsx). Translators MAY localize but the keyword the user types must match this string in the chosen locale; coordinate with locale team before changing."
   },
   "ui_reset_confirm_helper": {
-    "message": "(大文字）で確定します。これにより、すべてのクリッパーのストレージがクリアされ、FSA vault の行が削除され、デバッグログが消去されます。",
+    "message": "(大文字) を押して確定します。これにより、Clipperのすべての保存データが消去され、FSAのVault行が削除され、デバッグログが消去されます。",
     "description": "Settings → Advanced reset-dialog helper text (after the inline RESET token) (Advanced.tsx)."
   },
   "ui_action_reset_everything": {
@@ -1496,7 +1472,7 @@
     }
   },
   "ui_batch_tab_format": {
-    "message": "タブ「$1」",
+    "message": "タブ $1",
     "description": "Batch row fallback label when tab title is unknown (entrypoints/batch/App.tsx). $1=tab number.",
     "placeholders": {
       "n": {
@@ -1506,7 +1482,7 @@
     }
   },
   "ui_batch_tabs_queued_format": {
-    "message": "キューに登録されたタブ ($1)",
+    "message": "キューに入れられたタブ ($1)",
     "description": "Batch tabs-queued section heading (batch/App.tsx). $1=queued count.",
     "placeholders": {
       "count": {
@@ -1533,20 +1509,16 @@
     "message": "スキップ（制限ページ）",
     "description": "Batch row label when page is chrome:// / extension:// (batch/App.tsx)."
   },
-  "ui_batch_stopped": {
-    "message": "バッチが停止した。",
-    "description": "Batch overall-status text after user stops the run (batch/App.tsx)."
-  },
   "ui_batch_no_tabs_to_clip": {
-    "message": "このウィンドウにはクリップするタブがない。",
+    "message": "このウィンドウにはクリップできるタブがありません。",
     "description": "Batch empty-state copy (batch/App.tsx). Distinct from `toast_no_tabs_to_clip` (popup-driven toast wording)."
   },
   "ui_batch_pick_a_vault_folder": {
-    "message": "これらのクリップを保存する保管庫フォルダを選ぶ",
+    "message": "これらのクリップを保存するヴォールトフォルダを選択してください",
     "description": "Batch FSA-pick prompt (batch/App.tsx)."
   },
   "ui_batch_choose_where_helper": {
-    "message": "Clipperが$1ファイルを保存するディスク上の場所を選択してください。このフォルダは次回も記憶されます。",
+    "message": "Clipperが$1ファイルを保存するディスク上の場所を選択してください。このフォルダは次回以降も記憶されます。",
     "description": "Batch FSA-pick helper (batch/App.tsx). $1=tab count.",
     "placeholders": {
       "count": {
@@ -1563,31 +1535,9 @@
     "message": "代わりにダウンロードを使用する",
     "description": "Batch fallback action when FSA is unavailable (batch/App.tsx)."
   },
-  "ui_action_stop_batch": {
-    "message": "バッチ停止",
-    "description": "Batch stop button (batch/App.tsx)."
-  },
   "ui_action_copy_log": {
     "message": "コピーログ",
     "description": "Batch copy-log button (batch/App.tsx)."
-  },
-  "toast_batch_complete_format": {
-    "message": "バッチ処理完了：$1 は保存されました、$2 は失敗しました、$3 はスキップされました",
-    "description": "Batch finished toast (batch/App.tsx). $1=saved, $2=failed, $3=skipped.",
-    "placeholders": {
-      "saved": {
-        "content": "$1",
-        "example": "3"
-      },
-      "failed": {
-        "content": "$2",
-        "example": "1"
-      },
-      "skipped": {
-        "content": "$3",
-        "example": "1"
-      }
-    }
   },
   "ui_batch_saving_via_download_helper": {
     "message": "ダウンロードで保存する - Chromeのプロンプトが表示されたら、「複数のダウンロードを許可する」を確認します。",
@@ -1644,23 +1594,23 @@
     "description": "Plan 05-15 — Settings -> Feedback section H2 (REQ-FEEDBACK-01)."
   },
   "toast_obsidian_picker_cancelled_clipboard_fallback": {
-    "message": "Obsidian に保存できませんでした - 代わりに内容がクリップボードにコピーされました。設定でObsidian vaultフォルダを構成し、より大きなクリップを有効にします。",
+    "message": "Obsidianへの保存に失敗しました。代わりにコンテンツがクリップボードにコピーされました。より大きなクリップを有効にするには、設定でObsidianのVaultフォルダを指定してください。",
     "description": "Info toast shown when the user denies vault permission on a long Obsidian clip after the pipeline ran (DEST-04 cancel-path with content fallback)."
   },
   "toast_obsidian_picker_cancelled_no_content": {
-    "message": "保管庫フォルダが選択されていません。再試行するか、別の保存先を選択してください。",
+    "message": "Vaultフォルダが選択されていません。もう一度試すか、別の保存先を選択してください。",
     "description": "Info toast shown when the user cancels the FIRST-TIME directory picker on an Obsidian click, before the pipeline ran (no content available for clipboard fallback)."
   },
   "toast_obsidian_picker_pre_prompt": {
-    "message": "保管庫フォルダを一度選んでおけば、クリッパーは今後、大きなクリップのためにそのフォルダを使用します。",
+    "message": "一度だけ保管フォルダを選択してください。Clipperは、それ以降、大容量のクリップの保存にそのフォルダを使用します。",
     "description": "Info toast shown immediately before showDirectoryPicker opens for a first-time Obsidian clip (DEST-04 pre-prompt education)."
   },
   "toast_open_in_tab_failed": {
-    "message": "エディタータブを開けませんでした。もう一度お試しください。",
+    "message": "エディタタブを開くことができませんでした。もう一度お試しください。",
     "description": "Popup Edit-tab toast when the Open-in-full-tab handoff fails (SharedEditorCore.tsx)."
   },
   "ui_edit_page_expired_body": {
-    "message": "ページをもう一度クリップし、「フルタブで開く」を選択してここで編集してください。",
+    "message": "ページをもう一度「クリップ」し、[フルタブで開く] を選択して、ここで編集してください。",
     "description": "Full-tab edit page empty-state body (entrypoints/edit/App.tsx)."
   },
   "ui_edit_page_expired_title": {
@@ -1690,19 +1640,19 @@
     }
   },
   "ui_edit_tab_disabled_hint": {
-    "message": "編集するにはまずページをクリップしてください",
+    "message": "編集するには、まずページをクリップしてください",
     "description": "Popup Edit tab tooltip shown while the tab is disabled (before the first successful clip). entrypoints/popup/App.tsx."
   },
   "ui_edit_title_input_aria": {
-    "message": "タイトル",
+    "message": "ノートのタイトル",
     "description": "Quick-260526-1ck — edit page top bar title input aria-label (canvas-fidelity rebuild). The input is visually wordmark-styled (20px semibold) but ARIA-labeled so screen readers announce its purpose."
   },
   "ui_edit_top_bar_close": {
-    "message": "閉じるタブ",
+    "message": "タブを閉じる",
     "description": "Quick-260526-1ck — edit page top bar Close-tab button label (canvas-fidelity rebuild; .design/project/edit.jsx line 29)."
   },
   "ui_open_in_full_tab": {
-    "message": "フルタブで開く",
+    "message": "タブで全文を開く",
     "description": "Popup Edit-tab \"Open in full tab\" button label (entrypoints/popup/components/SharedEditorCore.tsx)."
   },
   "welcome_footer_heading": {
@@ -1718,7 +1668,7 @@
     "description": "Quick-260526-1ck — Welcome page H1 line 2, rendered with the rust `text-accent` token (canvas welcome.jsx line 17). Translators may reorder against welcome_heading per locale."
   },
   "welcome_page_title": {
-    "message": "Markdown Webクリッパーへようこそ",
+    "message": "Markdown Web Clipperへようこそ",
     "description": "Plan 05-15 — <title> of the first-run welcome page (REQ-ONBOARD-01). Shown in the browser tab; keep <=60 chars for tab readability."
   },
   "welcome_pin_step_body_prefix": {
@@ -1726,7 +1676,7 @@
     "description": "Quick-260526-1ck — Pin-step body prefix segment (trailing space) before the inline puzzle SVG chip. Paired with welcome_pin_step_body_suffix; the chip renders between them. Replaces the prior welcome_pin_step_body single-string key."
   },
   "welcome_pin_step_body_suffix": {
-    "message": "アドレスバーの横にあるパズルのアイコンをクリックし、クリッパーの横にあるピンをクリックする。",
+    "message": " アドレスバーの横にあるパズルアイコン、次に「Clipper」の横にあるピンをタップします。",
     "description": "Quick-260526-1ck — Pin-step body suffix segment (leading space) after the inline puzzle SVG chip. The words 'puzzle icon' repeat in the suffix per canvas (welcome.jsx line 40) — the chip + the words both appear so the affordance is unambiguous."
   },
   "welcome_pin_step_puzzle_aria": {
@@ -1734,11 +1684,11 @@
     "description": "Quick-260526-1ck — aria-label for the inline puzzle-icon SVG chip rendered between welcome_pin_step_body_prefix and welcome_pin_step_body_suffix (PuzzleIcon.tsx). Screen readers announce this between the prose segments to convey the chip's semantic content."
   },
   "welcome_pin_step_title": {
-    "message": "クリッパーをツールバーにピン留めする",
+    "message": "Clipperをツールバーにピン留めする",
     "description": "Plan 05-15 — Pin-the-extension step heading. Chrome has no API to programmatically pin per D-24."
   },
   "welcome_subheading": {
-    "message": "表、コードブロック、数学、脚注など、あらゆるウェブページを忠実度の高いMarkdownにクリップし、メモを保存する場所に正確に保存。",
+    "message": "あらゆるウェブページを、表、コードブロック、数式、脚注など、忠実度の高い Markdown 形式で「クリップ」し、ノートを保存している場所にそのまま保存できます。",
     "description": "Plan 05-15 — Welcome page sub-heading under H1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement, replaces 'two quick things' onboarding line)."
   },
   "welcome_tour_step_1_body_prefix": {
@@ -1750,7 +1700,7 @@
     "description": "Quick-260526-1ck — Tour step 1 body suffix (leading space) after the inline Kbd chord. Describes the result of the ⌥⇧S chord."
   },
   "welcome_tour_step_1_title": {
-    "message": "ワンクリックでクリップ",
+    "message": "1回のキー操作でクリップ",
     "description": "Plan 05-15 — Tour step 1 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (numbered circle now carries the visual ordinal; the '1.' prefix is dropped)."
   },
   "welcome_tour_step_2_body_prefix": {
@@ -1758,7 +1708,7 @@
     "description": "Quick-260526-1ck — Tour step 2 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ C`. The chord is wired to wxt.config.ts's `clip_default` command (lines 76-79) — clip-active-tab-to-last-used-destination."
   },
   "welcome_tour_step_2_body_suffix": {
-    "message": "をクリックすると、ポップアップを開くことなく、現在のタブをデフォルトの保存先に直接クリップできます。",
+    "message": " ポップアップを開かずに、現在のタブをデフォルトの保存先に直接クリップします。",
     "description": "Quick-260526-1ck — Tour step 2 body suffix (leading space) after the inline Kbd chord. Truthfully describes the `clip_default` command (NOT the canvas's incorrect 'open in full tab' wording — there is no keyboard chord for the Edit-tab handoff today)."
   },
   "welcome_tour_step_2_title": {
@@ -1766,7 +1716,7 @@
     "description": "Plan 05-15 — Tour step 2 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. LOCKED: do NOT translate the literal `⌥`, `⇧`, `S`, `C` keyboard chords rendered as Kbd chips in the tour bodies (they stay Latin glyphs per the Chrome shortcut convention)."
   },
   "welcome_tour_step_3_body": {
-    "message": "保管庫フォルダを一度選んでください。ファイルはファイルシステムアクセスAPI経由で直接保存されます。",
+    "message": "Vaultフォルダは一度だけ選択してください。ファイルはファイルシステムアクセスAPIを介して直接保存されます。同期サーバーやクラウド経由のやり取りは一切ありません。",
     "description": "Plan 05-15 — Tour step 3 body; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (reinforces the local-first FSA + no-cloud value proposition)."
   },
   "welcome_tour_step_3_title": {
@@ -1786,7 +1736,159 @@
     "description": "Tooltip on the Selection capture-mode segment (ClipTab.tsx Zone 4)."
   },
   "toast_no_text_selected": {
-    "message": "テキストが選択されていません。ページ上でテキストを選択してからクリップしてください。",
+    "message": "選択されているテキストはありません — ページ上のテキストを選択してから、クリップしてください。",
     "description": "Toast shown when a Selection-mode clip finds no selected text (NO_SELECTION error code)."
+  },
+  "ui_template_article_name": {
+    "message": "記事",
+    "description": "Bare built-in template name (no status suffix) for the popup's inline template picker (ClipTab.tsx Zone 5), which already shows a separate [built-in]/[user] badge — avoids the doubled 'Article (built-in)' + badge redundancy that ui_template_article (used by Options General.tsx's dropdown, which has no badge) would produce here."
+  },
+  "ui_template_ai_chat_name": {
+    "message": "AIチャット",
+    "description": "Bare built-in template name (no status suffix) — see ui_template_article_name."
+  },
+  "ui_template_arxiv_name": {
+    "message": "arXiv",
+    "description": "Bare built-in template name (no status suffix) — see ui_template_article_name."
+  },
+  "error_guided_pending": {
+    "message": "会話を収集しています。スレッドの一番上までスクロールすると完了します。",
+    "description": "Phase 07.1 D-07.1-5. Message of the GUIDED_PENDING envelope the content script returns when a clip on a paginating AI-chat app page is held pending the user's own scroll (site-rules/capture/guided.ts)."
+  },
+  "ui_status_guided_pending": {
+    "message": "会話を収集中 — ページ上のバナーに従ってください",
+    "description": "Popup status line while a guided clip waits for the user to scroll the thread to the top (StatusLine.tsx)."
+  },
+  "toast_guided_pending": {
+    "message": "会話の一番上までスクロールすると、このクリップが完了します",
+    "description": "Informational (non-error) popup toast shown on the GUIDED_PENDING envelope (ClipTab.tsx)."
+  },
+  "guided_banner_collecting": {
+    "message": "$1 件の発言を収集しました。一番上までスクロールすると完了します",
+    "description": "Live counter line of the in-page guided-clip banner; $1 is the number of conversation turns collected so far (site-rules/capture/banner.ts).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "guided_banner_hint": {
+    "message": "共有ページは常に完全にクリップできます。共有リンクを作成して、そのページをクリップしてください。",
+    "description": "Guided-clip banner hint offering the share-page route as the no-scroll alternative (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_clip_now": {
+    "message": "今すぐクリップ（一部）",
+    "description": "Guided-clip banner button that clips the turns collected so far, accepting an incomplete conversation (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_dismiss": {
+    "message": "閉じる",
+    "description": "Guided-clip banner button that cancels the pending clip and removes the banner (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_saved": {
+    "message": "クリップを保存しました",
+    "description": "Guided-clip banner TERMINAL success line — the clip reached its destination (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_failed": {
+    "message": "このクリップを保存できませんでした",
+    "description": "Guided-clip banner TERMINAL failure line — the clip did not save; the underlying message renders below it (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_fragmented": {
+    "message": "一部のやり取りを並べ替えられませんでした",
+    "description": "Guided-clip banner line shown when the user accepts a PARTIAL clip whose precedence graph was fragmented — the turns are all present but their order could not be derived from observed adjacencies (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_gap": {
+    "message": "上のほうに抜けが見つかりました。もう一度その部分までスクロールして、抜けたやり取りを取り込んでください。",
+    "description": "Guided-clip banner line shown while collecting once a scroll DISCONTINUITY has been detected — it REPLACES the share-page hint, because \"scroll to the top\" is not actionable for a user who has already scrolled past content (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_partial": {
+    "message": "このクリップは一部だけです。会話の一部のやり取りが含まれていません。",
+    "description": "Guided-clip banner line, and the line written into the saved file, when the user accepts a clip whose completeness was never established — short, fragmented, or both (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_retry": {
+    "message": "再試行",
+    "description": "Guided-clip banner button that re-dispatches a finalize that failed (site-rules/capture/banner.ts)."
+  },
+  "ui_observe_from_load": {
+    "message": "AIチャットページを読み込み時から監視する",
+    "description": "Settings → Privacy observe-from-load group heading (Privacy.tsx, phase 07.1 plan 04)."
+  },
+  "ui_observe_from_load_helper": {
+    "message": "デフォルトはオフです。サイトをオンにすると、そのサイトのみへのアクセスを Chrome に要求し、会話ページの読み込み時点から Clipper がやり取りを収集できます。読みながらスクロールしたやり取りは収集済みになるため、クリップの完了が速くなります。データがブラウザの外に出ることはありません。オフにするとアクセスは即座に取り消されます。",
+    "description": "Settings → Privacy observe-from-load rationale (Privacy.tsx). PRIV-01 honesty copy — states exactly what the per-site grant allows."
+  },
+  "ui_action_enable": {
+    "message": "有効にする",
+    "description": "Settings → Privacy per-site observe-from-load enable button (Privacy.tsx)."
+  },
+  "ui_action_disable": {
+    "message": "無効にする",
+    "description": "Settings → Privacy per-site observe-from-load disable button (Privacy.tsx)."
+  },
+  "toast_observe_from_load_denied": {
+    "message": "$1 は有効になりませんでした。Chrome がこのサイトへのアクセスを許可しませんでした。",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast when the per-site host permission request was denied (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_off": {
+    "message": "$1 の読み込み時からの監視を停止しました。このサイトへのアクセスは取り消されました。",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast after turning observe-from-load off for a site (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_registration_failed": {
+    "message": "$1 を有効にできませんでした — 設定に失敗したため、Chrome が付与したアクセス権は取り消しました。",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast when the host permission WAS granted but registering the content script failed, so the grant was rolled back (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_off_batch_held": {
+    "message": "$1 is no longer observed from load. Access remains through your all-sites host access permission.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast after turning observe-from-load off while the multi-tab batch grant is held, which blocks a per-host revoke (Privacy.tsx). $1=site name."
+  },
+  "ui_note_name_format_variable_hint": {
+    "message": "テンプレート変数を使用できます。例：",
+    "description": "Leading text before the inline {{title|safe_name}} code sample in the note-name-format helper (General.tsx)."
+  },
+  "review_banner_body": {
+    "message": "$COUNT$ページをクリップしました。簡単なレビューを投稿すると、他のユーザーがClipperを見つけやすくなります。",
+    "description": "Plan 07-02 — Post-clip review-prompt banner body (D-41 anchor copy; UI-SPEC §Copywriting Contract). $1 is the local successful-clip count. Honest, non-incentivized ask; do NOT add satisfaction-gating or reward language (CWS policy).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "review_banner_rate": {
+    "message": "Chrome ウェブストアで評価する",
+    "description": "Plan 07-02 — Review-banner primary button; opens the published listing's reviews page in a new tab."
+  },
+  "review_banner_dismiss": {
+    "message": "今後表示しない",
+    "description": "Plan 07-02, revised in quick-260928-u9o — Review prompt permanent opt-out. Offered from the second ask onward, never on the first."
+  },
+  "review_banner_not_now": {
+    "message": "今はしない",
+    "description": "quick-260928-u9o — Review prompt snooze button (popup banner and in-page card). Hides the ask until 20 more successful clips. Not a permanent opt-out."
   }
 }

@@ -1,0 +1,1894 @@
+{
+  "appName": {
+    "message": "Markdown Web Clipper — Lưu trang web vào Obsidian & Ghi chú",
+    "description": "Extension display name (D-01). 55 chars; em-dash is U+2014. Comfortably under the 75-char per-locale CWS limit."
+  },
+  "appDesc": {
+    "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
+    "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
+  },
+  "ui_advanced": {
+    "message": "Nâng cao",
+    "description": "Settings sidebar section label."
+  },
+  "ui_general": {
+    "message": "Tổng quan",
+    "description": "Settings sidebar section label."
+  },
+  "ui_destinations": {
+    "message": "Các điểm đến",
+    "description": "Settings sidebar section label."
+  },
+  "ui_image_handling": {
+    "message": "Xử lý hình ảnh",
+    "description": "Settings sidebar section label."
+  },
+  "ui_privacy": {
+    "message": "Quyền riêng tư",
+    "description": "Settings sidebar section label."
+  },
+  "ui_shortcuts": {
+    "message": "Các phím tắt",
+    "description": "Settings sidebar section label."
+  },
+  "ui_site_rules": {
+    "message": "Quy định của trang web",
+    "description": "Settings sidebar section label."
+  },
+  "ui_templates": {
+    "message": "Mẫu",
+    "description": "Settings sidebar section label."
+  },
+  "ui_settings": {
+    "message": "Cài đặt",
+    "description": "Generic 'Settings' label."
+  },
+  "ui_settings_sections": {
+    "message": "Các phần cài đặt",
+    "description": "ARIA label for the Settings sidebar."
+  },
+  "ui_clipper_settings": {
+    "message": "Cài đặt Clipper",
+    "description": "Options page heading."
+  },
+  "ui_clip_all_tabs": {
+    "message": "Lưu tất cả các tab",
+    "description": "Popup batch button label."
+  },
+  "ui_more_clip_actions": {
+    "message": "Các thao tác clip khác",
+    "description": "Popup overflow-menu button label."
+  },
+  "ui_destination": {
+    "message": "Điểm đến",
+    "description": "Generic Destination label."
+  },
+  "ui_template": {
+    "message": "Mẫu",
+    "description": "Generic Template label."
+  },
+  "ui_extractor": {
+    "message": "Máy hút",
+    "description": "Generic Extractor label."
+  },
+  "ui_visibility": {
+    "message": "Khả năng hiển thị",
+    "description": "Gist visibility label."
+  },
+  "ui_theme": {
+    "message": "Chủ đề",
+    "description": "Theme picker label."
+  },
+  "ui_default": {
+    "message": "Mặc định",
+    "description": "Generic Default badge."
+  },
+  "ui_optional": {
+    "message": "(tùy chọn)",
+    "description": "Inline form-label suffix for optional fields."
+  },
+  "ui_default_extraction_mode": {
+    "message": "Chế độ trích xuất mặc định",
+    "description": "Settings → General label."
+  },
+  "ui_default_image_mode": {
+    "message": "Chế độ hình ảnh mặc định",
+    "description": "Settings → Image Handling label."
+  },
+  "ui_image_mode_base64_inline": {
+    "message": "Base64 nhúng",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto": {
+    "message": "Tự động",
+    "description": "Image mode option label."
+  },
+  "ui_image_mode_auto_per_tab": {
+    "message": "Tự động (theo từng tab)",
+    "description": "Image mode option label."
+  },
+  "ui_full_page": {
+    "message": "Toàn trang",
+    "description": "Extraction-mode option label."
+  },
+  "ui_article": {
+    "message": "Bài báo",
+    "description": "Extraction-mode option label."
+  },
+  "ui_selection": {
+    "message": "Lựa chọn",
+    "description": "Extraction-mode option label."
+  },
+  "ui_destination_obsidian_uri": {
+    "message": "URI Obsidian",
+    "description": "Destination option label."
+  },
+  "ui_destination_fsa_vault": {
+    "message": "FSA Vault",
+    "description": "Destination option label."
+  },
+  "ui_destination_download": {
+    "message": "Tải xuống",
+    "description": "Destination option label."
+  },
+  "ui_destination_copy": {
+    "message": "Sao chép",
+    "description": "Destination option label."
+  },
+  "ui_template_article": {
+    "message": "Bài viết (tích hợp sẵn)",
+    "description": "Template picker option label."
+  },
+  "ui_template_arxiv": {
+    "message": "arXiv (tích hợp sẵn)",
+    "description": "Template picker option label."
+  },
+  "ui_template_ai_chat": {
+    "message": "Trò chuyện bằng AI (tích hợp sẵn)",
+    "description": "Template picker option label."
+  },
+  "ui_template_auto_pick": {
+    "message": "Tự động (chọn mẫu tự động)",
+    "description": "Template picker option label."
+  },
+  "ui_add_rule": {
+    "message": "+ Thêm quy tắc",
+    "description": "Site Rules add button."
+  },
+  "ui_edit_rule": {
+    "message": "Chỉnh sửa quy tắc",
+    "description": "Site Rules edit button label."
+  },
+  "ui_add_template": {
+    "message": "+ Thêm mẫu",
+    "description": "Templates add button."
+  },
+  "ui_import_template": {
+    "message": "Nhập mẫu",
+    "description": "Templates import button label."
+  },
+  "ui_remove_selectors": {
+    "message": "Xóa các bộ chọn",
+    "description": "Site Rules editor field label."
+  },
+  "ui_template_json": {
+    "message": "Mẫu JSON",
+    "description": "Template editor field label."
+  },
+  "ui_yaml_frontmatter_editor": {
+    "message": "Trình soạn thảo phần đầu trang YAML",
+    "description": "ARIA label for YAML frontmatter CodeMirror editor."
+  },
+  "ui_toggle_frontmatter_section": {
+    "message": "Bật/tắt phần thông tin đầu trang",
+    "description": "ARIA label for frontmatter section toggle."
+  },
+  "ui_include_frontmatter_this_session": {
+    "message": "Bao gồm phần đầu trang (phiên này)",
+    "description": "Frontmatter inclusion toggle label."
+  },
+  "ui_live_preview": {
+    "message": "Xem trước trực tiếp",
+    "description": "Editor live-preview toggle label."
+  },
+  "ui_pick_folder": {
+    "message": "Chọn thư mục…",
+    "description": "FSA folder-picker button label."
+  },
+  "ui_open_in_obsidian": {
+    "message": "Mở trong Obsidian",
+    "description": "Action button label."
+  },
+  "ui_re_capture": {
+    "message": "Tái bắt giữ",
+    "description": "Re-capture button label."
+  },
+  "ui_copy_to_clipboard": {
+    "message": "Sao chép vào khay nhớ tạm",
+    "description": "Copy-to-clipboard button label."
+  },
+  "ui_download_as_md": {
+    "message": "Tải xuống dưới dạng .md",
+    "description": "Download .md button label."
+  },
+  "ui_clear_history": {
+    "message": "Xóa lịch sử",
+    "description": "Clear-history button label."
+  },
+  "ui_skip": {
+    "message": "Bỏ qua",
+    "description": "Generic Skip button label."
+  },
+  "ui_retry_failed": {
+    "message": "Lỗi khi thử lại",
+    "description": "Batch retry-failed button label."
+  },
+  "ui_import_anyway": {
+    "message": "Vẫn nhập khẩu",
+    "description": "Template-import override button label."
+  },
+  "ui_remember_on_this_computer": {
+    "message": "Ghi nhớ trên máy tính này",
+    "description": "GitHub PAT remember-me checkbox label."
+  },
+  "ui_status_clipping": {
+    "message": "Lưu trang",
+    "description": "Status badge label."
+  },
+  "ui_status_queued": {
+    "message": "Đang chờ xử lý",
+    "description": "Status badge label."
+  },
+  "ui_status_saved": {
+    "message": "Đã lưu",
+    "description": "Status badge label."
+  },
+  "ui_status_failed": {
+    "message": "Không thành công",
+    "description": "Status badge label."
+  },
+  "ui_status_skipped": {
+    "message": "Bỏ qua",
+    "description": "Status badge label."
+  },
+  "ui_status_cancelled": {
+    "message": "Đã hủy",
+    "description": "Status badge label."
+  },
+  "ui_status_signed_in": {
+    "message": "Đã đăng nhập",
+    "description": "GitHub Gist signed-in pill label."
+  },
+  "ui_status_loading": {
+    "message": "Đang tải…",
+    "description": "Generic loading indicator label."
+  },
+  "ui_visibility_public": {
+    "message": "Công khai",
+    "description": "Gist visibility option."
+  },
+  "ui_visibility_secret": {
+    "message": "Bí mật",
+    "description": "Gist visibility option."
+  },
+  "ui_field_page_title": {
+    "message": "Tiêu đề trang",
+    "description": "Form field label."
+  },
+  "ui_field_reference_url": {
+    "message": "URL tham khảo",
+    "description": "Form field label."
+  },
+  "ui_field_github_pat": {
+    "message": "GitHub PAT",
+    "description": "Form field label."
+  },
+  "ui_field_pat_helper": {
+    "message": "Mã thông báo truy cập cá nhân (hiển thị 4 ký tự cuối cùng)",
+    "description": "Helper text under GitHub PAT input."
+  },
+  "ui_field_pat_placeholder": {
+    "message": "ghp_…",
+    "description": "Placeholder for GitHub PAT input."
+  },
+  "ui_reset_to_defaults": {
+    "message": "Khôi phục về cài đặt mặc định",
+    "description": "Settings reset button label."
+  },
+  "ui_reset_to_defaults_confirm_title": {
+    "message": "Khôi phục về cài đặt mặc định?",
+    "description": "Reset-to-defaults confirmation dialog title."
+  },
+  "ui_reset_to_defaults_pending": {
+    "message": "Khôi phục về cài đặt mặc định…",
+    "description": "Reset button label during pending state."
+  },
+  "ui_reset_token_label": {
+    "message": "Nhập RESET",
+    "description": "Reset confirmation prompt label."
+  },
+  "ui_reset_token_helper": {
+    "message": "Nhập RESET (chữ in hoa) để xác nhận",
+    "description": "Reset confirmation helper text."
+  },
+  "ui_check_for_updates_disabled": {
+    "message": "Kiểm tra bản cập nhật (đã tắt)",
+    "description": "Disabled update-checker button label (manual updates ship via CWS)."
+  },
+  "toast_rule_deleted": {
+    "message": "Quy tắc đã bị xóa",
+    "description": "Toast on Site Rule delete."
+  },
+  "toast_rule_saved": {
+    "message": "Quy tắc đã được lưu",
+    "description": "Toast on Site Rule save."
+  },
+  "toast_rule_cloned": {
+    "message": "Đã sao chép thành quy tắc tùy chỉnh",
+    "description": "Toast on Site Rule clone."
+  },
+  "toast_template_deleted": {
+    "message": "Mẫu đã bị xóa",
+    "description": "Toast on Template delete."
+  },
+  "toast_template_saved": {
+    "message": "Mẫu đã được lưu",
+    "description": "Toast on Template save."
+  },
+  "toast_template_cloned": {
+    "message": "Đã sao chép thành mẫu người dùng",
+    "description": "Toast on Template clone."
+  },
+  "toast_template_file_too_large": {
+    "message": "Tệp mẫu vượt quá giới hạn 1MB",
+    "description": "Error toast on too-large template import."
+  },
+  "toast_template_built_in_readonly": {
+    "message": "Các mẫu có sẵn chỉ cho phép xem — hãy sử dụng tùy chọn “Lưu dưới dạng mẫu người dùng mới”",
+    "description": "Error toast on attempt to overwrite built-in template."
+  },
+  "toast_picker_cancelled": {
+    "message": "Đã hủy đơn hàng",
+    "description": "Toast on FSA picker cancel."
+  },
+  "toast_vault_cleared": {
+    "message": "Kho lưu trữ đã được xóa",
+    "description": "Toast on vault disconnect."
+  },
+  "toast_vault_row_cleared": {
+    "message": "Dòng \"Vault\" đã được xóa",
+    "description": "Toast on vault-row clear."
+  },
+  "toast_vault_re_selected": {
+    "message": "Thư mục kho lưu trữ đã được chọn lại — đã lưu.",
+    "description": "Toast on vault re-pick after permission revocation."
+  },
+  "toast_obsidian_vault_detected": {
+    "message": "đã phát hiện kho lưu trữ Obsidian",
+    "description": "Toast on auto-detected Obsidian vault folder."
+  },
+  "toast_copied_to_clipboard": {
+    "message": "Đã sao chép vào khay nhớ tạm",
+    "description": "Toast on copy-to-clipboard success."
+  },
+  "toast_re_copied_to_clipboard": {
+    "message": "Đã sao chép lại vào khay nhớ tạm",
+    "description": "Toast on re-copy success."
+  },
+  "toast_re_opened_in_obsidian": {
+    "message": "Đã mở cửa trở lại tại Obsidian",
+    "description": "Toast on re-open success."
+  },
+  "toast_re_captured": {
+    "message": "Được bắt lại",
+    "description": "Toast on re-capture success."
+  },
+  "toast_log_copied": {
+    "message": "Nhật ký đã được sao chép vào khay nhớ tạm",
+    "description": "Toast on debug-log copy success."
+  },
+  "toast_log_copy_failed": {
+    "message": "Không thể sao chép nhật ký vào khay nhớ tạm",
+    "description": "Error toast on debug-log copy failure."
+  },
+  "toast_debug_logs_cleared": {
+    "message": "Nhật ký gỡ lỗi đã được xóa",
+    "description": "Toast on debug-log clear."
+  },
+  "toast_settings_reset": {
+    "message": "Tất cả cài đặt của Clipper sẽ được khôi phục về mặc định",
+    "description": "Toast on full settings reset."
+  },
+  "toast_long_clip_clipboard_obsidian_uri": {
+    "message": "Clip dài — được sao chép vào khay nhớ tạm. Mở qua URI Nâng cao trong Obsidian.",
+    "description": "Toast on long-clip clipboard fallback."
+  },
+  "toast_long_clip_saved_obsidian": {
+    "message": "Ghi chú dài — được lưu vào vault và mở trong Obsidian.",
+    "description": "Toast on long-clip vault-save + Obsidian-open success."
+  },
+  "toast_vault_access_denied": {
+    "message": "Bị từ chối truy cập vào kho lưu trữ — nhấp vào \"Lưu lại\" để thử lại",
+    "description": "Toast on FSA permission-denied during save."
+  },
+  "toast_vault_not_configured": {
+    "message": "Vault chưa được cấu hình — hãy chọn lại thư mục trong tab Clip",
+    "description": "Toast on missing FSA vault configuration."
+  },
+  "toast_original_fsa_save_not_found": {
+    "message": "Không tìm thấy bản lưu FSA gốc — hãy \"clip\" lại để thiết lập lại",
+    "description": "Toast on missing original-save reference."
+  },
+  "toast_no_tabs_to_clip": {
+    "message": "Không có tab nào để \"clip\" trong cửa sổ hiện tại",
+    "description": "Toast on empty-tab-list batch attempt."
+  },
+  "toast_open_webpage_first": {
+    "message": "Hãy mở trang web trong một tab khác trước, sau đó thử nhấp vào tab đó một lần nữa",
+    "description": "Toast on FSA pick attempt with no qualifying tab."
+  },
+  "toast_multi_tab_access_revoked": {
+    "message": "All-sites host access revoked",
+    "description": "Toast on host-access (<all_urls>) revocation event."
+  },
+  "toast_stopping_after_in_flight": {
+    "message": "Dừng lại sau khi các tab hiện tại hoàn tất — các tab đang mở sẽ được lưu lại bình thường.",
+    "description": "Toast on user-initiated batch stop."
+  },
+  "toast_defuddle_low_content": {
+    "message": "Defuddle không tìm thấy nhiều nội dung — đang chuyển sang chế độ Toàn màn hình.",
+    "description": "Toast on Defuddle fallback to full-page extraction."
+  },
+  "toast_cloud_sync_acknowledged": {
+    "message": "Đã xác nhận đồng bộ hóa trên đám mây",
+    "description": "Toast on cloud-sync warning ack."
+  },
+  "ui_no_log_entries_yet": {
+    "message": "Chưa có mục nhật ký nào.",
+    "description": "Empty-state copy in debug log viewer."
+  },
+  "ui_no_vault_configured": {
+    "message": "Chưa có kho lưu trữ nào được cấu hình.",
+    "description": "Empty-state copy when no FSA vault is set."
+  },
+  "ui_obsidian_uri_helper_long_clip_clipboard": {
+    "message": "Lưu qua Tải xuống — xác nhận",
+    "description": "Helper text shown when destination is forced to Download for long clips."
+  },
+  "ui_obsidian_vault_warning": {
+    "message": "Thư mục này không phải là kho lưu trữ (vault) của Obsidian.",
+    "description": "Warning text when picked FSA folder is not an Obsidian vault."
+  },
+  "ui_multi_tab_batch": {
+    "message": "All-sites host access (advanced capture)",
+    "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
+  },
+  "ui_tab_clip": {
+    "message": "Clip",
+    "description": "Popup TabsTrigger label for the Clip tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_edit": {
+    "message": "Chỉnh sửa",
+    "description": "Popup TabsTrigger label/aria for the Edit tab (entrypoints/popup/App.tsx)."
+  },
+  "ui_tab_settings": {
+    "message": "Cài đặt",
+    "description": "Popup TabsTrigger label for the Settings tab (entrypoints/popup/App.tsx). Distinct from `ui_settings` to allow translators a shorter form for tab strips."
+  },
+  "ui_opening_settings": {
+    "message": "Đang mở cài đặt…",
+    "description": "Popup transient TabsContent body shown while window.close() dispatches (entrypoints/popup/App.tsx)."
+  },
+  "ui_status_extracting": {
+    "message": "Đang trích xuất…",
+    "description": "Popup status line during page extraction (entrypoints/popup/components/StatusLine.tsx)."
+  },
+  "ui_status_converting": {
+    "message": "Đang chuyển đổi…",
+    "description": "Popup status line during HTML→Markdown conversion (StatusLine.tsx)."
+  },
+  "ui_status_saving": {
+    "message": "Đang lưu…",
+    "description": "Popup status line during save dispatch (StatusLine.tsx)."
+  },
+  "ui_status_clipping_ellipsis": {
+    "message": "Đang lưu…",
+    "description": "Batch row status while a tab is being clipped (entrypoints/batch/App.tsx). Distinct from `ui_status_clipping` (Phase 1 status badge — no ellipsis)."
+  },
+  "ui_status_validating": {
+    "message": "Đang xác thực…",
+    "description": "Status badge while a token / form value is validating (Destinations.tsx, similar)."
+  },
+  "ui_status_downloading_images": {
+    "message": "Tải xuống hình ảnh: $1 / $2…",
+    "description": "Popup status line during image-fetch phase (StatusLine.tsx). $1=current, $2=total.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "ui_status_rendering": {
+    "message": "(đang hiển thị…)",
+    "description": "Inline preview indicator while TemplateEditor renders the live preview (TemplateEditor.tsx)."
+  },
+  "ui_token_count_empty": {
+    "message": "— token",
+    "description": "TokenFooter empty-state copy before first clip (entrypoints/popup/components/TokenFooter.tsx). Em-dash is U+2014."
+  },
+  "ui_token_count_estimate": {
+    "message": "~ Các mã thông báo$1",
+    "description": "TokenFooter estimate format after a clip (TokenFooter.tsx). $1 is the locale-formatted token count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1,200"
+      }
+    }
+  },
+  "ui_path_chip_vault_aria": {
+    "message": "Vault: $1",
+    "description": "PathChip aria-label format (entrypoints/popup/components/PathChip.tsx). $1 is the vault folder name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_change_folder_ellipsis": {
+    "message": "Thay đổi thư mục…",
+    "description": "PathChip / DestinationRow dropdown item to re-trigger the FSA picker (PathChip.tsx)."
+  },
+  "ui_change_folder": {
+    "message": "Thay đổi thư mục",
+    "description": "Settings → Destinations button label without ellipsis (Destinations.tsx)."
+  },
+  "ui_clear": {
+    "message": "Xóa",
+    "description": "Generic Clear action label (PathChip dropdown destructive item; Destinations clear button)."
+  },
+  "ui_cloud_sync_alert_title": {
+    "message": "Thư mục này nằm trong thư mục $1.",
+    "description": "CloudSyncAlert dialog title (entrypoints/popup/components/CloudSyncAlert.tsx). $1 is the cloud-sync service name.",
+    "placeholders": {
+      "service": {
+        "content": "$1",
+        "example": "iCloud Drive"
+      }
+    }
+  },
+  "ui_cloud_sync_alert_body": {
+    "message": "Các xung đột đồng bộ hóa có thể làm hỏng ghi chú khi đang soạn thảo.",
+    "description": "CloudSyncAlert dialog body (CloudSyncAlert.tsx)."
+  },
+  "ui_cloud_sync_alert_body_long": {
+    "message": "Xung đột đồng bộ hóa có thể làm hỏng ghi chú đang được soạn thảo. Chúng tôi sẽ tiếp tục với bước kiểm tra tiếp theo nếu bạn tiếp tục.",
+    "description": "Settings → Destinations cloud-sync long-form alert body (Destinations.tsx)."
+  },
+  "ui_pick_different_folder": {
+    "message": "Chọn một thư mục khác",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — re-pick the FSA folder."
+  },
+  "ui_use_it_anyway": {
+    "message": "Dù sao thì cứ dùng đi",
+    "description": "CloudSyncAlert / ObsidianBridgeAlert / Destinations action — proceed with the chosen folder."
+  },
+  "ui_obsidian_vault_warning_body": {
+    "message": "Bạn có thể lưu tệp tại đây, nhưng \"Mở trong Obsidian\" sẽ không thể mở chúng. Để sử dụng đích đến Obsidian, hãy chọn thư mục kho lưu trữ Obsidian của bạn thay thế.",
+    "description": "ObsidianBridgeAlert body explaining the vault mismatch (ObsidianBridgeAlert.tsx, Destinations.tsx)."
+  },
+  "ui_save_to_vault_tooltip": {
+    "message": "Lưu vào vault — $1",
+    "description": "DestinationRow vault button tooltip when configured (entrypoints/popup/components/DestinationRow.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "ui_save_to_vault": {
+    "message": "Lưu vào vault",
+    "description": "DestinationRow vault button aria-label when configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder_tooltip": {
+    "message": "Chọn thư mục vault…",
+    "description": "DestinationRow vault button tooltip when not configured (DestinationRow.tsx)."
+  },
+  "ui_choose_vault_folder": {
+    "message": "Chọn thư mục lưu trữ",
+    "description": "DestinationRow vault button aria-label when not configured (DestinationRow.tsx)."
+  },
+  "ui_image_mode_skip": {
+    "message": "Bỏ qua hình ảnh",
+    "description": "ImageModeControl segment label — skip image fetching (entrypoints/popup/components/ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference": {
+    "message": "URL tham khảo",
+    "description": "ImageModeControl segment label — keep image references as URLs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_reference_default": {
+    "message": "URL tham chiếu (mặc định)",
+    "description": "ImageModeControl segment tooltip text for the default mode (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64": {
+    "message": "Base64 nhúng",
+    "description": "ImageModeControl segment label — inline images as base64 data URIs (ImageModeControl.tsx)."
+  },
+  "ui_image_mode_inline_base64_tooltip": {
+    "message": "Base64 nhúng (mỗi đoạn ≤200KB)",
+    "description": "ImageModeControl segment tooltip explaining base64 size cap (ImageModeControl.tsx)."
+  },
+  "ui_frontmatter_section_header": {
+    "message": "$1 Phần đầu trang (YAML, các khóa $2)",
+    "description": "FrontmatterSection collapsible header (entrypoints/popup/components/FrontmatterSection.tsx). $1=▸/▾ disclosure arrow, $2=key count.",
+    "placeholders": {
+      "arrow": {
+        "content": "$1",
+        "example": "▾"
+      },
+      "count": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "ui_include_frontmatter_this_session_aria": {
+    "message": "Bao gồm phần đầu trang trong phiên này",
+    "description": "FrontmatterSection toggle aria-label (FrontmatterSection.tsx). Distinct from `ui_include_frontmatter_this_session` (visible label has parens)."
+  },
+  "error_invalid_yaml_at_line": {
+    "message": "YAML không hợp lệ tại dòng $1: $2",
+    "description": "FrontmatterSection inline YAML parse-error (FrontmatterSection.tsx). $1=line number, $2=parser reason.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "missing colon"
+      }
+    }
+  },
+  "error_paste_token_to_continue": {
+    "message": "Dán mã xác thực của bạn để tiếp tục",
+    "description": "GistPatPrompt + Destinations inline error when token field is empty (GistPatPrompt.tsx, Destinations.tsx)."
+  },
+  "ui_remember_pat_visible_label": {
+    "message": "Ghi nhớ trên máy tính này (mức độ bảo mật thấp hơn)",
+    "description": "GistPatPrompt visible label for the Remember toggle (GistPatPrompt.tsx). Distinct from `ui_remember_on_this_computer` (aria-label, no parens)."
+  },
+  "ui_remember_pat_local_storage": {
+    "message": "Hãy lưu PAT này vào bộ nhớ cục bộ",
+    "description": "Settings → Destinations remember-token toggle label (Destinations.tsx)."
+  },
+  "ui_pat_helper_off_by_default": {
+    "message": "Mặc định là TẮT. Khi bật, mã thông báo của bạn sẽ vẫn tồn tại sau khi khởi động lại trình duyệt nhưng được lưu trữ trên đĩa dưới dạng văn bản thuần túy. Hãy tắt tính năng này để xóa ngay bản sao đã lưu.",
+    "description": "Destinations Remember-PAT helper text (Destinations.tsx)."
+  },
+  "ui_sign_in": {
+    "message": "Đăng nhập",
+    "description": "GistPatPrompt submit button label (GistPatPrompt.tsx)."
+  },
+  "ui_sign_out": {
+    "message": "Đăng xuất",
+    "description": "Settings → Destinations sign-out action (Destinations.tsx)."
+  },
+  "ui_get_a_token_link": {
+    "message": "Nhận mã thông báo →",
+    "description": "GistPatPrompt link to GitHub PAT creation (GistPatPrompt.tsx, Destinations.tsx). Arrow is U+2192."
+  },
+  "ui_add_token": {
+    "message": "Thêm mã thông báo",
+    "description": "Settings → Destinations action to add a new GitHub PAT (Destinations.tsx)."
+  },
+  "ui_update_token": {
+    "message": "Cập nhật mã thông báo",
+    "description": "Settings → Destinations action to replace an existing PAT (Destinations.tsx)."
+  },
+  "ui_loading_editor": {
+    "message": "Đang tải trình soạn thảo…",
+    "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
+  },
+  "ui_re_save_to_vault": {
+    "message": "Lưu lại vào Vault",
+    "description": "EditTab Re-save button label (entrypoints/popup/components/EditTab.tsx)."
+  },
+  "ui_re_copy": {
+    "message": "Sao chép lại",
+    "description": "EditTab Re-copy button label (EditTab.tsx)."
+  },
+  "ui_re_open_in_obsidian": {
+    "message": "Lưu lại và mở trong Obsidian",
+    "description": "EditTab Re-save+open button label (SharedEditorCore.tsx). Re-save persists mdDraft to vault (long clip) OR re-emits obsidian://new (short clip) before opening. TODO(i18n): de/es/fr/ja/pt_BR/ru/zh_CN still carry the pre-fix 'Re-open' wording; roll out via existing translation workflow. Distinct from `toast_re_opened_in_obsidian` (toast text — past tense)."
+  },
+  "ui_save_new_copy": {
+    "message": "Lưu bản sao mới",
+    "description": "EditTab Save-new-copy button label (EditTab.tsx)."
+  },
+  "toast_re_saved_as": {
+    "message": "Đã lưu lại dưới tên “$1”",
+    "description": "EditTab toast on successful Re-save (EditTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_re_save_failed": {
+    "message": "Không thể lưu lại",
+    "description": "EditTab toast on Re-save error (EditTab.tsx)."
+  },
+  "toast_copy_failed": {
+    "message": "Sao chép không thành công",
+    "description": "EditTab toast on Re-copy error (EditTab.tsx)."
+  },
+  "toast_download_failed": {
+    "message": "Tải xuống không thành công",
+    "description": "EditTab + ClipTab toast on Download-as-md error (EditTab.tsx, ClipTab.tsx)."
+  },
+  "toast_obsidian_open_failed": {
+    "message": "Không thể mở Obsidian",
+    "description": "EditTab toast on Re-open-in-Obsidian error (EditTab.tsx)."
+  },
+  "toast_saved_new_copy": {
+    "message": "Đã lưu bản sao mới $1",
+    "description": "EditTab toast on Save-new-copy success (EditTab.tsx). $1 = ' as <filename>.md' OR empty when filename absent.",
+    "placeholders": {
+      "filename_suffix": {
+        "content": "$1",
+        "example": " as note.md"
+      }
+    }
+  },
+  "error_no_active_tab": {
+    "message": "Không có tab nào đang hoạt động",
+    "description": "ClipTab inline error when chrome.tabs.query returns no active tab (entrypoints/popup/components/ClipTab.tsx)."
+  },
+  "error_capture_returned_no_response": {
+    "message": "Lệnh Capture không trả về phản hồi nào",
+    "description": "ClipTab inline error when content-script CLIP_TAB returns nothing (ClipTab.tsx)."
+  },
+  "error_sw_returned_no_response": {
+    "message": "SW không trả về phản hồi nào",
+    "description": "ClipTab inline error when SW message round-trip is empty (ClipTab.tsx)."
+  },
+  "error_unknown": {
+    "message": "Lỗi không xác định",
+    "description": "ClipTab generic fallback for missing error message (ClipTab.tsx)."
+  },
+  "toast_couldnt_clip_this_page": {
+    "message": "Không thể \"clip\" trang này",
+    "description": "ClipTab error toast title (ClipTab.tsx)."
+  },
+  "toast_action_copy_debug_log": {
+    "message": "Sao chép nhật ký gỡ lỗi",
+    "description": "ClipTab error toast action label — copies the debug log to clipboard (ClipTab.tsx)."
+  },
+  "toast_could_not_open_folder_picker": {
+    "message": "Không thể mở trình chọn thư mục: $1",
+    "description": "ClipTab + batch toast on FSA picker failure (ClipTab.tsx, batch/App.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "toast_image_cap_exceeded": {
+    "message": "Đã lưu các hình ảnh từ $1 / $2 — trang này đã vượt quá giới hạn số lượng hình ảnh tại $3",
+    "description": "ClipTab success toast when image-cap warning fires (ClipTab.tsx). $1=saved, $2=requested, $3=cap.",
+    "placeholders": {
+      "saved": {
+        "content": "$1",
+        "example": "10"
+      },
+      "requested": {
+        "content": "$2",
+        "example": "12"
+      },
+      "cap": {
+        "content": "$3",
+        "example": "10"
+      }
+    }
+  },
+  "toast_images_kept_as_urls": {
+    "message": "Đã lưu — $1 trong số $2 hình ảnh được lưu dưới dạng URL",
+    "description": "ClipTab success toast when some images fell back to reference URLs (ClipTab.tsx). $1=kept, $2=total.",
+    "placeholders": {
+      "kept": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "toast_saved_to_vault_format": {
+    "message": "Đã lưu vào $1 / $2",
+    "description": "ClipTab vault-save success toast (ClipTab.tsx). $1=vault folder name, $2=filename.",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "MyVault"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_saved_as_filename": {
+    "message": "Đã lưu dưới tên “$1”",
+    "description": "ClipTab download-save success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_couldnt_save_file": {
+    "message": "Không thể lưu tệp",
+    "description": "ClipTab download-save error toast (ClipTab.tsx)."
+  },
+  "toast_vault_access_lost_mid_save": {
+    "message": "Mất quyền truy cập vào kho lưu trữ khi đang lưu — nhấp vào kho lưu trữ một lần nữa để thử lại.",
+    "description": "ClipTab toast when FSA permission is lost during save (ClipTab.tsx)."
+  },
+  "toast_opened_in_obsidian_format": {
+    "message": "Được đăng trên Obsidian — $1",
+    "description": "ClipTab Obsidian-open success toast (ClipTab.tsx). $1=filename.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "note.md"
+      }
+    }
+  },
+  "toast_action_learn_about_advanced_uri": {
+    "message": "Tìm hiểu về URI nâng cao",
+    "description": "ClipTab long-clip-clipboard toast action label (ClipTab.tsx)."
+  },
+  "toast_action_open": {
+    "message": "Mở",
+    "description": "Generic toast action label — open the just-created resource (e.g. Gist) (ClipTab.tsx)."
+  },
+  "toast_github_rate_limit_with_retry": {
+    "message": "Đã đạt đến giới hạn số lần truy cập trên GitHub — hãy thử lại sau khoảng $1s",
+    "description": "ClipTab toast on Gist rate-limit with Retry-After (ClipTab.tsx). $1=seconds.",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "60"
+      }
+    }
+  },
+  "toast_github_rate_limit_no_retry": {
+    "message": "Đã đạt đến giới hạn số lần truy cập trên GitHub — vui lòng thử lại sau",
+    "description": "ClipTab toast on Gist rate-limit without Retry-After (ClipTab.tsx)."
+  },
+  "toast_action_open_privacy": {
+    "message": "Mở mục Quyền riêng tư →",
+    "description": "ClipTab toast action label — opens Settings → Privacy (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_clip_selected_tabs": {
+    "message": "Lưu các tab đã chọn",
+    "description": "ClipTab dropdown item — clip only highlighted tabs (ClipTab.tsx)."
+  },
+  "ui_enable_in_settings_privacy": {
+    "message": "Bật tính năng này trong Cài đặt → Quyền riêng tư",
+    "description": "ClipTab inline disabled-state hint when batch lacks all-urls permission (ClipTab.tsx). Arrow is U+2192."
+  },
+  "ui_confirm_switching_templates_will_discard_yaml": {
+    "message": "Việc chuyển sang mẫu khác sẽ làm mất các chỉnh sửa YAML của bạn — Tiếp tục chứ?",
+    "description": "ClipTab window.confirm() prompt when changing templates with unsaved YAML edits (ClipTab.tsx)."
+  },
+  "ui_badge_built_in": {
+    "message": "tích hợp sẵn",
+    "description": "Badge label for built-in templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_badge_user": {
+    "message": "người dùng",
+    "description": "Badge label for user-authored templates / site rules (ClipTab.tsx, Templates.tsx, SiteRuleEditor.tsx, TemplateEditor.tsx)."
+  },
+  "ui_extraction_mode_auto": {
+    "message": "Tự động",
+    "description": "ClipTab + Settings → General extraction-mode segment label (ClipTab.tsx, General.tsx). Distinct from `ui_image_mode_auto` and `ui_template_auto_pick` — translators may localize differently per context."
+  },
+  "ui_anonymous_error_reports": {
+    "message": "Gửi báo cáo lỗi ẩn danh (chức năng Sentry có thể chọn tham gia)",
+    "description": "Settings → Privacy Switch label (entrypoints/options/sections/Privacy.tsx)."
+  },
+  "ui_anonymous_error_reports_helper": {
+    "message": "Mặc định là tắt. Khi được bật, các báo cáo sự cố chỉ bao gồm ngăn xếp lỗi và phiên bản tiện ích mở rộng — không bao gồm nội dung trang, URL hay văn bản do người dùng soạn thảo.",
+    "description": "Settings → Privacy helper text under the Sentry switch (Privacy.tsx). LEGAL-adjacent — verbatim per RESEARCH §3.1."
+  },
+  "ui_check_for_updates_disabled_v1": {
+    "message": "Kiểm tra các bản cập nhật (đã bị vô hiệu hóa trong phiên bản v1)",
+    "description": "Settings → Privacy visible Switch label (Privacy.tsx). Distinct from `ui_check_for_updates_disabled` (aria-label without ' in v1')."
+  },
+  "ui_chrome_auto_updates_helper": {
+    "message": "Chrome tự động cập nhật tiện ích mở rộng. Phiên bản v1 không tích hợp cơ sở hạ tầng gọi từ xa (PRIV-02 — chính sách cấm gọi từ xa).",
+    "description": "Settings → Privacy helper text under the disabled-update switch (Privacy.tsx)."
+  },
+  "ui_status_label": {
+    "message": "Trạng thái:",
+    "description": "Settings → Privacy multi-tab batch status row label prefix (Privacy.tsx)."
+  },
+  "ui_status_granted": {
+    "message": "✓ Được chấp thuận",
+    "description": "Settings → Privacy multi-tab status when permission is granted (Privacy.tsx)."
+  },
+  "ui_status_not_granted": {
+    "message": "✗ Không được chấp thuận",
+    "description": "Settings → Privacy multi-tab status when permission is not granted (Privacy.tsx)."
+  },
+  "ui_action_revoke": {
+    "message": "Hủy bỏ",
+    "description": "Settings → Privacy revoke-permission button (Privacy.tsx)."
+  },
+  "ui_action_grant": {
+    "message": "Grant",
+    "description": "Settings → Privacy grant-permission button (Privacy.tsx)."
+  },
+  "ui_multi_tab_capture_rationale": {
+    "message": "Advanced capture of dynamic and single-page apps needs Chrome's \"Read your data on all websites\" permission. It stays off by default; without it, clipping still works on the page you are viewing.",
+    "description": "Settings → Privacy <all_urls> host-access rationale (Privacy.tsx). LEGAL-adjacent."
+  },
+  "ui_clear_history_helper": {
+    "message": "Mỗi nút sẽ xóa một khu vực lưu trữ. Các thao tác này đều không ảnh hưởng đến các Mẫu (Templates) hay Quy tắc trang web (Site Rules) của bạn — hãy sử dụng tùy chọn “Đặt lại về mặc định” trong phần Nâng cao để xóa hoàn toàn dữ liệu.",
+    "description": "Settings → Privacy clear-history helper paragraph (Privacy.tsx). NOTE: source has &rsquo; / &ldquo; / &rdquo; HTML entities; this catalog stores decoded forms ('/\")."
+  },
+  "ui_clear_fsa_vault_row": {
+    "message": "Xóa hàng kho FSA",
+    "description": "Settings → Privacy clear-vault button (Privacy.tsx)."
+  },
+  "ui_clear_last_used_destinations_modes": {
+    "message": "Xóa các điểm đến và phương tiện di chuyển đã sử dụng gần đây nhất",
+    "description": "Settings → Privacy clear-destinations button (Privacy.tsx)."
+  },
+  "ui_clear_debug_logs": {
+    "message": "Xóa nhật ký gỡ lỗi",
+    "description": "Settings → Privacy clear-logs button (Privacy.tsx)."
+  },
+  "toast_failed_to_clear_vault": {
+    "message": "Không thể xóa kho lưu trữ: $1",
+    "description": "Settings → Privacy clear-vault error toast (Privacy.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "toast_last_used_preferences_cleared": {
+    "message": "Các tùy chọn được sử dụng gần đây nhất đã bị xóa (các nguồn từ $1)",
+    "description": "Settings → Privacy clear-destinations success toast (Privacy.tsx). $1=number of origins cleared.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "toast_generic_failure": {
+    "message": "Không thành công: $1",
+    "description": "Generic operation-failed toast (Destinations.tsx, Privacy.tsx, batch/App.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "unknown error"
+      }
+    }
+  },
+  "ui_theme_system": {
+    "message": "Hệ thống",
+    "description": "Settings → General theme RadioGroup option (entrypoints/options/sections/General.tsx)."
+  },
+  "ui_theme_light": {
+    "message": "Ánh sáng",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_theme_dark": {
+    "message": "Tối",
+    "description": "Settings → General theme RadioGroup option (General.tsx)."
+  },
+  "ui_default_destination_label": {
+    "message": "Điểm đến mặc định",
+    "description": "Settings → General default-destination Select label (General.tsx)."
+  },
+  "ui_default_destination_helper": {
+    "message": "Khi bạn kích hoạt tính năng \"clip\" mặc định, hãy lưu tại đây.",
+    "description": "Settings → General default-destination helper text (General.tsx)."
+  },
+  "ui_default_template_label": {
+    "message": "Mẫu mặc định",
+    "description": "Settings → General default-template Select label (General.tsx)."
+  },
+  "ui_default_template_helper": {
+    "message": "Được sử dụng khi không có quy tắc trang web hoặc tính năng tự động chọn nào phù hợp. Plan-07 bổ sung các mẫu của người dùng vào đây.",
+    "description": "Settings → General default-template helper text (General.tsx)."
+  },
+  "ui_default_note_name_format": {
+    "message": "Định dạng tên ghi chú mặc định",
+    "description": "Settings → General default-note-name-format Input label (General.tsx)."
+  },
+  "ui_include_frontmatter_by_default": {
+    "message": "Tự động chèn phần đầu trang theo mặc định",
+    "description": "Settings → General Switch label (General.tsx)."
+  },
+  "ui_include_frontmatter_helper": {
+    "message": "Khi bật tính năng này, các clip mới sẽ tự động bao gồm khối YAML frontmatter. Bạn vẫn có thể bật/tắt tính năng này cho từng clip trong cửa sổ bật lên.",
+    "description": "Settings → General include-frontmatter helper text (General.tsx)."
+  },
+  "ui_loading_shortcuts": {
+    "message": "Đang tải các phím tắt…",
+    "description": "Settings → Shortcuts loading placeholder (entrypoints/options/sections/Shortcuts.tsx)."
+  },
+  "ui_no_binding": {
+    "message": "Không có ràng buộc",
+    "description": "Settings → Shortcuts row text when no key is bound (Shortcuts.tsx)."
+  },
+  "ui_rebind_in_chrome": {
+    "message": "Gán lại phím tắt trong Chrome",
+    "description": "Settings → Shortcuts row button (Shortcuts.tsx)."
+  },
+  "ui_shortcuts_helper": {
+    "message": "Chrome yêu cầu người dùng thiết lập lại phím tắt trực tiếp trên trang cài đặt của trình duyệt. Nhấp vào “Thiết lập lại phím tắt trong Chrome” trên bất kỳ hàng nào để mở trang này — các thay đổi sẽ có hiệu lực ngay lập tức, không cần khởi động lại tiện ích mở rộng.",
+    "description": "Settings → Shortcuts helper paragraph (Shortcuts.tsx)."
+  },
+  "ui_action_save": {
+    "message": "Lưu",
+    "description": "Generic Save button label (TemplateEditor.tsx, SiteRuleEditor.tsx)."
+  },
+  "ui_action_cancel": {
+    "message": "Hủy",
+    "description": "Generic Cancel button label (Advanced.tsx, Destinations.tsx, Templates.tsx)."
+  },
+  "ui_action_delete": {
+    "message": "Xóa",
+    "description": "Generic Delete button label (SiteRules.tsx, Templates.tsx)."
+  },
+  "ui_action_export": {
+    "message": "Xuất khẩu",
+    "description": "Generic Export button label (Templates.tsx)."
+  },
+  "ui_action_import": {
+    "message": "Nhập khẩu",
+    "description": "Generic Import button label (Templates.tsx)."
+  },
+  "ui_action_remove": {
+    "message": "Xóa",
+    "description": "Generic Remove button label (SiteRuleEditor.tsx)."
+  },
+  "ui_action_refresh": {
+    "message": "Làm mới",
+    "description": "Settings → Advanced refresh button (Advanced.tsx)."
+  },
+  "ui_back_to_templates": {
+    "message": "← Quay lại các mẫu",
+    "description": "Settings → Templates editor breadcrumb (TemplateEditor.tsx). Arrow is U+2190."
+  },
+  "ui_back_to_site_rules": {
+    "message": "← Quay lại quy định của trang web",
+    "description": "Settings → Site Rules editor breadcrumb (SiteRuleEditor.tsx). Arrow is U+2190."
+  },
+  "ui_save_as_user_template": {
+    "message": "Lưu dưới dạng mẫu người dùng",
+    "description": "TemplateEditor save action when editing a built-in (TemplateEditor.tsx)."
+  },
+  "ui_save_as_new_user_template": {
+    "message": "Lưu dưới dạng mẫu người dùng mới",
+    "description": "TemplateEditor clone action (TemplateEditor.tsx)."
+  },
+  "ui_save_as_custom_rule": {
+    "message": "Lưu dưới dạng quy tắc tùy chỉnh",
+    "description": "SiteRuleEditor save action when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_save_as_new_custom_rule": {
+    "message": "Lưu dưới dạng quy tắc tùy chỉnh mới",
+    "description": "SiteRuleEditor clone action (SiteRuleEditor.tsx)."
+  },
+  "ui_test_on_current_tab": {
+    "message": "Kiểm tra trên tab hiện tại",
+    "description": "SiteRuleEditor test-rule button (SiteRuleEditor.tsx)."
+  },
+  "ui_pick_on_tab": {
+    "message": "Chọn tab",
+    "description": "SiteRuleEditor pick-selector-on-page button (SiteRuleEditor.tsx)."
+  },
+  "ui_url_pattern_glob_label": {
+    "message": "Mẫu URL (mẫu khớp của Chrome)",
+    "description": "SiteRuleEditor URL-pattern Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_content_selector_label": {
+    "message": "Bộ chọn nội dung",
+    "description": "SiteRuleEditor content-selector Input label (SiteRuleEditor.tsx)."
+  },
+  "ui_when_set_defuddle_helper": {
+    "message": "Khi được thiết lập, Defuddle sẽ giới hạn phạm vi trích xuất ở phần tử này. Để trống để Defuddle tự động chọn.",
+    "description": "SiteRuleEditor content-selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_no_remove_selectors_helper": {
+    "message": "Không loại bỏ các bộ chọn. Thêm các phần tử (ví dụ: vị trí quảng cáo, thanh bên) cần được loại bỏ trước khi trích xuất.",
+    "description": "SiteRuleEditor empty-state for remove-selectors (SiteRuleEditor.tsx)."
+  },
+  "ui_add_remove_selector": {
+    "message": "+ Thêm/Xóa bộ chọn",
+    "description": "SiteRuleEditor add-remove-selector button (SiteRuleEditor.tsx)."
+  },
+  "ui_template_binding_label": {
+    "message": "Ràng buộc mẫu",
+    "description": "SiteRuleEditor template-binding selector label (SiteRuleEditor.tsx)."
+  },
+  "ui_built_in_rule_read_only": {
+    "message": "Quy tắc tích hợp sẵn — chỉ đọc.",
+    "description": "SiteRuleEditor banner when editing a built-in (SiteRuleEditor.tsx)."
+  },
+  "ui_read_only_override_helper": {
+    "message": "Chỉ đọc. Để ghi đè, hãy thêm một quy tắc tùy chỉnh có cùng mẫu URL, hoặc nhấp vào một quy tắc có sẵn để sao chép.",
+    "description": "SiteRules built-in card helper (SiteRules.tsx)."
+  },
+  "ui_rule_not_found": {
+    "message": "Không tìm thấy quy tắc. Có thể quy tắc đó đã bị xóa.",
+    "description": "SiteRuleEditor missing-rule message (SiteRuleEditor.tsx)."
+  },
+  "ui_template_not_found": {
+    "message": "Không tìm thấy mẫu. Có thể mẫu này đã bị xóa.",
+    "description": "TemplateEditor missing-template message (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_read_only": {
+    "message": "Các mẫu có sẵn là chỉ đọc.",
+    "description": "TemplateEditor read-only banner (TemplateEditor.tsx)."
+  },
+  "ui_sample_article_title": {
+    "message": "Tiêu đề bài báo mẫu",
+    "description": "TemplateEditor preview-fixture title (TemplateEditor.tsx)."
+  },
+  "ui_sample_description_for_preview": {
+    "message": "Mô tả mẫu để xem trước.",
+    "description": "TemplateEditor preview-fixture description (TemplateEditor.tsx)."
+  },
+  "ui_preview_uses_last_clipped_helper": {
+    "message": "Chức năng Xem trước sẽ sử dụng trang web cuối cùng bạn đã \"clip\" nếu có sẵn, nếu không sẽ sử dụng một trang mẫu.",
+    "description": "TemplateEditor preview helper (TemplateEditor.tsx)."
+  },
+  "ui_built_in_templates_ship_helper": {
+    "message": "Các mẫu có sẵn được tích hợp sẵn trong Clipper và sẽ tự động áp dụng khi mẫu URL khớp. Các mẫu do người dùng tạo sẽ được ưu tiên hơn các mẫu có sẵn.",
+    "description": "Templates section helper paragraph (Templates.tsx)."
+  },
+  "ui_site_rules_helper": {
+    "message": "Các quy tắc của trang web áp dụng tính năng trích xuất theo từng trang web (Defuddle) và tính năng liên kết mẫu tùy chọn. Các quy tắc của người dùng có ưu tiên cao hơn các quy tắc có sẵn; đối với cùng một mẫu URL, quy tắc có phạm vi cụ thể nhất sẽ được ưu tiên áp dụng, sau đó là quy tắc được chỉnh sửa gần đây nhất.",
+    "description": "Site Rules section helper paragraph (SiteRules.tsx)."
+  },
+  "ui_dialog_delete_user_template": {
+    "message": "Xóa mẫu người dùng “$1”?",
+    "description": "Templates section confirm() prompt (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "ui_dialog_delete_custom_rule": {
+    "message": "Xóa quy tắc tùy chỉnh cho “$1”?",
+    "description": "SiteRules confirm() prompt (SiteRules.tsx). $1=URL pattern.",
+    "placeholders": {
+      "pattern": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "toast_imported_format": {
+    "message": "\"$1\" nhập khẩu",
+    "description": "Templates import success toast (Templates.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      }
+    }
+  },
+  "toast_imported_with_unsupported": {
+    "message": "Tính năng \"$1\" — $2 được nhập từ bên ngoài nhưng không được hỗ trợ sẽ được chuyển thành giá trị rỗng",
+    "description": "Templates import-with-unsupported toast (Templates.tsx). $1=name, $2=unsupported count.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "My template"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "toast_import_failed": {
+    "message": "Không thể nhập: $1",
+    "description": "Templates import error toast (Templates.tsx). $1=parser/validator reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_template": {
+    "message": "Mẫu không hợp lệ: $1",
+    "description": "TemplateEditor save-validation error (TemplateEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "missing required field 'name'"
+      }
+    }
+  },
+  "toast_invalid_rule": {
+    "message": "Quy tắc không hợp lệ: $1",
+    "description": "SiteRuleEditor save-validation error (SiteRuleEditor.tsx). $1=Zod issue path.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "URL pattern must contain ://"
+      }
+    }
+  },
+  "toast_json_parse_error": {
+    "message": "Lỗi phân tích cú pháp JSON: $1",
+    "description": "TemplateEditor JSON-mode parse error (TemplateEditor.tsx). $1=parser message.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "Unexpected token } in JSON at position 42"
+      }
+    }
+  },
+  "toast_added_remove_selector": {
+    "message": "Đã thêm bộ chọn xóa: $1",
+    "description": "SiteRuleEditor add-selector toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": ".ad-slot"
+      }
+    }
+  },
+  "toast_captured_content_selector": {
+    "message": "Công cụ chọn nội dung đã ghi lại: $1",
+    "description": "SiteRuleEditor capture-on-tab success toast (SiteRuleEditor.tsx). $1=selector.",
+    "placeholders": {
+      "selector": {
+        "content": "$1",
+        "example": "main > article"
+      }
+    }
+  },
+  "toast_picker_failed_format": {
+    "message": "Lỗi khi gọi hàm Picker: $1",
+    "description": "Settings → Destinations FSA picker error toast (Destinations.tsx). $1=error reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "AbortError"
+      }
+    }
+  },
+  "ui_picker_failed": {
+    "message": "Lỗi trong quá trình chọn",
+    "description": "SiteRuleEditor picker-failed inline label (SiteRuleEditor.tsx)."
+  },
+  "ui_switch_to_and_click_format": {
+    "message": "Chuyển sang chế độ “$1” và nhấp vào một phần tử (nhấn phím Esc để hủy)",
+    "description": "SiteRuleEditor pick-on-tab in-progress hint (SiteRuleEditor.tsx). $1=target tab URL.",
+    "placeholders": {
+      "tab": {
+        "content": "$1",
+        "example": "https://example.com"
+      }
+    }
+  },
+  "ui_notes_subfolder": {
+    "message": "Thư mục con Ghi chú",
+    "description": "Settings → Destinations notes-subfolder Input label (entrypoints/options/sections/Destinations.tsx)."
+  },
+  "ui_attachments_subfolder": {
+    "message": "Thư mục con “Tệp đính kèm”",
+    "description": "Settings → Destinations attachments-subfolder Input label (Destinations.tsx)."
+  },
+  "ui_default_clippings_placeholder": {
+    "message": "Mặc định: Các đoạn trích",
+    "description": "Settings → Destinations notes-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_default_attachments_placeholder": {
+    "message": "Mặc định: tệp đính kèm",
+    "description": "Settings → Destinations attachments-subfolder placeholder (Destinations.tsx)."
+  },
+  "ui_obsidian_uri_threshold_chars": {
+    "message": "Giới hạn độ dài URI của Obsidian (ký tự)",
+    "description": "Settings → Destinations Obsidian-URI threshold Input label (Destinations.tsx)."
+  },
+  "ui_clear_fsa_vault_row_confirm": {
+    "message": "Xóa hàng \"FSA vault\"? Bạn sẽ cần chọn lại thư mục.",
+    "description": "Settings → Destinations clear-vault confirm() prompt (Destinations.tsx)."
+  },
+  "toast_vault_set_to": {
+    "message": "Vault được đặt thành \"$1\"",
+    "description": "Settings → Destinations vault-pick success toast (Destinations.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_vault_folder_set": {
+    "message": "Bộ thư mục Vault: $1",
+    "description": "Batch FSA pick success toast (batch/App.tsx). $1=vault name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "MyVault"
+      }
+    }
+  },
+  "toast_failed_to_persist": {
+    "message": "Không thể lưu trữ: $1",
+    "description": "Settings → Destinations IDB write error toast (Destinations.tsx). $1=DB error.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "QuotaExceededError"
+      }
+    }
+  },
+  "error_invalid_character_in_segment": {
+    "message": "Có ký tự không hợp lệ trong đoạn “$1”",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx). $1=offending segment.",
+    "placeholders": {
+      "segment": {
+        "content": "$1",
+        "example": "foo:bar"
+      }
+    }
+  },
+  "error_path_may_not_contain_dotdot": {
+    "message": "Đường dẫn không được chứa ..",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "error_path_may_not_start_with_slash": {
+    "message": "Đường dẫn không được bắt đầu bằng /",
+    "description": "Settings → Destinations subfolder validation error (Destinations.tsx)."
+  },
+  "ui_concurrent_image_fetches_label": {
+    "message": "Truy xuất hình ảnh đồng thời",
+    "description": "Settings → Image Handling Input label (entrypoints/options/sections/ImageHandling.tsx)."
+  },
+  "ui_concurrent_image_fetches_helper": {
+    "message": "Số lượng hình ảnh tải xuống cùng lúc (1–8). Các giá trị cao hơn có thể làm quá tải các máy chủ có tốc độ chậm. Giá trị mặc định: 4.",
+    "description": "Settings → Image Handling concurrent-fetches helper (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_kb": {
+    "message": "Giới hạn kích thước mã Base64 nhúng (KB)",
+    "description": "Settings → Image Handling Input label (ImageHandling.tsx)."
+  },
+  "ui_inline_base64_size_cap_helper": {
+    "message": "Các hình ảnh có kích thước lớn hơn mức này sẽ được chuyển hướng đến URL tham chiếu. Giá trị mặc định: 200 KB.",
+    "description": "Settings → Image Handling base64-cap helper (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page": {
+    "message": "Số lượng hình ảnh tối đa trên mỗi trang (giới hạn ở 100)",
+    "description": "Settings → Image Handling Switch label (ImageHandling.tsx)."
+  },
+  "ui_cap_images_per_page_helper": {
+    "message": "Khi tính năng này được bật, các trang có hơn 100 hình ảnh sẽ hiển thị một cảnh báo thay vì tải tất cả các hình ảnh đó. (D-28)",
+    "description": "Settings → Image Handling cap-images helper (ImageHandling.tsx)."
+  },
+  "ui_advanced_reset_helper": {
+    "message": "Xóa tất cả cài đặt, mẫu, quy tắc trang web, hàng trong vault và lịch sử. Không thể hoàn tác.",
+    "description": "Settings → Advanced reset helper text (entrypoints/options/sections/Advanced.tsx)."
+  },
+  "ui_reset_keyword_token": {
+    "message": "ĐẶT LẠI",
+    "description": "Settings → Advanced literal token user must type to confirm reset (Advanced.tsx). Translators MAY localize but the keyword the user types must match this string in the chosen locale; coordinate with locale team before changing."
+  },
+  "ui_reset_confirm_helper": {
+    "message": "(viết hoa) để xác nhận. Thao tác này sẽ xóa toàn bộ dữ liệu lưu trữ của Clipper, loại bỏ hàng kho FSA và xóa các nhật ký gỡ lỗi.",
+    "description": "Settings → Advanced reset-dialog helper text (after the inline RESET token) (Advanced.tsx)."
+  },
+  "ui_action_reset_everything": {
+    "message": "Đặt lại mọi thứ",
+    "description": "Settings → Advanced reset-everything dialog action (Advanced.tsx)."
+  },
+  "toast_reset_failed": {
+    "message": "Không thể khôi phục cài đặt gốc: $1",
+    "description": "Settings → Advanced reset error toast (Advanced.tsx). $1=reason.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
+  },
+  "ui_manifest_and_permissions": {
+    "message": "Tệp manifest và quyền truy cập",
+    "description": "Settings → Advanced section heading (Advanced.tsx)."
+  },
+  "ui_debug_logs_count": {
+    "message": "Nhật ký gỡ lỗi ($1)",
+    "description": "Settings → Advanced debug-log section heading with row count (Advanced.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "ui_debug_logs_helper": {
+    "message": "Giới hạn tối đa 200 mục (các mục cũ nhất sẽ bị loại bỏ khi vượt quá giới hạn). Được ghi lại bởi các trình xử lý thông báo nội bộ; không bao giờ chứa nội dung trang hoặc thông tin cá nhân (PII).",
+    "description": "Settings → Advanced debug-log helper text (Advanced.tsx)."
+  },
+  "ui_template_count_format": {
+    "message": "Tùy chỉnh ($1)",
+    "description": "Site Rules custom-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_built_in_count_format": {
+    "message": "Tích hợp sẵn ($1)",
+    "description": "Site Rules built-in-section heading with count (SiteRules.tsx). $1=row count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_template_pattern_format": {
+    "message": "Mẫu: $1",
+    "description": "SiteRules row template-binding indicator (SiteRules.tsx). $1=template name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Article (built-in)"
+      }
+    }
+  },
+  "ui_batch_tab_format": {
+    "message": "Tab $1",
+    "description": "Batch row fallback label when tab title is unknown (entrypoints/batch/App.tsx). $1=tab number.",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "ui_batch_tabs_queued_format": {
+    "message": "Các tab đang chờ xử lý ($1)",
+    "description": "Batch tabs-queued section heading (batch/App.tsx). $1=queued count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_batch_failed_count_format": {
+    "message": "Thất bại ($1)",
+    "description": "Batch failed section heading (batch/App.tsx). $1=failed count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "ui_batch_skipped_no_content": {
+    "message": "Bỏ qua (không có nội dung)",
+    "description": "Batch row label when Defuddle returns no content (batch/App.tsx)."
+  },
+  "ui_batch_skipped_restricted_page": {
+    "message": "Bỏ qua (trang bị hạn chế)",
+    "description": "Batch row label when page is chrome:// / extension:// (batch/App.tsx)."
+  },
+  "ui_batch_no_tabs_to_clip": {
+    "message": "Không có tab nào để lưu lại trong cửa sổ này.",
+    "description": "Batch empty-state copy (batch/App.tsx). Distinct from `toast_no_tabs_to_clip` (popup-driven toast wording)."
+  },
+  "ui_batch_pick_a_vault_folder": {
+    "message": "Chọn một thư mục vault để lưu các clip này",
+    "description": "Batch FSA-pick prompt (batch/App.tsx)."
+  },
+  "ui_batch_choose_where_helper": {
+    "message": "Chọn vị trí trên đĩa mà Clipper nên lưu các tệp $1. Chúng tôi sẽ ghi nhớ thư mục này cho lần sau.",
+    "description": "Batch FSA-pick helper (batch/App.tsx). $1=tab count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "ui_action_pick_folder": {
+    "message": "Chọn thư mục",
+    "description": "Batch pick-folder button without ellipsis (batch/App.tsx). Distinct from `ui_pick_folder` (Phase 1 picker variant with ellipsis)."
+  },
+  "ui_action_use_download_instead": {
+    "message": "Hãy sử dụng tùy chọn “Tải xuống” thay vào đó",
+    "description": "Batch fallback action when FSA is unavailable (batch/App.tsx)."
+  },
+  "ui_action_copy_log": {
+    "message": "Sao chép nhật ký",
+    "description": "Batch copy-log button (batch/App.tsx)."
+  },
+  "ui_batch_saving_via_download_helper": {
+    "message": "Lưu qua tính năng Tải xuống — hãy chọn “Cho phép tải xuống nhiều tệp” nếu Chrome yêu cầu.",
+    "description": "Batch Download-fallback helper (batch/App.tsx)."
+  },
+  "ui_glob_label": {
+    "message": "Glob:",
+    "description": "SiteRuleEditor URL-pattern hint label (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_defuddle": {
+    "message": "Giải tỏa thắc mắc",
+    "description": "SiteRuleEditor extractor selector option (SiteRuleEditor.tsx). v1 ships only Defuddle."
+  },
+  "ui_extractor_only_option_in_v1": {
+    "message": "(tùy chọn duy nhất trong phiên bản v1)",
+    "description": "SiteRuleEditor extractor selector helper (SiteRuleEditor.tsx)."
+  },
+  "ui_extractor_auto_marker": {
+    "message": "(tự động)",
+    "description": "SiteRules row marker for auto-detected extraction (SiteRules.tsx)."
+  },
+  "ui_field_pat_masked_format": {
+    "message": "gh_····$1",
+    "description": "Settings → Destinations PAT masked-display format (Destinations.tsx). $1=last 4 chars of token.",
+    "placeholders": {
+      "last4": {
+        "content": "$1",
+        "example": "abcd"
+      }
+    }
+  },
+  "ui_template_image_mode_label": {
+    "message": "chế độ hình ảnh",
+    "description": "Settings → Image Handling fallback-mode internal label rendered in helper text (ImageHandling.tsx). User-visible because it appears verbatim in the helper paragraph; matches the JSON field name to disambiguate."
+  },
+  "ui_template_image_mode_fallback_helper": {
+    "message": "Giải pháp dự phòng cho các mẫu bỏ qua",
+    "description": "Settings → Image Handling fallback helper fragment, paired in JSX with a `<code>` element rendering the field name (ImageHandling.tsx)."
+  },
+  "feedback_cta_github": {
+    "message": "Các vấn đề trên GitHub",
+    "description": "Plan 05-15 — Last-resort dev channel CTA; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (was 'Open a GitHub issue'; matches the destination-noun-shape of the other two CTAs)."
+  },
+  "feedback_cta_share": {
+    "message": "Gửi phản hồi",
+    "description": "Plan 05-15 — Primary CTA opening Tally form in new tab (D-25 LINK-OUT, never embed)."
+  },
+  "feedback_section_body": {
+    "message": "Lỗi, ý tưởng hay những suy nghĩ chung — chúng tôi đều đọc hết.",
+    "description": "Plan 05-15 — Settings Feedback section sub-heading."
+  },
+  "feedback_section_title": {
+    "message": "Gửi phản hồi",
+    "description": "Plan 05-15 — Settings -> Feedback section H2 (REQ-FEEDBACK-01)."
+  },
+  "toast_obsidian_picker_cancelled_clipboard_fallback": {
+    "message": "Không thể lưu vào Obsidian — nội dung đã được sao chép vào khay nhớ tạm thay thế. Hãy cấu hình thư mục kho lưu trữ Obsidian trong phần Cài đặt để cho phép lưu các ghi chú có dung lượng lớn hơn.",
+    "description": "Info toast shown when the user denies vault permission on a long Obsidian clip after the pipeline ran (DEST-04 cancel-path with content fallback)."
+  },
+  "toast_obsidian_picker_cancelled_no_content": {
+    "message": "Chưa chọn thư mục vault. Hãy thử lại hoặc chọn một vị trí lưu khác.",
+    "description": "Info toast shown when the user cancels the FIRST-TIME directory picker on an Obsidian click, before the pipeline ran (no content available for clipboard fallback)."
+  },
+  "toast_obsidian_picker_pre_prompt": {
+    "message": "Chọn một thư mục vault một lần — Clipper sẽ sử dụng nó cho các clip có dung lượng lớn trong tương lai.",
+    "description": "Info toast shown immediately before showDirectoryPicker opens for a first-time Obsidian clip (DEST-04 pre-prompt education)."
+  },
+  "toast_open_in_tab_failed": {
+    "message": "Không thể mở tab trình soạn thảo. Vui lòng thử lại.",
+    "description": "Popup Edit-tab toast when the Open-in-full-tab handoff fails (SharedEditorCore.tsx)."
+  },
+  "ui_edit_page_expired_body": {
+    "message": "Lưu lại một trang, sau đó chọn \"Mở trong tab toàn màn hình\" để chỉnh sửa tại đây.",
+    "description": "Full-tab edit page empty-state body (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_page_expired_title": {
+    "message": "Phiên chỉnh sửa này đã hết hạn",
+    "description": "Full-tab edit page empty-state heading when the session handoff key is missing/expired (entrypoints/edit/App.tsx)."
+  },
+  "ui_edit_rail_destination": {
+    "message": "Điểm đến",
+    "description": "Quick-260526-1ck — edit page right-rail Destination Card section header (canvas .design/project/edit.jsx line 104)."
+  },
+  "ui_edit_rail_frontmatter": {
+    "message": "Phần đầu sách",
+    "description": "Quick-260526-1ck — edit page right-rail Frontmatter Card section header (canvas .design/project/edit.jsx line 68)."
+  },
+  "ui_edit_rail_image_mode": {
+    "message": "Chế độ hình ảnh",
+    "description": "Quick-260526-1ck — edit page right-rail Image-mode Card section header (canvas .design/project/edit.jsx line 84)."
+  },
+  "ui_edit_rail_yaml_keys_format": {
+    "message": "YAML · Các khóa `$1`",
+    "description": "Quick-260526-1ck — edit page Frontmatter Card sub-label rendered next to 'Frontmatter' showing the number of YAML top-level keys (canvas .design/project/edit.jsx line 68 — 'YAML · 7 keys'). $1=key count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "ui_edit_tab_disabled_hint": {
+    "message": "Trước tiên, hãy \"clip\" một trang để chỉnh sửa",
+    "description": "Popup Edit tab tooltip shown while the tab is disabled (before the first successful clip). entrypoints/popup/App.tsx."
+  },
+  "ui_edit_title_input_aria": {
+    "message": "Tiêu đề ghi chú",
+    "description": "Quick-260526-1ck — edit page top bar title input aria-label (canvas-fidelity rebuild). The input is visually wordmark-styled (20px semibold) but ARIA-labeled so screen readers announce its purpose."
+  },
+  "ui_edit_top_bar_close": {
+    "message": "Đóng tab",
+    "description": "Quick-260526-1ck — edit page top bar Close-tab button label (canvas-fidelity rebuild; .design/project/edit.jsx line 29)."
+  },
+  "ui_open_in_full_tab": {
+    "message": "Mở trong tab đầy đủ",
+    "description": "Popup Edit-tab \"Open in full tab\" button label (entrypoints/popup/components/SharedEditorCore.tsx)."
+  },
+  "welcome_footer_heading": {
+    "message": "Bạn có ý kiến phản hồi nào không?",
+    "description": "Plan 05-15 — Welcome page footer heading above the three-CTA triad; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. The canvas uppercases via CSS letter-spacing/tracking, so the en string stays Sentence-case."
+  },
+  "welcome_heading": {
+    "message": "Chỉ cần nhấn một phím.",
+    "description": "Plan 05-15 — Welcome page H1 line 1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (line 1 of the two-line accent H1, paired with welcome_heading_line2)."
+  },
+  "welcome_heading_line2": {
+    "message": "Markdown gọn gàng.",
+    "description": "Quick-260526-1ck — Welcome page H1 line 2, rendered with the rust `text-accent` token (canvas welcome.jsx line 17). Translators may reorder against welcome_heading per locale."
+  },
+  "welcome_page_title": {
+    "message": "Chào mừng bạn đến với Markdown Web Clipper",
+    "description": "Plan 05-15 — <title> of the first-run welcome page (REQ-ONBOARD-01). Shown in the browser tab; keep <=60 chars for tab readability."
+  },
+  "welcome_pin_step_body_prefix": {
+    "message": "Nhấp vào ",
+    "description": "Quick-260526-1ck — Pin-step body prefix segment (trailing space) before the inline puzzle SVG chip. Paired with welcome_pin_step_body_suffix; the chip renders between them. Replaces the prior welcome_pin_step_body single-string key."
+  },
+  "welcome_pin_step_body_suffix": {
+    "message": " biểu tượng hình câu đố bên cạnh thanh địa chỉ, sau đó nhấp vào biểu tượng ghim bên cạnh Clipper.",
+    "description": "Quick-260526-1ck — Pin-step body suffix segment (leading space) after the inline puzzle SVG chip. The words 'puzzle icon' repeat in the suffix per canvas (welcome.jsx line 40) — the chip + the words both appear so the affordance is unambiguous."
+  },
+  "welcome_pin_step_puzzle_aria": {
+    "message": "biểu tượng hình câu đố",
+    "description": "Quick-260526-1ck — aria-label for the inline puzzle-icon SVG chip rendered between welcome_pin_step_body_prefix and welcome_pin_step_body_suffix (PuzzleIcon.tsx). Screen readers announce this between the prose segments to convey the chip's semantic content."
+  },
+  "welcome_pin_step_title": {
+    "message": "Ghim Clipper vào thanh công cụ của bạn",
+    "description": "Plan 05-15 — Pin-the-extension step heading. Chrome has no API to programmatically pin per D-24."
+  },
+  "welcome_subheading": {
+    "message": "Lưu bất kỳ trang web nào dưới dạng Markdown chất lượng cao — bảng, khối mã, công thức toán học, chú thích — và lưu chính xác tại nơi bạn lưu trữ ghi chú của mình.",
+    "description": "Plan 05-15 — Welcome page sub-heading under H1; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement, replaces 'two quick things' onboarding line)."
+  },
+  "welcome_tour_step_1_body_prefix": {
+    "message": "Báo chí ",
+    "description": "Quick-260526-1ck — Tour step 1 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ S`. Keyboard chords are rendered as JSX `<Kbd>` chips, not as i18n placeholders — the chord glyphs stay Latin-only per the welcome_tour_step_2_title precedent."
+  },
+  "welcome_tour_step_1_body_suffix": {
+    "message": " trên bất kỳ trang nào. Cửa sổ bật lên sẽ hiển thị trang đó đã được chuyển sang định dạng Markdown sẵn.",
+    "description": "Quick-260526-1ck — Tour step 1 body suffix (leading space) after the inline Kbd chord. Describes the result of the ⌥⇧S chord."
+  },
+  "welcome_tour_step_1_title": {
+    "message": "Lưu chỉ với một phím bấm",
+    "description": "Plan 05-15 — Tour step 1 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (numbered circle now carries the visual ordinal; the '1.' prefix is dropped)."
+  },
+  "welcome_tour_step_2_body_prefix": {
+    "message": "Chỉnh sửa tiêu đề, phần đầu trang hoặc nội dung trong cửa sổ bật lên — hoặc nhấn ",
+    "description": "Quick-260526-1ck — Tour step 2 body prefix (trailing space) before the inline Kbd chord `⌥ ⇧ C`. The chord is wired to wxt.config.ts's `clip_default` command (lines 76-79) — clip-active-tab-to-last-used-destination."
+  },
+  "welcome_tour_step_2_body_suffix": {
+    "message": " để lưu tab hiện tại trực tiếp vào vị trí mặc định mà không cần mở cửa sổ bật lên.",
+    "description": "Quick-260526-1ck — Tour step 2 body suffix (leading space) after the inline Kbd chord. Truthfully describes the `clip_default` command (NOT the canvas's incorrect 'open in full tab' wording — there is no keyboard chord for the Edit-tab handoff today)."
+  },
+  "welcome_tour_step_2_title": {
+    "message": "Chỉnh sửa trước khi lưu",
+    "description": "Plan 05-15 — Tour step 2 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity. LOCKED: do NOT translate the literal `⌥`, `⇧`, `S`, `C` keyboard chords rendered as Kbd chips in the tour bodies (they stay Latin glyphs per the Chrome shortcut convention)."
+  },
+  "welcome_tour_step_3_body": {
+    "message": "Chọn một thư mục vault một lần. Các tệp được lưu trực tiếp thông qua API Truy cập Hệ thống Tệp — không cần máy chủ đồng bộ hóa, không cần truyền qua đám mây.",
+    "description": "Plan 05-15 — Tour step 3 body; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (reinforces the local-first FSA + no-cloud value proposition)."
+  },
+  "welcome_tour_step_3_title": {
+    "message": "Lưu ngay tại nơi bạn đang làm việc",
+    "description": "Plan 05-15 — Tour step 3 title; rewritten 2026-05-26 quick-260526-1ck — canvas fidelity (value-prop statement; numbered circle carries the visual ordinal)."
+  },
+  "ui_mode_tooltip_auto": {
+    "message": "Chỉ nội dung chính — được đề xuất",
+    "description": "Tooltip on the Auto capture-mode segment (ClipTab.tsx Zone 4). Explains the mode without renaming the label."
+  },
+  "ui_mode_tooltip_full_page": {
+    "message": "Toàn bộ trang, nguyên trạng",
+    "description": "Tooltip on the Full Page capture-mode segment (ClipTab.tsx Zone 4)."
+  },
+  "ui_mode_tooltip_selection": {
+    "message": "Chỉ phần văn bản mà bạn đã chọn trên trang",
+    "description": "Tooltip on the Selection capture-mode segment (ClipTab.tsx Zone 4)."
+  },
+  "toast_no_text_selected": {
+    "message": "Chưa chọn văn bản nào — hãy chọn văn bản trên trang, sau đó nhấp vào \"clip\".",
+    "description": "Toast shown when a Selection-mode clip finds no selected text (NO_SELECTION error code)."
+  },
+  "ui_template_article_name": {
+    "message": "Bài báo",
+    "description": "Bare built-in template name (no status suffix) for the popup's inline template picker (ClipTab.tsx Zone 5), which already shows a separate [built-in]/[user] badge — avoids the doubled 'Article (built-in)' + badge redundancy that ui_template_article (used by Options General.tsx's dropdown, which has no badge) would produce here."
+  },
+  "ui_template_ai_chat_name": {
+    "message": "Trò chuyện bằng trí tuệ nhân tạo",
+    "description": "Bare built-in template name (no status suffix) — see ui_template_article_name."
+  },
+  "ui_template_arxiv_name": {
+    "message": "arXiv",
+    "description": "Bare built-in template name (no status suffix) — see ui_template_article_name."
+  },
+  "error_guided_pending": {
+    "message": "Đang thu thập cuộc trò chuyện — cuộn lên đầu cuộc trò chuyện để hoàn tất.",
+    "description": "Phase 07.1 D-07.1-5. Message of the GUIDED_PENDING envelope the content script returns when a clip on a paginating AI-chat app page is held pending the user's own scroll (site-rules/capture/guided.ts)."
+  },
+  "ui_status_guided_pending": {
+    "message": "Đang thu thập cuộc trò chuyện — hãy làm theo thông báo trên trang",
+    "description": "Popup status line while a guided clip waits for the user to scroll the thread to the top (StatusLine.tsx)."
+  },
+  "toast_guided_pending": {
+    "message": "Cuộn lên đầu cuộc trò chuyện để hoàn tất bản \"clip\" này",
+    "description": "Informational (non-error) popup toast shown on the GUIDED_PENDING envelope (ClipTab.tsx)."
+  },
+  "guided_banner_collecting": {
+    "message": "Đã thu thập $1 lượt — cuộn lên đầu để hoàn tất",
+    "description": "Live counter line of the in-page guided-clip banner; $1 is the number of conversation turns collected so far (site-rules/capture/banner.ts).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "guided_banner_hint": {
+    "message": "Trang chia sẻ luôn được \"clip\" đầy đủ — hãy tạo liên kết chia sẻ và \"clip\" trang đó.",
+    "description": "Guided-clip banner hint offering the share-page route as the no-scroll alternative (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_clip_now": {
+    "message": "\"Clip\" ngay (một phần)",
+    "description": "Guided-clip banner button that clips the turns collected so far, accepting an incomplete conversation (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_dismiss": {
+    "message": "Bỏ qua",
+    "description": "Guided-clip banner button that cancels the pending clip and removes the banner (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_saved": {
+    "message": "Đã lưu bản \"clip\"",
+    "description": "Guided-clip banner TERMINAL success line — the clip reached its destination (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_failed": {
+    "message": "Không thể lưu bản \"clip\" này",
+    "description": "Guided-clip banner TERMINAL failure line — the clip did not save; the underlying message renders below it (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_fragmented": {
+    "message": "Không thể sắp xếp một số lượt trò chuyện",
+    "description": "Guided-clip banner line shown when the user accepts a PARTIAL clip whose precedence graph was fragmented — the turns are all present but their order could not be derived from observed adjacencies (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_gap": {
+    "message": "Đã phát hiện khoảng trống ở phía trên — hãy cuộn lại qua đó để thu thập các lượt còn thiếu.",
+    "description": "Guided-clip banner line shown while collecting once a scroll DISCONTINUITY has been detected — it REPLACES the share-page hint, because \"scroll to the top\" is not actionable for a user who has already scrolled past content (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_partial": {
+    "message": "Bản lưu này chưa đầy đủ — thiếu một số lượt trong cuộc trò chuyện.",
+    "description": "Guided-clip banner line, and the line written into the saved file, when the user accepts a clip whose completeness was never established — short, fragmented, or both (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_retry": {
+    "message": "Thử lại",
+    "description": "Guided-clip banner button that re-dispatches a finalize that failed (site-rules/capture/banner.ts)."
+  },
+  "ui_observe_from_load": {
+    "message": "Theo dõi trang chat AI ngay từ khi tải",
+    "description": "Settings → Privacy observe-from-load group heading (Privacy.tsx, phase 07.1 plan 04)."
+  },
+  "ui_observe_from_load_helper": {
+    "message": "Tắt theo mặc định. Bật một trang sẽ yêu cầu Chrome cấp quyền truy cập chỉ trang đó, để Clipper bắt đầu thu thập các lượt hội thoại ngay khi trang tải — những lượt bạn cuộn qua khi đọc đã được thu thập sẵn, nên hoàn tất clip nhanh hơn. Không có gì rời khỏi trình duyệt của bạn. Tắt đi sẽ thu hồi quyền truy cập ngay lập tức.",
+    "description": "Settings → Privacy observe-from-load rationale (Privacy.tsx). PRIV-01 honesty copy — states exactly what the per-site grant allows."
+  },
+  "ui_action_enable": {
+    "message": "Bật",
+    "description": "Settings → Privacy per-site observe-from-load enable button (Privacy.tsx)."
+  },
+  "ui_action_disable": {
+    "message": "Tắt",
+    "description": "Settings → Privacy per-site observe-from-load disable button (Privacy.tsx)."
+  },
+  "toast_observe_from_load_denied": {
+    "message": "$1 chưa được bật — Chrome không cấp quyền truy cập trang đó.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast when the per-site host permission request was denied (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_off": {
+    "message": "$1 không còn được theo dõi từ khi tải. Quyền truy cập trang đó đã bị thu hồi.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast after turning observe-from-load off for a site (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_registration_failed": {
+    "message": "Không thể bật $1 — thiết lập thất bại nên quyền truy cập mà Chrome đã cấp đã được trả lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast when the host permission WAS granted but registering the content script failed, so the grant was rolled back (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_off_batch_held": {
+    "message": "$1 is no longer observed from load. Access remains through your all-sites host access permission.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast after turning observe-from-load off while the multi-tab batch grant is held, which blocks a per-host revoke (Privacy.tsx). $1=site name."
+  },
+  "ui_note_name_format_variable_hint": {
+    "message": "Bạn có thể sử dụng biến mẫu. Thử",
+    "description": "Leading text before the inline {{title|safe_name}} code sample in the note-name-format helper (General.tsx)."
+  },
+  "review_banner_body": {
+    "message": "Bạn đã lưu $COUNT$ trang. Một đánh giá nhanh sẽ giúp người khác tìm thấy Clipper.",
+    "description": "Plan 07-02 — Post-clip review-prompt banner body (D-41 anchor copy; UI-SPEC §Copywriting Contract). $1 is the local successful-clip count. Honest, non-incentivized ask; do NOT add satisfaction-gating or reward language (CWS policy).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "review_banner_rate": {
+    "message": "Đánh giá trên Chrome Web Store",
+    "description": "Plan 07-02 — Review-banner primary button; opens the published listing's reviews page in a new tab."
+  },
+  "review_banner_dismiss": {
+    "message": "Không hỏi lại",
+    "description": "Plan 07-02, revised in quick-260928-u9o — Review prompt permanent opt-out. Offered from the second ask onward, never on the first."
+  },
+  "review_banner_not_now": {
+    "message": "Để sau",
+    "description": "quick-260928-u9o — Review prompt snooze button (popup banner and in-page card). Hides the ask until 20 more successful clips. Not a permanent opt-out."
+  }
+}

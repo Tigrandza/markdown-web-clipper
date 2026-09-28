@@ -7,10 +7,6 @@
     "message": "Convert any webpage to clean Markdown and save it to your Obsidian vault, a file, or the clipboard. Lossless code, tables, math, images.",
     "description": "manifest.description (REQ-LIST-04 build-time component). 130 chars; ≤132-char Chrome limit. Plain ASCII punctuation to leave headroom for sibling-locale translations."
   },
-  "ui_pro": {
-    "message": "Pro",
-    "description": "Settings sidebar slot 0 label (UI-SPEC line 120)."
-  },
   "ui_advanced": {
     "message": "Advanced",
     "description": "Settings sidebar section label."
@@ -54,10 +50,6 @@
   "ui_clipper_settings": {
     "message": "Clipper Settings",
     "description": "Options page heading."
-  },
-  "ui_clipper_batch": {
-    "message": "Clipper — Batch",
-    "description": "Batch entrypoint page title."
   },
   "ui_clip_all_tabs": {
     "message": "Clip all tabs",
@@ -403,10 +395,6 @@
     "message": "Debug logs cleared",
     "description": "Toast on debug-log clear."
   },
-  "toast_template_cache_cleared": {
-    "message": "Template auto-pick cache cleared",
-    "description": "Toast on template-auto-pick cache clear."
-  },
   "toast_settings_reset": {
     "message": "All Clipper settings reset to defaults",
     "description": "Toast on full settings reset."
@@ -438,10 +426,6 @@
   "toast_open_webpage_first": {
     "message": "Open a webpage in another tab first, then try Pick on tab again",
     "description": "Toast on FSA pick attempt with no qualifying tab."
-  },
-  "toast_batch_stopped_revoked": {
-    "message": "Batch stopped — multi-tab access was revoked.",
-    "description": "Toast on multi-tab access revocation during in-flight batch."
   },
   "toast_multi_tab_access_revoked": {
     "message": "All-sites host access revoked",
@@ -709,10 +693,6 @@
     "message": "Update token",
     "description": "Settings → Destinations action to replace an existing PAT (Destinations.tsx)."
   },
-  "ui_no_token_saved_helper": {
-    "message": "No token saved. Enter a GitHub personal access token (classic) with the gist scope to enable this destination.",
-    "description": "Settings → Destinations Gist-section helper when no PAT is configured (Destinations.tsx)."
-  },
   "ui_loading_editor": {
     "message": "Loading editor…",
     "description": "EditTab + TemplateEditor lazy-loaded CodeMirror placeholder (EditTab.tsx, TemplateEditor.tsx)."
@@ -978,10 +958,6 @@
   "ui_clear_last_used_destinations_modes": {
     "message": "Clear last-used destinations & modes",
     "description": "Settings → Privacy clear-destinations button (Privacy.tsx)."
-  },
-  "ui_clear_template_auto_pick_cache": {
-    "message": "Clear template auto-pick cache",
-    "description": "Settings → Privacy clear-cache button (Privacy.tsx)."
   },
   "ui_clear_debug_logs": {
     "message": "Clear debug logs",
@@ -1533,10 +1509,6 @@
     "message": "Skipped (restricted page)",
     "description": "Batch row label when page is chrome:// / extension:// (batch/App.tsx)."
   },
-  "ui_batch_stopped": {
-    "message": "Batch stopped.",
-    "description": "Batch overall-status text after user stops the run (batch/App.tsx)."
-  },
   "ui_batch_no_tabs_to_clip": {
     "message": "No tabs to clip in this window.",
     "description": "Batch empty-state copy (batch/App.tsx). Distinct from `toast_no_tabs_to_clip` (popup-driven toast wording)."
@@ -1563,31 +1535,9 @@
     "message": "Use Download instead",
     "description": "Batch fallback action when FSA is unavailable (batch/App.tsx)."
   },
-  "ui_action_stop_batch": {
-    "message": "Stop batch",
-    "description": "Batch stop button (batch/App.tsx)."
-  },
   "ui_action_copy_log": {
     "message": "Copy log",
     "description": "Batch copy-log button (batch/App.tsx)."
-  },
-  "toast_batch_complete_format": {
-    "message": "Batch complete: $1 saved, $2 failed, $3 skipped",
-    "placeholders": {
-      "saved": {
-        "content": "$1",
-        "example": "3"
-      },
-      "failed": {
-        "content": "$2",
-        "example": "1"
-      },
-      "skipped": {
-        "content": "$3",
-        "example": "1"
-      }
-    },
-    "description": "Batch finished toast (batch/App.tsx). $1=saved, $2=failed, $3=skipped."
   },
   "ui_batch_saving_via_download_helper": {
     "message": "Saving via Download — confirm 'Allow multiple downloads' if Chrome prompts.",
@@ -1788,5 +1738,157 @@
   "toast_no_text_selected": {
     "message": "No text selected — select text on the page, then clip.",
     "description": "Toast shown when a Selection-mode clip finds no selected text (NO_SELECTION error code)."
+  },
+  "ui_template_article_name": {
+    "message": "Article",
+    "description": "Bare built-in template name (no status suffix) for the popup's inline template picker (ClipTab.tsx Zone 5), which already shows a separate [built-in]/[user] badge — avoids the doubled 'Article (built-in)' + badge redundancy that ui_template_article (used by Options General.tsx's dropdown, which has no badge) would produce here."
+  },
+  "ui_template_ai_chat_name": {
+    "message": "AI chat",
+    "description": "Bare built-in template name (no status suffix) — see ui_template_article_name."
+  },
+  "ui_template_arxiv_name": {
+    "message": "arXiv",
+    "description": "Bare built-in template name (no status suffix) — see ui_template_article_name."
+  },
+  "error_guided_pending": {
+    "message": "Collecting the conversation — scroll to the top of the thread to finish.",
+    "description": "Phase 07.1 D-07.1-5. Message of the GUIDED_PENDING envelope the content script returns when a clip on a paginating AI-chat app page is held pending the user's own scroll (site-rules/capture/guided.ts)."
+  },
+  "ui_status_guided_pending": {
+    "message": "Collecting the conversation — follow the banner on the page",
+    "description": "Popup status line while a guided clip waits for the user to scroll the thread to the top (StatusLine.tsx)."
+  },
+  "toast_guided_pending": {
+    "message": "Scroll to the top of the conversation to finish this clip",
+    "description": "Informational (non-error) popup toast shown on the GUIDED_PENDING envelope (ClipTab.tsx)."
+  },
+  "guided_banner_collecting": {
+    "message": "Collected $1 turns — scroll to the top to finish",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    },
+    "description": "Live counter line of the in-page guided-clip banner; $1 is the number of conversation turns collected so far (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_hint": {
+    "message": "Share pages always clip completely — create a share link and clip that page.",
+    "description": "Guided-clip banner hint offering the share-page route as the no-scroll alternative (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_clip_now": {
+    "message": "Clip now (partial)",
+    "description": "Guided-clip banner button that clips the turns collected so far, accepting an incomplete conversation (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_dismiss": {
+    "message": "Dismiss",
+    "description": "Guided-clip banner button that cancels the pending clip and removes the banner (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_saved": {
+    "message": "Clip saved",
+    "description": "Guided-clip banner TERMINAL success line — the clip reached its destination (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_failed": {
+    "message": "Couldn't save this clip",
+    "description": "Guided-clip banner TERMINAL failure line — the clip did not save; the underlying message renders below it (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_fragmented": {
+    "message": "Some turns couldn't be ordered",
+    "description": "Guided-clip banner line shown when the user accepts a PARTIAL clip whose precedence graph was fragmented — the turns are all present but their order could not be derived from observed adjacencies (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_gap": {
+    "message": "A gap was detected above — scroll back over it to collect the turns in between.",
+    "description": "Guided-clip banner line shown while collecting once a scroll DISCONTINUITY has been detected — it REPLACES the share-page hint, because \"scroll to the top\" is not actionable for a user who has already scrolled past content (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_partial": {
+    "message": "This clip is partial — some turns of the conversation are missing.",
+    "description": "Guided-clip banner line, and the line written into the saved file, when the user accepts a clip whose completeness was never established — short, fragmented, or both (site-rules/capture/banner.ts)."
+  },
+  "guided_banner_retry": {
+    "message": "Try again",
+    "description": "Guided-clip banner button that re-dispatches a finalize that failed (site-rules/capture/banner.ts)."
+  },
+  "ui_observe_from_load": {
+    "message": "Observe AI-chat pages from load",
+    "description": "Settings → Privacy observe-from-load group heading (Privacy.tsx, phase 07.1 plan 04)."
+  },
+  "ui_observe_from_load_helper": {
+    "message": "Off by default. Turning a site on asks Chrome for access to that one site, so Clipper can start collecting conversation turns the moment a conversation page loads — turns you scroll past while reading are pre-collected, so finishing a clip is faster. Nothing leaves your browser. Turning it off revokes the access right away.",
+    "description": "Settings → Privacy observe-from-load rationale (Privacy.tsx). PRIV-01 honesty copy — states exactly what the per-site grant allows."
+  },
+  "ui_action_enable": {
+    "message": "Enable",
+    "description": "Settings → Privacy per-site observe-from-load enable button (Privacy.tsx)."
+  },
+  "ui_action_disable": {
+    "message": "Disable",
+    "description": "Settings → Privacy per-site observe-from-load disable button (Privacy.tsx)."
+  },
+  "toast_observe_from_load_denied": {
+    "message": "$1 was not enabled — Chrome did not grant access to that site.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast when the per-site host permission request was denied (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_off": {
+    "message": "$1 is no longer observed from load. Access to that site was revoked.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast after turning observe-from-load off for a site (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_registration_failed": {
+    "message": "$1 couldn't be enabled — setup failed, so the access Chrome granted was handed back.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast when the host permission WAS granted but registering the content script failed, so the grant was rolled back (Privacy.tsx). $1=site name."
+  },
+  "toast_observe_from_load_off_batch_held": {
+    "message": "$1 is no longer observed from load. Access remains through your all-sites host access permission.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    },
+    "description": "Settings → Privacy toast after turning observe-from-load off while the multi-tab batch grant is held, which blocks a per-host revoke (Privacy.tsx). $1=site name."
+  },
+  "ui_note_name_format_variable_hint": {
+    "message": "You can use template variables. Try",
+    "description": "Leading text before the inline {{title|safe_name}} code sample in the note-name-format helper (General.tsx)."
+  },
+  "review_banner_body": {
+    "message": "You've clipped $COUNT$ pages. A quick review helps others find Clipper.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    },
+    "description": "Plan 07-02 — Post-clip review-prompt banner body (D-41 anchor copy; UI-SPEC §Copywriting Contract). $1 is the local successful-clip count. Honest, non-incentivized ask; do NOT add satisfaction-gating or reward language (CWS policy)."
+  },
+  "review_banner_rate": {
+    "message": "Rate on Chrome Web Store",
+    "description": "Plan 07-02 — Review-banner primary button; opens the published listing's reviews page in a new tab."
+  },
+  "review_banner_dismiss": {
+    "message": "Never ask again",
+    "description": "Plan 07-02, revised in quick-260928-u9o — Review prompt permanent opt-out. Offered from the second ask onward, never on the first."
+  },
+  "review_banner_not_now": {
+    "message": "Not now",
+    "description": "quick-260928-u9o — Review prompt snooze button (popup banner and in-page card). Hides the ask until 20 more successful clips. Not a permanent opt-out."
   }
 }
