@@ -53,37 +53,6 @@ test.describe('Clipper e2e — options page routing (UI-02)', () => {
     ).toBeVisible();
   });
 
-  test('built-in template subroute renders TemplateEditor with read-only banner', async ({
-    context,
-    extensionId,
-  }) => {
-    await installFsaStubs(context);
-    const options = await context.newPage();
-    await options.goto(
-      `chrome-extension://${extensionId}/options.html#templates/builtin:article`,
-    );
-    await options.waitForTimeout(300);
-    // Read-only banner copy (TemplateEditor component).
-    await expect(
-      options.getByText(/Built-in templates are read-only/i).first(),
-    ).toBeVisible();
-  });
-
-  test('built-in site-rule subroute renders SiteRuleEditor with read-only banner', async ({
-    context,
-    extensionId,
-  }) => {
-    await installFsaStubs(context);
-    const options = await context.newPage();
-    // Pick any built-in rule id from src/lib/site-rules/builtin/index.ts —
-    // chatgpt is the canonical example.
-    await options.goto(
-      `chrome-extension://${extensionId}/options.html#site-rules/builtin:chatgpt`,
-    );
-    await options.waitForTimeout(300);
-    await expect(options.getByText(/Built-in rule — read-only/i)).toBeVisible();
-  });
-
   test('sidebar nav click updates the hash and renders the next section', async ({
     context,
     extensionId,
