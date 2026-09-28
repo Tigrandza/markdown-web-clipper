@@ -1856,7 +1856,7 @@
     "description": "Settings → Privacy toast when the host permission WAS granted but registering the content script failed, so the grant was rolled back (Privacy.tsx). $1=site name."
   },
   "toast_observe_from_load_off_batch_held": {
-    "message": "$1 is no longer observed from load. Access remains through your all-sites host access permission.",
+    "message": "$1 não é mais observado desde o carregamento. O acesso continua por meio da sua permissão de acesso de host a todos os sites.",
     "placeholders": {
       "site": {
         "content": "$1",

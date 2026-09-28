@@ -428,7 +428,7 @@
     "description": "Toast on FSA pick attempt with no qualifying tab."
   },
   "toast_multi_tab_access_revoked": {
-    "message": "All-sites host access revoked",
+    "message": "모든 사이트 호스트 액세스가 취소됨",
     "description": "Toast on host-access (<all_urls>) revocation event."
   },
   "toast_stopping_after_in_flight": {
@@ -460,7 +460,7 @@
     "description": "Warning text when picked FSA folder is not an Obsidian vault."
   },
   "ui_multi_tab_batch": {
-    "message": "All-sites host access (advanced capture)",
+    "message": "모든 사이트 호스트 액세스(고급 캡처)",
     "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
   },
   "ui_tab_clip": {
@@ -944,7 +944,7 @@
     "description": "Settings → Privacy grant-permission button (Privacy.tsx)."
   },
   "ui_multi_tab_capture_rationale": {
-    "message": "Advanced capture of dynamic and single-page apps needs Chrome's \"Read your data on all websites\" permission. It stays off by default; without it, clipping still works on the page you are viewing.",
+    "message": "동적 앱과 단일 페이지 앱을 고급 캡처하려면 Chrome의 \"모든 웹사이트에서 내 데이터 읽기\" 권한이 필요합니다. 기본값은 꺼짐이며, 이 권한 없이도 지금 보고 있는 페이지에서는 클리핑이 작동합니다.",
     "description": "Settings → Privacy <all_urls> host-access rationale (Privacy.tsx). LEGAL-adjacent."
   },
   "ui_clear_history_helper": {
@@ -1856,7 +1856,7 @@
     "description": "Settings → Privacy toast when the host permission WAS granted but registering the content script failed, so the grant was rolled back (Privacy.tsx). $1=site name."
   },
   "toast_observe_from_load_off_batch_held": {
-    "message": "$1 is no longer observed from load. Access remains through your all-sites host access permission.",
+    "message": "$1은(는) 더 이상 로드 시점부터 관찰되지 않습니다. 모든 사이트 호스트 액세스 권한을 통해 액세스는 유지됩니다.",
     "placeholders": {
       "site": {
         "content": "$1",

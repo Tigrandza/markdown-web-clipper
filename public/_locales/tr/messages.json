@@ -428,7 +428,7 @@
     "description": "Toast on FSA pick attempt with no qualifying tab."
   },
   "toast_multi_tab_access_revoked": {
-    "message": "All-sites host access revoked",
+    "message": "Tüm sitelere ana makine erişimi iptal edildi",
     "description": "Toast on host-access (<all_urls>) revocation event."
   },
   "toast_stopping_after_in_flight": {
@@ -460,7 +460,7 @@
     "description": "Warning text when picked FSA folder is not an Obsidian vault."
   },
   "ui_multi_tab_batch": {
-    "message": "All-sites host access (advanced capture)",
+    "message": "Tüm sitelere ana makine erişimi (gelişmiş yakalama)",
     "description": "Settings → Privacy heading for the optional <all_urls> host-access opt-in."
   },
   "ui_tab_clip": {
@@ -944,7 +944,7 @@
     "description": "Settings → Privacy grant-permission button (Privacy.tsx)."
   },
   "ui_multi_tab_capture_rationale": {
-    "message": "Advanced capture of dynamic and single-page apps needs Chrome's \"Read your data on all websites\" permission. It stays off by default; without it, clipping still works on the page you are viewing.",
+    "message": "Dinamik ve tek sayfalı uygulamaların gelişmiş yakalanması, Chrome'un \"Tüm web sitelerindeki verilerinizi okuma\" iznini gerektirir. Varsayılan olarak kapalıdır; bu izin olmadan da görüntülediğiniz sayfada kırpma çalışır.",
     "description": "Settings → Privacy <all_urls> host-access rationale (Privacy.tsx). LEGAL-adjacent."
   },
   "ui_clear_history_helper": {
@@ -1856,7 +1856,7 @@
     "description": "Settings → Privacy toast when the host permission WAS granted but registering the content script failed, so the grant was rolled back (Privacy.tsx). $1=site name."
   },
   "toast_observe_from_load_off_batch_held": {
-    "message": "$1 is no longer observed from load. Access remains through your all-sites host access permission.",
+    "message": "$1 artık yüklemeden itibaren izlenmiyor. Erişim, tüm sitelere ana makine erişimi izniniz aracılığıyla devam ediyor.",
     "placeholders": {
       "site": {
         "content": "$1",
