@@ -1,6 +1,6 @@
 # Privacy Policy — Markdown Web Clipper
 
-_Last updated: 2026-05-24_
+_Last updated: 2026-10-29_
 
 Markdown Web Clipper ("the extension") is a Chrome extension that
 converts the page you are looking at into a Markdown file and saves it
@@ -112,11 +112,26 @@ listed below verbatim; nothing else leaves your device.
   you uninstall the extension via `chrome://extensions`, Chrome itself
   opens a Tally form in a new tab asking why. This is a Chrome platform
   feature, not a Clipper-initiated remote call. The URL is set once at
-  service-worker activation; you can close the form tab without
-  submitting. The form is unauthenticated and collects only the
-  fields you choose to fill in (an optional dropdown reason, optional
-  free-text detail, optional email if you'd like a follow-up). Tally
-  privacy policy: <https://tally.so/help/privacy-policy>.
+  service-worker activation. The URL carries one query parameter, the
+  extension version (for example `?version=0.10.1`), so a response can
+  be matched to the build it came from. Tally receives that version as
+  soon as the tab opens; your answers are sent only if you submit, and
+  you can close the tab without submitting. The form is unauthenticated and, apart
+  from that version number, collects only the fields you choose to fill
+  in (an optional dropdown reason, optional free-text detail, optional
+  email if you'd like a follow-up). Tally privacy policy:
+  <https://tally.so/help/privacy-policy>.
+- **Report this problem link** — when a clip fails, the error toast in
+  the popup offers a "Report this problem" button. Nothing is sent
+  unless you click it. Clicking opens Clipper's Tally feedback form in
+  a normal new tab, with three values in the URL: the extension
+  version; the error code, or the error message with any web addresses
+  replaced by `[url]` and capped at 200 characters; and the hostname of
+  the page being clipped (for example `example.com`), never its path,
+  query or full address. Tally receives these three values as soon as
+  the tab opens, even if you close it without submitting; what you type
+  into the form is sent only if you submit. Tally privacy policy:
+  <https://tally.so/help/privacy-policy>.
 
 ## Image viewer notes
 
