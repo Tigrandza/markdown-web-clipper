@@ -11,6 +11,13 @@
 // `..` traversal sequences. uniquifyName itself never introduces separators —
 // it only appends `-N` between baseName and ext.
 
+// D-13 (CONTEXT.md): hardcoded folder layout inside the user's vault.
+// `<vault>/Clippings/<slug>.md` + `<vault>/attachments/<slug>/<file>`.
+// Options → Destinations stores subfolderClippings / subfolderAttachments,
+// but the save path does not read them yet.
+export const CLIPPINGS_DIR = 'Clippings';
+export const ATTACHMENTS_DIR = 'attachments';
+
 export async function uniquifyName(
   dir: FileSystemDirectoryHandle,
   baseName: string,

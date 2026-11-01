@@ -264,7 +264,10 @@ describe('saveToVault — image writes', () => {
       imageBlobs: new Map([['https://x/y.png', blob]]),
       imageFilenames: new Map(),
     });
+    expect(res.ok).toBe(true);
     if (res.ok) expect(res.imagesWritten).toBe(0);
+    // quick-261029-v63: nothing to write → no attachments folder.
+    expect(dir._subdirs['attachments']).toBeUndefined();
   });
 });
 
@@ -371,12 +374,14 @@ describe('saveToVault — BL-04: orphan cleanup preserves user-dropped subdirect
     attachmentsRoot._subdirs['A'] = slugDir;
     dir._subdirs['attachments'] = attachmentsRoot;
 
+    // quick-261029-v63: one image so the orphan loop still runs (a zero-image
+    // save no longer touches attachments/ at all).
     const res = await saveToVault({
       vaultHandle: dir as unknown as FileSystemDirectoryHandle,
       rawTitle: 'A',
       markdown: '# A',
-      imageBlobs: new Map(),
-      imageFilenames: new Map(),
+      imageBlobs: new Map([['https://x/keep.png', new Blob(['x'])]]),
+      imageFilenames: new Map([['https://x/keep.png', 'keep.png']]),
     });
     expect(res.ok).toBe(true);
 
@@ -519,6 +524,130 @@ describe('saveToVault — T-FSA-04 orphan-cleanup scope', () => {
     attachmentsRoot._subdirs['A'] = slugDir;
     dir._subdirs['attachments'] = attachmentsRoot;
 
+    // quick-261029-v63: one image so the orphan loop still runs.
+    const res = await saveToVault({
+      vaultHandle: dir as unknown as FileSystemDirectoryHandle,
+      rawTitle: 'A',
+      markdown: '# A',
+      imageBlobs: new Map([['https://x/keep.png', new Blob(['x'])]]),
+      imageFilenames: new Map([['https://x/keep.png', 'keep.png']]),
+    });
+    expect(res.ok).toBe(true);
+    // Only the slug-dir removeEntry should fire, and only for orphan.png
+    expect(slugDir.removeEntry).toHaveBeenCalledWith('orphan.png');
+    expect(slugDir.removeEntry).not.toHaveBeenCalledWith('keep.png');
+    // attachments root file untouched
+    expect(attachmentsRoot.removeEntry).not.toHaveBeenCalledWith('root-stray.png');
+    // Clippings stray untouched
+    expect(clippings.removeEntry).not.toHaveBeenCalledWith('stray.md');
+    // Vault root file untouched
+    expect(dir.removeEntry).not.toHaveBeenCalledWith('vault-root-file.txt');
+  });
+});
+
+describe('saveToVault — quick-260524-ve3: post-write FSA visibility check', () => {
+  // Closes one half of the Obsidian first-clip race: after
+  // mdWritable.close() resolves but BEFORE returning savedAs, run a
+  // defensive clippingsDir.getFileHandle(leaf, {create:false}) to prove
+  // the FSA layer can see the file we just wrote. If it can't, we surface
+  // a typed SaveError instead of letting the caller dispatch
+  // obsidian://open against a vault entry that doesn't exist yet.
+  it('calls clippingsDir.getFileHandle(savedAs leaf, {create:false}) AFTER writing the .md and BEFORE returning', async () => {
+    const vault = makeDir('My Vault');
+    const res = await saveToVault({
+      vaultHandle: vault as unknown as FileSystemDirectoryHandle,
+      rawTitle: 'Hello World',
+      markdown: '# hi\n',
+      imageBlobs: new Map(),
+      imageFilenames: new Map(),
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) return; // type-narrow
+
+    // savedAs is 'Clippings/Hello World.md' → leaf 'Hello World.md'
+    const leaf = res.savedAs.split('/').pop()!;
+
+    // The Clippings dir mock is reused for read + write — find it in the
+    // vault mock's _subdirs (created on demand by getDirectoryHandle).
+    const clippingsDir = vault._subdirs['Clippings'];
+    expect(clippingsDir).toBeDefined();
+
+    // The verify round-trip MUST be a {create: false} call (post-write
+    // observability check, NOT a get-or-create). Filter the call log for
+    // the explicit `{create: false}` shape on the leaf name.
+    const verifyCalls = clippingsDir!.getFileHandle.mock.calls.filter(
+      (args) => args[0] === leaf && args[1]?.create === false,
+    );
+    expect(verifyCalls.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('overwriteExact path also performs the post-write visibility check', async () => {
+    const vault = makeDir('My Vault');
+    // Seed Clippings/ with the file we'll overwrite so getFileHandle
+    // for the verify works in the mock.
+    const clippings = makeDir('Clippings', ['Existing.md']);
+    vault._subdirs['Clippings'] = clippings;
+
+    const res = await saveToVault({
+      vaultHandle: vault as unknown as FileSystemDirectoryHandle,
+      rawTitle: 'unused-in-overwrite',
+      markdown: '# updated\n',
+      imageBlobs: new Map(),
+      imageFilenames: new Map(),
+      overwriteExact: 'Existing.md',
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+
+    const verifyCalls = clippings.getFileHandle.mock.calls.filter(
+      (args) => args[0] === 'Existing.md' && args[1]?.create === false,
+    );
+    expect(verifyCalls.length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('saveToVault — quick-261029-v63 lazy attachments folder', () => {
+  it('zero images: never asks for attachments/, still writes the .md', async () => {
+    const dir = makeDir('Vault');
+    const res = await saveToVault({
+      vaultHandle: dir as unknown as FileSystemDirectoryHandle,
+      rawTitle: 'A',
+      markdown: '![r](https://x/y.png)',
+      imageBlobs: new Map(),
+      imageFilenames: new Map(),
+    });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.imagesWritten).toBe(0);
+    const asked = dir.getDirectoryHandle.mock.calls.map((c) => c[0]);
+    expect(asked).not.toContain('attachments');
+    expect(dir._subdirs['attachments']).toBeUndefined();
+    expect(dir._subdirs['Clippings']!._files['A.md']!._writable.writes).toEqual([
+      '![r](https://x/y.png)',
+    ]);
+  });
+
+  it('zero images: a blob with no filename mapping creates no folder', async () => {
+    const dir = makeDir('Vault');
+    const res = await saveToVault({
+      vaultHandle: dir as unknown as FileSystemDirectoryHandle,
+      rawTitle: 'A',
+      markdown: '# A',
+      imageBlobs: new Map([['https://x/y.png', new Blob(['x'])]]),
+      imageFilenames: new Map([['https://x/other.png', 'other.png']]),
+    });
+    expect(res.ok).toBe(true);
+    const asked = dir.getDirectoryHandle.mock.calls.map((c) => c[0]);
+    expect(asked).not.toContain('attachments');
+    expect(dir._subdirs['attachments']).toBeUndefined();
+  });
+
+  it('zero images: a pre-existing attachments/<slug>/old.png survives (T-v63-02)', async () => {
+    const dir = makeDir('Vault');
+    const attachmentsRoot = makeDir('attachments');
+    const slugDir = makeDir('A', ['old.png']);
+    attachmentsRoot._subdirs['A'] = slugDir;
+    dir._subdirs['attachments'] = attachmentsRoot;
     const res = await saveToVault({
       vaultHandle: dir as unknown as FileSystemDirectoryHandle,
       rawTitle: 'A',
@@ -527,13 +656,7 @@ describe('saveToVault — T-FSA-04 orphan-cleanup scope', () => {
       imageFilenames: new Map(),
     });
     expect(res.ok).toBe(true);
-    // Only the slug-dir removeEntry should fire, and only for orphan.png
-    expect(slugDir.removeEntry).toHaveBeenCalledWith('orphan.png');
-    // attachments root file untouched
-    expect(attachmentsRoot.removeEntry).not.toHaveBeenCalledWith('root-stray.png');
-    // Clippings stray untouched
-    expect(clippings.removeEntry).not.toHaveBeenCalledWith('stray.md');
-    // Vault root file untouched
-    expect(dir.removeEntry).not.toHaveBeenCalledWith('vault-root-file.txt');
+    expect(slugDir.removeEntry).not.toHaveBeenCalled();
+    expect(slugDir._files['old.png']).toBeDefined();
   });
 });

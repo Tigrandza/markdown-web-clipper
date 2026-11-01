@@ -8,7 +8,8 @@
 // CONTEXT.md decision references:
 //   D-09  — note .md collision suffix `-2`, `-3`, … via uniquifyName
 //   D-13  — Clippings/ and attachments/ subfolder names are HARDCODED in
-//           Phase 2 (configurability moves to Phase 3 options)
+//           Phase 2 (configurability moves to Phase 3 options). The
+//           constants now live in src/lib/vault/paths.ts.
 //   D-14  — image folder name uses the SAME sanitizeFilename as the .md
 //           filename; uniquify suffix applies to BOTH atomically
 //   D-29  — image filename collisions handled per-image by the CALLER
@@ -19,6 +20,10 @@
 //           delete any orphan files in attachments/<slug>/ that are not in
 //           the new image set (RESEARCH §Common Pitfall 10).
 //   D-36  — single-vault for v1; the IDB row's handle flows in here.
+//
+// quick-261029-v63:
+//   - Lazy attachments folder — `attachments/` and `attachments/<slug>/` are
+//     created (and orphan-cleaned) ONLY when at least one image is written.
 //
 // Threat mitigations enforced by this module:
 //   T-FSA-01 (path traversal) — every disk path is constructed from
@@ -38,7 +43,7 @@
 // the popup can re-trigger the gesture.
 
 import { ensurePermission } from '@/lib/vault/permission';
-import { uniquifyName } from '@/lib/vault/paths';
+import { uniquifyName, CLIPPINGS_DIR, ATTACHMENTS_DIR } from '@/lib/vault/paths';
 import { sanitizeFilename } from '@/lib/utils/filename';
 
 export interface SaveToVaultOpts {
@@ -78,7 +83,11 @@ export interface SaveResult {
   ok: true;
   /** Vault-relative path of the written .md, e.g. 'Clippings/My Article-2.md' */
   savedAs: string;
-  /** Vault-relative path of the attachments folder, e.g. 'attachments/My Article-2' */
+  /**
+   * Vault-relative path of the attachments folder, e.g. 'attachments/My Article-2'.
+   * quick-261029-v63: the folder may not exist when imagesWritten is 0 —
+   * it is only created when at least one image is written.
+   */
   attachmentsRel: string;
   /** Number of image blobs successfully written. */
   imagesWritten: number;
@@ -92,8 +101,8 @@ export interface SaveError {
   };
 }
 
-const CLIPPINGS_DIR = 'Clippings';      // D-13 hardcoded
-const ATTACHMENTS_DIR = 'attachments';  // D-13 hardcoded
+// D-13 hardcoded folder names: CLIPPINGS_DIR / ATTACHMENTS_DIR are imported
+// from src/lib/vault/paths.ts.
 
 export async function saveToVault(
   opts: SaveToVaultOpts,
@@ -206,60 +215,73 @@ export async function saveToVault(
   // appends `.md` last so slicing 3 chars off the end is safe.
   const slug = mdName.slice(0, -3);
 
-  // Get/create attachments/<slug>/ (D-13).
-  const attachmentsRoot = await opts.vaultHandle.getDirectoryHandle(
-    ATTACHMENTS_DIR,
-    { create: true },
-  );
-  const attachmentsDir = await attachmentsRoot.getDirectoryHandle(slug, {
-    create: true,
-  });
-
-  // D-35 + RESEARCH §Pitfall 10: re-capture orphan cleanup.
-  // T-FSA-04 mitigation: this enumeration is BOUND to attachmentsDir — the
-  // loop NEVER reaches into the vault root, the Clippings folder, or the
-  // attachments root. Deletions also only happen on attachmentsDir.
-  //
-  // BL-04 / 02-REVIEW.md: ALSO discriminate on `handle.kind` and skip
-  // anything that isn't a plain file. Users may drop their own
-  // subdirectories inside `attachments/<slug>/` (a `references/` workspace,
-  // a `_drafts/` folder, an out-of-band `.git` checkout if they version
-  // their notes). FileSystemDirectoryHandle.removeEntry(name) with the
-  // default `{ recursive: false }` throws on non-empty directories — the
-  // catch below would swallow it today, but a future `{ recursive: true }`
-  // change would silently destroy those user folders. The kind check is the
-  // structural defense: we never even attempt to remove a directory entry.
-  const expectedNames = new Set(opts.imageFilenames.values());
-  // FileSystemDirectoryHandle.entries() is in the WICG spec but not in TS
-  // 5.9 lib.dom; cast to AsyncIterable<[string, FileSystemHandle]> so we
-  // get the typed `kind` discriminator.
-  const entries = (
-    attachmentsDir as unknown as {
-      entries: () => AsyncIterableIterator<[string, FileSystemHandle]>;
-    }
-  ).entries();
-  for await (const [name, handle] of entries) {
-    if (handle.kind !== 'file') continue; // BL-04: never delete subdirectories
-    if (!expectedNames.has(name)) {
-      try {
-        await attachmentsDir.removeEntry(name);
-      } catch {
-        // Swallow — file may have been deleted externally between
-        // enumeration and removal. Not a correctness issue.
-      }
-    }
-  }
-
-  // Write each image blob in the order presented by the caller.
-  let imagesWritten = 0;
+  // The images this save will actually write: blobs whose URL has a
+  // filename, in the caller's order.
+  const toWrite: Array<[string, Blob]> = [];
   for (const [url, blob] of opts.imageBlobs.entries()) {
     const filename = opts.imageFilenames.get(url);
-    if (!filename) continue;
-    const fh = await attachmentsDir.getFileHandle(filename, { create: true });
-    const writable = await fh.createWritable();
-    await writable.write(blob);
-    await writable.close();
-    imagesWritten++;
+    if (filename) toWrite.push([filename, blob]);
+  }
+
+  let imagesWritten = 0;
+  // quick-261029-v63: only touch attachments/ when there is at least one
+  // image to write. A reference / skip / base64 save must not leave an empty
+  // `attachments/<slug>/` folder behind, and must not wipe the files of a
+  // pre-existing `attachments/<slug>/` (e.g. one left by a deleted note of
+  // the same title) — strictly less deletion than before, so T-FSA-04 holds.
+  if (toWrite.length > 0) {
+    // Get/create attachments/<slug>/ (D-13).
+    const attachmentsRoot = await opts.vaultHandle.getDirectoryHandle(
+      ATTACHMENTS_DIR,
+      { create: true },
+    );
+    const attachmentsDir = await attachmentsRoot.getDirectoryHandle(slug, {
+      create: true,
+    });
+
+    // D-35 + RESEARCH §Pitfall 10: re-capture orphan cleanup.
+    // T-FSA-04 mitigation: this enumeration is BOUND to attachmentsDir — the
+    // loop NEVER reaches into the vault root, the Clippings folder, or the
+    // attachments root. Deletions also only happen on attachmentsDir.
+    //
+    // BL-04 / 02-REVIEW.md: ALSO discriminate on `handle.kind` and skip
+    // anything that isn't a plain file. Users may drop their own
+    // subdirectories inside `attachments/<slug>/` (a `references/` workspace,
+    // a `_drafts/` folder, an out-of-band `.git` checkout if they version
+    // their notes). FileSystemDirectoryHandle.removeEntry(name) with the
+    // default `{ recursive: false }` throws on non-empty directories — the
+    // catch below would swallow it today, but a future `{ recursive: true }`
+    // change would silently destroy those user folders. The kind check is the
+    // structural defense: we never even attempt to remove a directory entry.
+    const expectedNames = new Set(opts.imageFilenames.values());
+    // FileSystemDirectoryHandle.entries() is in the WICG spec but not in TS
+    // 5.9 lib.dom; cast to AsyncIterable<[string, FileSystemHandle]> so we
+    // get the typed `kind` discriminator.
+    const entries = (
+      attachmentsDir as unknown as {
+        entries: () => AsyncIterableIterator<[string, FileSystemHandle]>;
+      }
+    ).entries();
+    for await (const [name, handle] of entries) {
+      if (handle.kind !== 'file') continue; // BL-04: never delete subdirectories
+      if (!expectedNames.has(name)) {
+        try {
+          await attachmentsDir.removeEntry(name);
+        } catch {
+          // Swallow — file may have been deleted externally between
+          // enumeration and removal. Not a correctness issue.
+        }
+      }
+    }
+
+    // Write each image blob in the order presented by the caller.
+    for (const [filename, blob] of toWrite) {
+      const fh = await attachmentsDir.getFileHandle(filename, { create: true });
+      const writable = await fh.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      imagesWritten++;
+    }
   }
 
   // Write the .md file last so a partial-image-set write doesn't leave a
