@@ -104,6 +104,7 @@ import { localDateString } from '@/lib/utils/date';
 // Leaf module on purpose — importing this from './guided' would drag the
 // whole guided-capture runtime (scrollCapture + banner) into the popup.
 import { isGuidedSurfaceUrl } from '@/lib/site-rules/capture/guidedSurface';
+import { buildReportProblemUrl, siteFromTabUrl } from '@/lib/feedback/links';
 
 // quick-260810-1i0 — localized display names for the three built-in templates.
 // The bare `ui_template_*` keys the Options dropdown uses end in a localized
@@ -261,6 +262,12 @@ export function ClipTab() {
     handleId: string;
   } | null>(null);
 
+  // quick-261028-kyp (D-2): last known active-tab URL, written by the two
+  // existing tabs.query results (mount effect + runPipeline) — no extra
+  // query. Read ONLY inside the "Report this problem" click handler, and
+  // reduced to a hostname there by siteFromTabUrl.
+  const activeTabUrlRef = useRef('');
+
   // Mount-time vault sync, image-mode load, mode pre-fill, default YAML.
   useEffect(() => {
     void (async () => {
@@ -271,6 +278,7 @@ export function ClipTab() {
         });
         if (tab?.title) setTitle(tab.title);
         const tabUrl = tab?.url ?? '';
+        activeTabUrlRef.current = tabUrl;
         setGuidedSurface(isGuidedSurfaceUrl(tabUrl));
 
         // Per-origin extraction mode (Phase 1).
@@ -497,6 +505,7 @@ export function ClipTab() {
         };
       }
       const tabUrl = tab.url ?? '';
+      activeTabUrlRef.current = tabUrl;
 
       // Use sendToTabWithInjection so we recover from "extension reloaded
       // with tab already open" by programmatically injecting the CS — without
@@ -670,15 +679,49 @@ export function ClipTab() {
       toast.info(chrome.i18n.getMessage('toast_guided_pending'));
       return;
     }
-    const error = envelope?.error ?? {
-      message: chrome.i18n.getMessage('error_unknown'),
-    };
+    const error: { message: string; stack?: string; code?: string } =
+      envelope?.error ?? {
+        message: chrome.i18n.getMessage('error_unknown'),
+      };
     setError(error.message, error.stack);
     toast.error(chrome.i18n.getMessage('toast_couldnt_clip_this_page'), {
+      // quick-261028-kyp: 10s instead of the 4s Toaster default, so there is
+      // time to read the error and decide to click "Report this problem".
+      duration: 10_000,
+      // Two buttons do not fit beside the title in the 300px popup (toast is
+      // ~268px). Wrap: icon + content fill row 1, the buttons drop below,
+      // right-aligned via justify-end — side by side when they fit, stacked
+      // when a locale's labels are too long for one row. Sonner gives EVERY
+      // [data-button] margin-left:auto, which would spread the pair apart,
+      // so both auto margins are cancelled. Sonner's button rules are
+      // 3-attribute specific and unlayered, hence the important modifier.
+      classNames: {
+        toast: 'flex-wrap justify-end',
+        content: 'min-w-0 flex-1 basis-[calc(100%-40px)]',
+        cancelButton: 'ml-0!',
+        actionButton: 'ml-0!',
+      },
       action: {
         label: chrome.i18n.getMessage('toast_action_copy_debug_log'),
         onClick: () => {
           void navigator.clipboard.writeText(JSON.stringify(error, null, 2));
+        },
+      },
+      // D-2 / D-3: secondary "Report this problem" (sonner renders `cancel`
+      // before `action`). The URL is built INSIDE onClick so nothing is
+      // computed or sent before the click; hostname only, no stack.
+      // chrome.tabs.create, not window.open — unreliable from a popup.
+      cancel: {
+        label: chrome.i18n.getMessage('toast_action_report_problem'),
+        onClick: () => {
+          void chrome.tabs.create({
+            url: buildReportProblemUrl({
+              version: browser.runtime.getManifest().version,
+              code: error.code,
+              message: error.message,
+              site: siteFromTabUrl(activeTabUrlRef.current),
+            }),
+          });
         },
       },
     });

@@ -1890,5 +1890,9 @@
   "review_banner_not_now": {
     "message": "Şimdi değil",
     "description": "quick-260928-u9o — Review prompt snooze button (popup banner and in-page card). Hides the ask until 20 more successful clips. Not a permanent opt-out."
+  },
+  "toast_action_report_problem": {
+    "message": "Sorunu bildir",
+    "description": "ClipTab error toast secondary action label — opens the Tally feedback form in a new tab, prefilled with the extension version, the error code (or the error message with URLs removed) and the page's hostname only (ClipTab.tsx)."
   }
 }
