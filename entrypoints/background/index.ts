@@ -40,7 +40,11 @@ import {
   type ClipPipelineOutcome,
 } from './contextMenus';
 import { handleCommand } from './commands';
-import { ensureOffscreenDocument } from './offscreen';
+import {
+  ensureOffscreenDocument,
+  registerInPageOffscreenListener,
+  sendToOffscreen,
+} from './offscreen';
 import { getImageMode } from '@/lib/images/modes';
 import {
   ClipperMessageSchema,
@@ -152,6 +156,11 @@ export default defineBackground({
     // is called from each PROCESS_HTML / SAVE_TO_VAULT dispatch (in the
     // pipeline closure above and in the CLIP_REQUEST branch below).
     armIdleTimer();
+
+    // P2 Firefox (quick-261031-3nw): no offscreen document there, so this
+    // page answers the popup's SAVE_TO_VAULT / COPY_TO_CLIPBOARD itself.
+    // No-op on Chrome and Edge.
+    registerInPageOffscreenListener();
 
     // Context menu clicks
     browser.contextMenus.onClicked.addListener((info, tab) => {
@@ -351,7 +360,7 @@ export default defineBackground({
               parsed.data.url,
               parsed.data.templateId,
             );
-            const result = await browser.runtime.sendMessage({
+            const result = await sendToOffscreen({
               type: 'PROCESS_HTML',
               html: parsed.data.html,
               url: parsed.data.url,

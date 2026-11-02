@@ -1894,5 +1894,17 @@
   "toast_action_report_problem": {
     "message": "Probleem melden",
     "description": "ClipTab error toast secondary action label — opens the Tally feedback form in a new tab, prefilled with the extension version, the error code (or the error message with URLs removed) and the page's hostname only (ClipTab.tsx)."
+  },
+  "review_banner_rate_edge": {
+    "message": "Beoordeel op Edge Add-ons",
+    "description": "quick-261030-f39 (P1 Edge) — Review-banner primary button on the Edge Add-ons build; opens the Edge Add-ons listing in a new tab. Same role as review_banner_rate, which names the Chrome Web Store. \"Edge Add-ons\" is the store's name; keep \"Edge\" as is."
+  },
+  "review_banner_rate_firefox": {
+    "message": "Beoordeel op Firefox Add-ons",
+    "description": "quick-261031-3nw (P2 Firefox) — Review-banner primary button on the Firefox Add-ons build; opens the addons.mozilla.org listing in a new tab. Same role as review_banner_rate_edge. \"Firefox Add-ons\" is the store's name; keep \"Firefox\" as is."
+  },
+  "ui_vault_unavailable_firefox": {
+    "message": "Firefox kan niet opslaan in een map die je kiest, dus hier is geen kluismap. Gebruik in plaats daarvan Downloaden, Kopiëren of Obsidian.",
+    "description": "quick-261031-3nw (P2 Firefox) — Options → Destinations note shown on Firefox in place of the folder-vault settings (Firefox has no folder picker). Download and Copy name the popup buttons; use the same words as ui_destination_download and ui_destination_copy."
   }
 }

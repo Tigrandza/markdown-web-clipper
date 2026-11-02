@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { isFsaPersistentSupported } from '@/lib/vault/featureCheck';
 import {
   Dialog,
   DialogContent,
@@ -282,87 +283,100 @@ export function DestinationsSection(_props: Props) {
         {chrome.i18n.getMessage('ui_destinations')}
       </h2>
 
-      <div className="space-y-3">
-        <h3 className="text-base font-semibold">
-          {chrome.i18n.getMessage('ui_destination_fsa_vault')}
-        </h3>
-        {vault ? (
-          <div className="flex flex-wrap items-center gap-3 border border-zinc-200 dark:border-zinc-800 rounded p-3">
-            <span className="font-mono text-sm flex-1 truncate" title={vault.name}>
-              {vault.name}
-            </span>
-            <div className="flex gap-2">
-              {vault.cloudSyncAcked && (
-                <Badge variant="secondary">
-                  {chrome.i18n.getMessage('toast_cloud_sync_acknowledged')}
-                </Badge>
-              )}
-              {vault.obsidianVault && (
-                <Badge variant="secondary">
-                  {chrome.i18n.getMessage('toast_obsidian_vault_detected')}
-                </Badge>
-              )}
+      {/* P2 Firefox (quick-261031-3nw): the folder vault and its subfolders
+          need showDirectoryPicker, which Firefox does not have. */}
+      {isFsaPersistentSupported() ? (
+        <>
+        <div className="space-y-3">
+          <h3 className="text-base font-semibold">
+            {chrome.i18n.getMessage('ui_destination_fsa_vault')}
+          </h3>
+          {vault ? (
+            <div className="flex flex-wrap items-center gap-3 border border-zinc-200 dark:border-zinc-800 rounded p-3">
+              <span className="font-mono text-sm flex-1 truncate" title={vault.name}>
+                {vault.name}
+              </span>
+              <div className="flex gap-2">
+                {vault.cloudSyncAcked && (
+                  <Badge variant="secondary">
+                    {chrome.i18n.getMessage('toast_cloud_sync_acknowledged')}
+                  </Badge>
+                )}
+                {vault.obsidianVault && (
+                  <Badge variant="secondary">
+                    {chrome.i18n.getMessage('toast_obsidian_vault_detected')}
+                  </Badge>
+                )}
+              </div>
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" onClick={handleChangeFolder}>
+                  {chrome.i18n.getMessage('ui_change_folder')}
+                </Button>
+                <Button size="sm" variant="ghost" onClick={handleClearVault}>
+                  {chrome.i18n.getMessage('ui_clear')}
+                </Button>
+              </div>
             </div>
-            <div className="flex gap-2">
-              <Button size="sm" variant="outline" onClick={handleChangeFolder}>
-                {chrome.i18n.getMessage('ui_change_folder')}
-              </Button>
-              <Button size="sm" variant="ghost" onClick={handleClearVault}>
-                {chrome.i18n.getMessage('ui_clear')}
+          ) : (
+            <div className="space-y-2">
+              <p className="text-sm text-zinc-500">
+                {chrome.i18n.getMessage('ui_no_vault_configured')}
+              </p>
+              <Button onClick={handleChangeFolder}>
+                {chrome.i18n.getMessage('ui_pick_folder')}
               </Button>
             </div>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <p className="text-sm text-zinc-500">
-              {chrome.i18n.getMessage('ui_no_vault_configured')}
-            </p>
-            <Button onClick={handleChangeFolder}>
-              {chrome.i18n.getMessage('ui_pick_folder')}
-            </Button>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
 
-      <Separator />
+        <Separator />
 
-      <div className="space-y-2">
-        <label className="text-sm font-medium" htmlFor="subClippings">
-          {chrome.i18n.getMessage('ui_notes_subfolder')}
-        </label>
-        <Input
-          id="subClippings"
-          className="w-96 font-mono text-sm"
-          value={s.subfolderClippings}
-          onChange={(e) => update('subfolderClippings', e.target.value)}
-        />
-        {errClippings && (
-          <p className="text-xs text-red-600">{errClippings}</p>
-        )}
-        <p className="text-xs text-zinc-500">
-          {chrome.i18n.getMessage('ui_default_clippings_placeholder')}
-        </p>
-      </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium" htmlFor="subClippings">
+            {chrome.i18n.getMessage('ui_notes_subfolder')}
+          </label>
+          <Input
+            id="subClippings"
+            className="w-96 font-mono text-sm"
+            value={s.subfolderClippings}
+            onChange={(e) => update('subfolderClippings', e.target.value)}
+          />
+          {errClippings && (
+            <p className="text-xs text-red-600">{errClippings}</p>
+          )}
+          <p className="text-xs text-zinc-500">
+            {chrome.i18n.getMessage('ui_default_clippings_placeholder')}
+          </p>
+        </div>
 
-      <div className="space-y-2">
-        <label className="text-sm font-medium" htmlFor="subAttachments">
-          {chrome.i18n.getMessage('ui_attachments_subfolder')}
-        </label>
-        <Input
-          id="subAttachments"
-          className="w-96 font-mono text-sm"
-          value={s.subfolderAttachments}
-          onChange={(e) => update('subfolderAttachments', e.target.value)}
-        />
-        {errAttachments && (
-          <p className="text-xs text-red-600">{errAttachments}</p>
-        )}
-        <p className="text-xs text-zinc-500">
-          {chrome.i18n.getMessage('ui_default_attachments_placeholder')}
-        </p>
-      </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium" htmlFor="subAttachments">
+            {chrome.i18n.getMessage('ui_attachments_subfolder')}
+          </label>
+          <Input
+            id="subAttachments"
+            className="w-96 font-mono text-sm"
+            value={s.subfolderAttachments}
+            onChange={(e) => update('subfolderAttachments', e.target.value)}
+          />
+          {errAttachments && (
+            <p className="text-xs text-red-600">{errAttachments}</p>
+          )}
+          <p className="text-xs text-zinc-500">
+            {chrome.i18n.getMessage('ui_default_attachments_placeholder')}
+          </p>
+        </div>
 
-      <Separator />
+        <Separator />
+        </>
+      ) : (
+        <>
+          <p className="text-sm text-zinc-500">
+            {chrome.i18n.getMessage('ui_vault_unavailable_firefox')}
+          </p>
+          <Separator />
+        </>
+      )}
 
       <div className="space-y-2">
         <label className="text-sm font-medium" htmlFor="obsidianThreshold">

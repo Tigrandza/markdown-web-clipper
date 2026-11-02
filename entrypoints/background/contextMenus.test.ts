@@ -33,6 +33,8 @@ function writtenMarkdown(): string {
 
 vi.mock('./offscreen', () => ({
   ensureOffscreenDocument: vi.fn(async () => undefined),
+  sendToOffscreen: vi.fn((msg: unknown) => (globalThis as any).browser.runtime.sendMessage(msg)),
+  registerInPageOffscreenListener: vi.fn(),
 }));
 vi.mock('@/lib/images/modes', () => ({
   getImageMode: vi.fn(async () => 'reference'),

@@ -1,5 +1,20 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "tw-animate-css";
+
+/* Where Tailwind looks for class names: the extension UI only.
+   quick-261031-3nw (P2 Firefox): automatic detection also scanned test
+   fixtures (the ChatGPT share page HTML) and docs, which put ~40 KB of unused
+   rules into every entrypoint's CSS. It also made the AMO sources zip, which
+   leaves tests out, build different CSS than the shipped add-on. Every
+   entrypoint's `@import "tailwindcss"` uses source(none) and relies on this
+   list. */
+@source "../src";
+@source "../entrypoints";
+@source not "../src/**/__tests__";
+@source not "../src/**/*.test.ts";
+@source not "../src/**/*.test.tsx";
+@source not "../entrypoints/**/*.test.ts";
+@source not "../entrypoints/**/*.test.tsx";
 
 @custom-variant dark (&:is(.dark *));
 

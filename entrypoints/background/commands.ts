@@ -23,7 +23,7 @@
 
 import { runClipPipeline, copyToClipboardViaOffscreen } from './contextMenus';
 import { recordHeadlessClipSuccess } from './reviewPrompt';
-import { ensureOffscreenDocument } from './offscreen';
+import { ensureOffscreenDocument, sendToOffscreen } from './offscreen';
 import { appendLog } from '@/lib/debug/ringBuffer';
 import { loadLastDest, type Destination } from '../../src/lib/destinations/lastUsed';
 import { getImageMode } from '../../src/lib/images/modes';
@@ -72,7 +72,7 @@ export async function handleCommand(command: string): Promise<void> {
         // fix: auto-pick from the capture url so an Alt+Shift+M copy of a
         // conversation is AI-chat-shaped rather than silently Article-shaped.
         const dispatchTemplate = await resolveTemplateForDispatch(capture.url);
-        const processed: any = await browser.runtime.sendMessage({
+        const processed: any = await sendToOffscreen({
           type: 'PROCESS_HTML',
           html: capture.html,
           url: capture.url,

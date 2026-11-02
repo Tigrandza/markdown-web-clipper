@@ -81,8 +81,12 @@ import { getImageMode } from '@/lib/images/modes';
 import { getActiveVault, upsertVault } from '@/lib/vault/store';
 import { detectCloudSync } from '@/lib/vault/cloudSync';
 import { isObsidianVault } from '@/lib/vault/obsidianDetect';
-import { buildObsidianDispatch } from '@/lib/destinations/obsidian';
+import {
+  buildObsidianClipboardUri,
+  buildObsidianDispatch,
+} from '@/lib/destinations/obsidian';
 import { shouldFallback } from '@/lib/destinations/obsidianThreshold';
+import { isFsaPersistentSupported } from '@/lib/vault/featureCheck';
 import { saveLastDest, loadGlobalLastDest } from '@/lib/destinations/lastUsed';
 // Phase 7 plan 07-02 (D-38) — the popup's first-clip success points feed the
 // review counter. Wired ONLY where the service worker cannot observe the
@@ -1178,8 +1182,58 @@ export function ClipTab() {
     showErrorToast(saveRes && !saveRes.ok ? saveRes : undefined);
   }
 
+  /**
+   * P2 Firefox (quick-261031-3nw): Obsidian without a folder vault. Firefox
+   * has no showDirectoryPicker, so the note cannot be written into the vault
+   * first. A short clip goes in the URI (`obsidian://new?content=`, the same
+   * route the background uses when no vault is set); a long one goes through
+   * the clipboard (`obsidian://new?clipboard`).
+   */
+  async function handleObsidianWithoutVault() {
+    reset();
+    const res = await runPipeline(mode, 'obsidian');
+    if (!res.ok) {
+      showErrorToast(res);
+      return;
+    }
+    const finalMd = assembleMarkdown(res.markdown);
+    const fileHint = title || res.title;
+    try {
+      let uri: string;
+      if (shouldFallback(finalMd, undefined, fileHint)) {
+        await navigator.clipboard.writeText(finalMd);
+        uri = buildObsidianClipboardUri(fileHint);
+      } else {
+        uri = buildObsidianDispatch({
+          content: finalMd,
+          file: fileHint,
+          fsaConfigured: false,
+        }).uri;
+      }
+      await browser.runtime.sendMessage({ type: 'OBSIDIAN_OPEN', uri });
+      setResult(res.markdown, res.title, res.fallbackTriggered);
+      useClipperStore.getState().setEditTabActive(true);
+      useClipperStore.getState().setMdDraft(res.markdown);
+      toast.success(
+        chrome.i18n.getMessage('toast_opened_in_obsidian_format', [
+          sanitizeFilename(fileHint) + '.md',
+        ]),
+      );
+      await recordSuccessfulClip();
+      const origin = safeOrigin(res.url);
+      if (origin) await saveLastDest(origin, 'obsidian');
+      useClipperStore.getState().setLastDestination('obsidian');
+    } catch (err) {
+      showErrorToast(toErrorEnvelope(err));
+    }
+  }
+
   async function handleObsidian() {
     if (!isYamlValid()) return;
+    if (!isFsaPersistentSupported()) {
+      await handleObsidianWithoutVault();
+      return;
+    }
 
     // Vault upfront-needed cases (C-8 gesture preservation, quick-260524-t0q):
     //   - !vault.configured (first-time clip; if it turns out to be

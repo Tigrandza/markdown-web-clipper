@@ -47,9 +47,21 @@
 //       Store id; e2e flips an explicit storage override instead of shipping
 //       a build-time escape hatch. Both surfaces inherit this guard because it
 //       lives inside getReviewPromptState.
+//       quick-261030-f39 (P1 Edge): the Edge Add-ons id counts as prod too,
+//       once Partner Center has assigned it (src/lib/storeIds.ts).
 //
 // Storage idiom copied verbatim from src/lib/destinations/lastUsed.ts:47-59
 // (get -> validate -> default; set). Same `clipper:<thing>:<slot>` key shape.
+
+import {
+  AMO_SLUG,
+  CHROME_EXTENSION_ID,
+  EDGE_EXTENSION_ID,
+  FIREFOX_ADDON_ID,
+  isAssignedAmoSlug,
+  isAssignedExtensionId,
+} from '@/lib/storeIds';
+import { reviewListing } from './listing';
 
 /** Running total of successful clips. Never reset by the extension. */
 export const REVIEW_COUNT_KEY = 'clipper:review:count';
@@ -101,8 +113,14 @@ export interface ReviewPromptState {
  * URL). This is PUBLIC information — it appears in every store link on the
  * landing site — not a secret. Hardcoded rather than derived from
  * chrome.runtime.id precisely so a dev build cannot link to itself.
+ * Lives in src/lib/storeIds.ts next to the Edge id since quick-261030-f39.
  */
-export const PROD_CWS_ID = 'dpkinbemdemheacegfjbbkclcpbfedif';
+export const PROD_CWS_ID = CHROME_EXTENSION_ID;
+
+/** Edge Add-ons id, or null while it is still the placeholder. */
+function prodEdgeId(): string | null {
+  return isAssignedExtensionId(EDGE_EXTENSION_ID) ? EDGE_EXTENSION_ID : null;
+}
 
 /** Coerce whatever is in storage into a sane non-negative integer. */
 function toCount(raw: unknown): number {
@@ -154,7 +172,15 @@ export async function recordSuccessfulClip(): Promise<number> {
  */
 export function isProdBuild(): boolean {
   try {
-    return chrome.runtime.id === PROD_CWS_ID;
+    const id = chrome.runtime.id;
+    return (
+      id === PROD_CWS_ID ||
+      (prodEdgeId() !== null && id === prodEdgeId()) ||
+      // quick-261031-3nw (P2 Firefox): the gecko id is in every Firefox
+      // build, local ones too, so it counts as prod only once the AMO
+      // listing exists. Until then Firefox never asks.
+      (isAssignedAmoSlug(AMO_SLUG) && id === FIREFOX_ADDON_ID)
+    );
   } catch {
     return false;
   }
@@ -229,9 +255,22 @@ export async function dismissReviewForever(): Promise<void> {
 
 /**
  * D-42 — the review page for the PUBLISHED listing, built from the hardcoded
- * id rather than chrome.runtime.id so an unpacked build can never deep-link
+ * ids rather than chrome.runtime.id so an unpacked build can never deep-link
  * to a store page for itself.
+ *
+ * quick-261030-f39 (P1 Edge): the Edge Add-ons build links to its Edge
+ * listing; `reviewListing()` (./listing.ts) decides, so this URL and the
+ * button label always agree. Anything else (CWS id, dev build, unassigned
+ * Edge id) falls back to the CWS reviews page.
  */
 export function reviewUrl(): string {
+  const listing = reviewListing();
+  if (listing === 'edge') {
+    return `https://microsoftedge.microsoft.com/addons/detail/${EDGE_EXTENSION_ID}`;
+  }
+  if (listing === 'firefox') {
+    // The listing page carries AMO's "Rate your experience" stars.
+    return `https://addons.mozilla.org/firefox/addon/${AMO_SLUG}/`;
+  }
   return `https://chromewebstore.google.com/detail/${PROD_CWS_ID}/reviews`;
 }

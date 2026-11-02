@@ -36,6 +36,27 @@ const getSpy = vi.fn(async (keys: string | string[]) => {
   return out;
 });
 
+// quick-261030-f39 (P1 Edge): the Edge Add-ons id is a placeholder until
+// Partner Center assigns it. A getter over a mutable value lets a test
+// "assign" it without editing src/lib/storeIds.ts; counter.ts reads the id at
+// call time, so the change is seen immediately.
+const FAKE_EDGE_ID = 'abcdefghijklmnopabcdefghijklmnop';
+const edge = vi.hoisted(() => ({ id: 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED' }));
+// quick-261031-3nw (P2 Firefox): same trick for the AMO listing slug.
+const amo = vi.hoisted(() => ({ slug: 'AMO_SLUG_NOT_YET_ASSIGNED' }));
+vi.mock('@/lib/storeIds', async (importActual) => {
+  const actual = await importActual<typeof import('@/lib/storeIds')>();
+  return {
+    ...actual,
+    get EDGE_EXTENSION_ID() {
+      return edge.id;
+    },
+    get AMO_SLUG() {
+      return amo.slug;
+    },
+  };
+});
+
 /** Mutable so individual tests can simulate a dev / unpacked build. */
 const runtime: { id: string } = { id: 'dpkinbemdemheacegfjbbkclcpbfedif' };
 
@@ -68,6 +89,8 @@ beforeEach(() => {
   setSpy.mockClear();
   getSpy.mockClear();
   runtime.id = PROD_CWS_ID;
+  edge.id = 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED';
+  amo.slug = 'AMO_SLUG_NOT_YET_ASSIGNED';
 });
 
 describe('constants', () => {
@@ -378,6 +401,64 @@ describe('reviewUrl (D-42 — hardcoded prod CWS review page)', () => {
 
   it('does not vary with the running runtime id (never links a dev build)', () => {
     runtime.id = 'abcdefghijklmnopabcdefghijklmnop';
+    expect(reviewUrl()).toContain(PROD_CWS_ID);
+  });
+});
+
+describe('Edge Add-ons build (quick-261030-f39, P1)', () => {
+  it('while the Edge id is the placeholder, nothing but the CWS id is prod', async () => {
+    runtime.id = 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED';
+    expect(isProdBuild()).toBe(false);
+    storage['clipper:review:count'] = 99;
+    expect((await getReviewPromptState()).due).toBe(false);
+    expect(reviewUrl()).toBe(`https://chromewebstore.google.com/detail/${PROD_CWS_ID}/reviews`);
+  });
+
+  it('once assigned, the Edge build is prod and is asked for a review', async () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = FAKE_EDGE_ID;
+    expect(isProdBuild()).toBe(true);
+    storage['clipper:review:count'] = REVIEW_THRESHOLD;
+    expect((await getReviewPromptState()).due).toBe(true);
+  });
+
+  it('the Edge build links its Edge Add-ons listing', () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = FAKE_EDGE_ID;
+    expect(reviewUrl()).toBe(`https://microsoftedge.microsoft.com/addons/detail/${FAKE_EDGE_ID}`);
+  });
+
+  it('a Chrome Web Store install (even inside Edge) keeps the CWS listing', () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = PROD_CWS_ID;
+    expect(reviewUrl()).toBe(`https://chromewebstore.google.com/detail/${PROD_CWS_ID}/reviews`);
+  });
+
+  it('a dev build never links the Edge listing', () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = 'ponmlkjihgfedcbaponmlkjihgfedcba';
+    expect(isProdBuild()).toBe(false);
+    expect(reviewUrl()).toContain(PROD_CWS_ID);
+  });
+});
+
+describe('Firefox Add-ons build (quick-261031-3nw, P2)', () => {
+  const GECKO_ID = 'markdown-web-clipper@users.noreply.github.com';
+
+  it('before the AMO listing exists, the Firefox build is not prod', () => {
+    runtime.id = GECKO_ID;
+    expect(isProdBuild()).toBe(false);
+  });
+
+  it('once the slug is assigned, the Firefox build is prod and links its AMO listing', () => {
+    amo.slug = 'markdown-web-clipper';
+    runtime.id = GECKO_ID;
+    expect(isProdBuild()).toBe(true);
+    expect(reviewUrl()).toBe('https://addons.mozilla.org/firefox/addon/markdown-web-clipper/');
+  });
+
+  it('a Chrome install keeps the CWS listing after the slug is assigned', () => {
+    amo.slug = 'markdown-web-clipper';
     expect(reviewUrl()).toContain(PROD_CWS_ID);
   });
 });

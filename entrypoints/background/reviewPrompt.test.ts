@@ -32,6 +32,21 @@ const setSpy = vi.fn(async (obj: Record<string, unknown>) => {
 
 const runtime: { id: string } = { id: 'dpkinbemdemheacegfjbbkclcpbfedif' };
 
+// quick-261030-f39 (P1 Edge): lets a test "assign" the Edge Add-ons id, which
+// is a placeholder in src/lib/storeIds.ts until Partner Center assigns it.
+const EDGE_PLACEHOLDER = 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED';
+const FAKE_EDGE_ID = 'abcdefghijklmnopabcdefghijklmnop';
+const edge = vi.hoisted(() => ({ id: 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED' }));
+vi.mock('@/lib/storeIds', async (importActual) => {
+  const actual = await importActual<typeof import('@/lib/storeIds')>();
+  return {
+    ...actual,
+    get EDGE_EXTENSION_ID() {
+      return edge.id;
+    },
+  };
+});
+
 beforeEach(() => {
   vi.resetModules();
   for (const k of Object.keys(storage)) delete storage[k];
@@ -39,6 +54,7 @@ beforeEach(() => {
   getSpy.mockClear();
   setSpy.mockClear();
   runtime.id = 'dpkinbemdemheacegfjbbkclcpbfedif';
+  edge.id = EDGE_PLACEHOLDER;
   (globalThis as any).browser = {
     runtime,
     storage: { local: { get: getSpy, set: setSpy } },
@@ -234,6 +250,27 @@ describe('handleReviewCardAction — the SW side of the card buttons (T-u9o-02)'
       expect(await mod.handleReviewCardAction(a, tabSender)).toEqual({ ok: false });
     }
     expect(setSpy).not.toHaveBeenCalled();
+    expect(tabsCreateMock()).not.toHaveBeenCalled();
+  });
+
+  it("'rate' on the Edge Add-ons build opens the Edge listing (quick-261030-f39)", async () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = FAKE_EDGE_ID;
+    storage['clipper:review:count'] = 10;
+    const mod = await load();
+    const res = await mod.handleReviewCardAction('rate', tabSender);
+    expect(res).toEqual({ ok: true });
+    expect(tabsCreateMock()).toHaveBeenCalledWith({
+      url: `https://microsoftedge.microsoft.com/addons/detail/${FAKE_EDGE_ID}`,
+    });
+  });
+
+  it('the Edge build is never asked while its id is the placeholder (quick-261030-f39)', async () => {
+    runtime.id = FAKE_EDGE_ID; // installed from Edge, but the code does not know the id yet
+    storage['clipper:review:count'] = 10;
+    const mod = await load();
+    const res = await mod.handleReviewCardAction('rate', tabSender);
+    expect(res).toEqual({ ok: false });
     expect(tabsCreateMock()).not.toHaveBeenCalled();
   });
 });

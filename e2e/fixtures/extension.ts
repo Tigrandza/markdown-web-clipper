@@ -34,6 +34,22 @@ export const EXTENSION_PATH = path.resolve(__dirname, '..', '..', '.output', 'ch
 // fixtures HTTP server below.
 const FIXTURES_DIR = __dirname;
 
+// quick-261030-f39 (roadmap P1, Edge) — the msedge-smoke project runs against an
+// INSTALLED Microsoft Edge (Playwright never downloads it). Checked at the
+// usual install paths; when absent the context fixture skips the test.
+const EDGE_PATHS: Record<string, string[]> = {
+  darwin: ['/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'],
+  linux: ['/opt/microsoft/msedge/msedge', '/usr/bin/microsoft-edge'],
+  win32: [
+    path.join(process.env['PROGRAMFILES(X86)'] ?? 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+    path.join(process.env.PROGRAMFILES ?? 'C:\\Program Files', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+  ],
+};
+
+export function isEdgeInstalled(): boolean {
+  return (EDGE_PATHS[process.platform] ?? []).some((p) => fs.existsSync(p));
+}
+
 export interface ExtensionFixtures {
   context: BrowserContext;
   extensionId: string;
@@ -125,7 +141,10 @@ export const test = base.extend<ExtensionFixtures, WorkerFixtures>({
     { scope: 'worker' },
   ],
 
-  context: async ({}, use) => {
+  context: async ({ channel }, use, testInfo) => {
+    const isEdge = channel === 'msedge';
+    testInfo.skip(isEdge && !isEdgeInstalled(), 'Microsoft Edge is not installed');
+
     if (!fs.existsSync(path.join(EXTENSION_PATH, 'manifest.json'))) {
       throw new Error(
         `Extension build missing at ${EXTENSION_PATH}. Run \`pnpm build\` first.`,
@@ -137,7 +156,9 @@ export const test = base.extend<ExtensionFixtures, WorkerFixtures>({
     const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'clipper-e2e-'));
 
     const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: 'chromium', // required for headless extension support per Playwright docs
+      // 'chromium' is required for headless extension support per Playwright
+      // docs. The msedge-smoke project sets channel 'msedge' (installed Edge).
+      channel: isEdge ? 'msedge' : 'chromium',
       // Headless 'new' mode supports extensions in modern Chromium; the test
       // runner's PWTEST_DEBUG env can be set to flip this for local debugging.
       headless: !process.env.PWTEST_HEADED,
@@ -169,12 +190,29 @@ export const test = base.extend<ExtensionFixtures, WorkerFixtures>({
     }
   },
 
-  extensionId: async ({ context }, use) => {
+  extensionId: async ({ context, channel }, use) => {
     // Manifest V3: extension lives in a service worker. It registers shortly
     // after the context launches; wait for it if it's not there yet.
     let [serviceWorker] = context.serviceWorkers();
     if (!serviceWorker) {
-      serviceWorker = await context.waitForEvent('serviceworker');
+      try {
+        serviceWorker = await context.waitForEvent('serviceworker', {
+          timeout: channel === 'msedge' ? 15_000 : undefined,
+        });
+      } catch (err) {
+        // Playwright's docs say branded Chrome and Edge dropped the
+        // --load-extension side-loading flag. If this Edge build ignored it,
+        // say so plainly instead of a bare timeout.
+        if (channel === 'msedge') {
+          throw new Error(
+            'Clipper did not load in Microsoft Edge: no service worker within 15s. ' +
+              'This Edge build probably ignores --load-extension ' +
+              '(https://playwright.dev/docs/chrome-extensions).',
+            { cause: err },
+          );
+        }
+        throw err;
+      }
     }
     // URL shape: chrome-extension://<id>/background.js → split[2] is <id>
     const extensionId = serviceWorker.url().split('/')[2];

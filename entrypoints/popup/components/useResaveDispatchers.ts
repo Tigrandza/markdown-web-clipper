@@ -43,7 +43,11 @@ import {
   dispatchObsidian,
   dispatchVaultSave,
 } from '@/lib/destinations/dispatch';
-import { buildObsidianDispatch } from '@/lib/destinations/obsidian';
+import {
+  buildObsidianClipboardUri,
+  buildObsidianDispatch,
+} from '@/lib/destinations/obsidian';
+import { isFsaPersistentSupported } from '@/lib/vault/featureCheck';
 import { shouldFallback } from '@/lib/destinations/obsidianThreshold';
 import { delay } from '@/lib/utils/delay';
 import { getActiveVault } from '@/lib/vault/store';
@@ -239,6 +243,31 @@ export function useResaveDispatchers(): ResaveDispatchers {
     if (fileHint.endsWith('.md')) fileHint = fileHint.slice(0, -3);
 
     const isLong = shouldFallback(finalMd, undefined, fileHint);
+
+    // P2 Firefox (quick-261031-3nw): no folder vault, so a long clip goes
+    // to Obsidian through the clipboard, as on the first clip (ClipTab
+    // handleObsidianWithoutVault).
+    if (isLong && !isFsaPersistentSupported()) {
+      setBusy(true);
+      setStatus({ kind: 'saving' });
+      try {
+        await navigator.clipboard.writeText(finalMd);
+        const res = await dispatchObsidian(buildObsidianClipboardUri(fileHint));
+        if (!res.ok) {
+          toast.error(
+            res.error?.message ??
+              chrome.i18n.getMessage('toast_obsidian_open_failed'),
+          );
+          return;
+        }
+        setStatus({ kind: 'success' });
+        await recordSuccessfulClip();
+        toast.success(chrome.i18n.getMessage('toast_re_opened_in_obsidian'));
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
 
     // Long-path precondition. Match handleResaveVault's early-return:
     // toast + return BEFORE setBusy so busy doesn't stick if we exit.

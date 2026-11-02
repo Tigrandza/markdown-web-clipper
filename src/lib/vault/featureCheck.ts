@@ -14,7 +14,14 @@
 // Vault icon and get the legacy re-prompt-every-tab-close behavior; that's a
 // degraded UX we accept rather than gate behind UA-sniffing.
 
+//
+// P2 Firefox (quick-261031-3nw): this is also the "is the folder vault
+// offered at all" check for every surface (popup button, Options, default
+// destination). Firefox has FileSystemHandle (for
+// OPFS) but no showDirectoryPicker, so the Firefox build answers false by
+// build target. Chrome keeps the feature test unchanged.
 export function isFsaPersistentSupported(): boolean {
+  if (import.meta.env.FIREFOX) return false;
   return (
     typeof FileSystemHandle !== 'undefined' &&
     'requestPermission' in FileSystemHandle.prototype

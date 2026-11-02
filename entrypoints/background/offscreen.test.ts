@@ -18,7 +18,21 @@
 //     block so the next call retries (count increments). Without this reset,
 //     a single transient failure would brick the offscreen pipeline.
 
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+
+// P2 Firefox (quick-261031-3nw): the in-page handler is mocked so the
+// Firefox route can be checked without Defuddle. `handler.calls` records what
+// reached it; `handler.answer` is what it replies.
+const handler = vi.hoisted(() => ({
+  calls: [] as unknown[],
+  answer: { ok: true, markdown: '# hi' } as unknown,
+}));
+vi.mock('../offscreen/handler', () => ({
+  runOffscreenMessage: vi.fn(async (msg: unknown, sendResponse: (r: unknown) => void) => {
+    handler.calls.push(msg);
+    if ((msg as { type?: string }).type !== 'UNKNOWN') sendResponse(handler.answer);
+  }),
+}));
 
 // --- Test-time browser stub --------------------------------------------------
 // WXT injects `browser` as a global in the SW runtime. In Node/Vitest we
@@ -174,5 +188,68 @@ describe('ensureOffscreenDocument — race-safe lock', () => {
     offscreenMock.pendingResolve!();
     await p2;
     expect(offscreenMock.hasDoc).toBe(true);
+  });
+});
+
+describe('sendToOffscreen / in-page handler (P2 Firefox)', () => {
+  type Listener = (msg: unknown, sender: { id?: string }, sendResponse: (r: unknown) => void) => unknown;
+  let listeners: Listener[];
+  let sendMessage: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    handler.calls = [];
+    listeners = [];
+    sendMessage = vi.fn(async () => ({ via: 'sendMessage' }));
+    const b = (globalThis as unknown as { browser: Record<string, any> }).browser;
+    b.runtime.id = 'self';
+    b.runtime.sendMessage = sendMessage;
+    b.runtime.onMessage = { addListener: vi.fn((l: Listener) => listeners.push(l)) };
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('Chrome: sends with runtime.sendMessage and registers no listener', async () => {
+    const { sendToOffscreen, registerInPageOffscreenListener } = await import('./offscreen');
+    await expect(sendToOffscreen({ type: 'PROCESS_HTML' })).resolves.toEqual({ via: 'sendMessage' });
+    expect(handler.calls).toEqual([]);
+    registerInPageOffscreenListener();
+    expect(listeners).toHaveLength(0);
+  });
+
+  it('Firefox: runs the handler in-process, never sendMessage, never createDocument', async () => {
+    vi.stubEnv('FIREFOX', 'true');
+    vi.stubEnv('BROWSER', 'firefox');
+    const { sendToOffscreen, ensureOffscreenDocument } = await import('./offscreen');
+    await ensureOffscreenDocument();
+    expect(offscreenMock.createCallCount).toBe(0);
+    await expect(sendToOffscreen({ type: 'PROCESS_HTML' })).resolves.toEqual(handler.answer);
+    expect(handler.calls).toEqual([{ type: 'PROCESS_HTML' }]);
+    expect(sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('Firefox: resolves undefined when the handler gives no answer', async () => {
+    vi.stubEnv('FIREFOX', 'true');
+    const { sendToOffscreen } = await import('./offscreen');
+    await expect(sendToOffscreen({ type: 'UNKNOWN' })).resolves.toBeUndefined();
+  });
+
+  it('Firefox listener: answers offscreen types from our own pages only', async () => {
+    vi.stubEnv('FIREFOX', 'true');
+    const { registerInPageOffscreenListener } = await import('./offscreen');
+    registerInPageOffscreenListener();
+    expect(listeners).toHaveLength(1);
+    const listener = listeners[0]!;
+
+    // Not an offscreen type: left to the main background listener.
+    expect(listener({ type: 'CLIP_REQUEST' }, { id: 'self' }, vi.fn())).toBe(false);
+    // Another extension: rejected.
+    expect(listener({ type: 'COPY_TO_CLIPBOARD' }, { id: 'other' }, vi.fn())).toBe(false);
+    expect(handler.calls).toEqual([]);
+
+    const sendResponse = vi.fn();
+    expect(listener({ type: 'COPY_TO_CLIPBOARD', text: 'x' }, { id: 'self' }, sendResponse)).toBe(true);
+    await vi.waitFor(() => expect(sendResponse).toHaveBeenCalledWith(handler.answer));
   });
 });

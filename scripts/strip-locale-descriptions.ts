@@ -22,66 +22,19 @@
 // resolves against, and the reference copy a human reads when auditing the
 // catalog. Its ~43KB is the price of that.
 //
-// Runs from `pnpm build` after `wxt build`. Idempotent — a second run over an
+// The strip itself lives in `scripts/lib/locale-strip.ts` and also runs from
+// the `build:done` hook in `wxt.config.ts`, so `wxt zip` output is stripped
+// too (quick-261030-gw7). This CLI stays for callers that run it directly
+// on an output folder. Idempotent — a second run over an
 // already-stripped directory is a no-op and reports 0 bytes saved.
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { formatStripResult, stripLocaleDescriptions } from './lib/locale-strip';
 
 const root = process.argv[2] ?? '.output/chrome-mv3';
-const localesDir = join(root, '_locales');
 
-/** `default_locale` in the manifest. Never stripped — see header. */
-const REFERENCE_LOCALE = 'en';
-
-if (!existsSync(localesDir)) {
-  console.error(`Locale strip FAILED: ${localesDir} does not exist. Run a build first.`);
+try {
+  console.log(formatStripResult(stripLocaleDescriptions(root)));
+} catch (err) {
+  console.error(`Locale strip FAILED: ${(err as Error).message}`);
   process.exit(1);
 }
-
-let before = 0;
-let after = 0;
-let stripped = 0;
-const kept: string[] = [];
-
-for (const locale of readdirSync(localesDir).sort()) {
-  const file = join(localesDir, locale, 'messages.json');
-  if (!existsSync(file)) continue;
-
-  const raw = readFileSync(file, 'utf8');
-  before += Buffer.byteLength(raw);
-
-  if (locale === REFERENCE_LOCALE) {
-    after += Buffer.byteLength(raw);
-    kept.push(locale);
-    continue;
-  }
-
-  const catalog: Record<string, unknown> = JSON.parse(raw);
-  let removed = 0;
-
-  for (const entry of Object.values(catalog)) {
-    // Only ever touch `description`. `message` is the string Chrome renders
-    // and `placeholders` is what its $1$-style substitution needs — dropping
-    // either would break the locale silently, since a malformed catalog just
-    // falls back to en rather than erroring.
-    if (entry && typeof entry === 'object' && 'description' in entry) {
-      delete (entry as { description?: unknown }).description;
-      removed += 1;
-    }
-  }
-
-  // Compact: the indentation is for the same human audience as the
-  // descriptions, and Chrome parses either form.
-  const out = JSON.stringify(catalog);
-  writeFileSync(file, out, 'utf8');
-  after += Buffer.byteLength(out);
-  if (removed > 0) stripped += 1;
-}
-
-const saved = before - after;
-const kb = (saved / 1024).toFixed(0);
-console.log(
-  `Locale description strip OK: ${stripped} catalogs stripped, ${kb}KB saved ` +
-    `(${kept.join(', ') || 'none'} kept verbatim as default_locale)`,
-);

@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Firefox has no chrome.offscreen; the background page runs the
+         handler there (quick-261031-3nw), so this page is not built for it. -->
+    <meta name="manifest.exclude" content="['firefox']" />
     <title>Clipper offscreen pipeline</title>
   </head>
   <body>

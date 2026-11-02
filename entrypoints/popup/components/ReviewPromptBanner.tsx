@@ -60,6 +60,7 @@ import {
 // identity provable at module level instead of dependent on which provider
 // happens to be mounted. App reads the same slice to size the popup.
 import { useClipperStore } from '../store';
+import { reviewRateMessageKey } from '@/lib/review/listing';
 
 export function ReviewPromptBanner(): ReactElement | null {
   // quick-260809-skf: visibility is a SHARED store value, not local useState.
@@ -206,7 +207,7 @@ export function ReviewPromptBanner(): ReactElement | null {
             void handleRate();
           }}
         >
-          {chrome.i18n.getMessage('review_banner_rate')}
+          {chrome.i18n.getMessage(reviewRateMessageKey())}
         </Button>
         <Button
           size="sm"

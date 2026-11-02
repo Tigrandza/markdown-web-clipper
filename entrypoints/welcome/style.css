@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none); /* sources: assets/style.css */
 
 /* Tailwind v4's @tailwindcss/vite plugin generates per-entrypoint CSS, so each
    entrypoint imports the shared shadcn token sheet (assets/style.css) directly.

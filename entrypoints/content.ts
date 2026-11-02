@@ -160,6 +160,7 @@ import {
   type ObserveChromeFacade,
 } from '@/lib/observe/fromLoad';
 import { removeReviewCards, showReviewCard } from '@/lib/review/card';
+import { reviewRateMessageKey } from '@/lib/review/listing';
 
 /**
  * Where the per-DOCUMENT instance record lives (phase 07.1 plan 06, CR-05).
@@ -671,7 +672,7 @@ export function installContentScript(
             offerNever,
             strings: {
               body: getMessage('review_banner_body', [String(count)]),
-              rate: getMessage('review_banner_rate'),
+              rate: getMessage(reviewRateMessageKey()),
               notNow: getMessage('review_banner_not_now'),
               never: getMessage('review_banner_dismiss'),
             },

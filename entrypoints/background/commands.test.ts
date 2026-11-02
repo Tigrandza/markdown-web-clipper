@@ -46,6 +46,8 @@ vi.mock('./offscreen', () => ({
     calls.push('ensureOffscreenDocument');
     offscreenAlive.current = true;
   }),
+  sendToOffscreen: vi.fn((msg: unknown) => (globalThis as any).browser.runtime.sendMessage(msg)),
+  registerInPageOffscreenListener: vi.fn(),
 }));
 
 /** Every `runClipPipeline` invocation — the clip_default / clip_selection control. */

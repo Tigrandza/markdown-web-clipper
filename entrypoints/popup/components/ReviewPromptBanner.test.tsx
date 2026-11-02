@@ -29,6 +29,20 @@ vi.mock('wxt/browser', () => ({
 const storage: Record<string, unknown> = {};
 const runtime: { id: string } = { id: 'dev-unpacked-id' };
 
+// quick-261030-f39 (P1 Edge): lets a test "assign" the Edge Add-ons id, which
+// is a placeholder in src/lib/storeIds.ts until Partner Center assigns it.
+const FAKE_EDGE_ID = 'abcdefghijklmnopabcdefghijklmnop';
+const edge = vi.hoisted(() => ({ id: 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED' }));
+vi.mock('@/lib/storeIds', async (importActual) => {
+  const actual = await importActual<typeof import('@/lib/storeIds')>();
+  return {
+    ...actual,
+    get EDGE_EXTENSION_ID() {
+      return edge.id;
+    },
+  };
+});
+
 vi.stubGlobal('chrome', {
   runtime,
   i18n: {
@@ -71,6 +85,7 @@ beforeEach(() => {
   // Default to the published build so tests exercise the product path; the
   // dev-guard test flips it back.
   runtime.id = PROD_CWS_ID;
+  edge.id = 'EDGE_EXTENSION_ID_NOT_YET_ASSIGNED';
 });
 
 describe('ReviewPromptBanner — visibility gate', () => {
@@ -167,6 +182,8 @@ describe('ReviewPromptBanner — actions', () => {
     storage['clipper:review:count'] = 10;
     render(<ReviewPromptBanner />);
     const rate = await screen.findByTestId('review-prompt-rate');
+    // The CWS install names the Chrome Web Store (stub getMessage echoes keys).
+    expect(rate.textContent).toBe('review_banner_rate');
     fireEvent.click(rate);
 
     await waitFor(() => expect(tabsCreate).toHaveBeenCalledTimes(1));
@@ -181,6 +198,45 @@ describe('ReviewPromptBanner — actions', () => {
     await waitFor(() =>
       expect(screen.queryByTestId('review-prompt-banner')).toBeNull(),
     );
+  });
+});
+
+describe('ReviewPromptBanner — Edge Add-ons build (quick-261030-f39)', () => {
+  it('"Rate" on the Edge build opens the Edge Add-ons listing', async () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = FAKE_EDGE_ID;
+    storage['clipper:review:count'] = 10;
+    render(<ReviewPromptBanner />);
+    const rate = await screen.findByTestId('review-prompt-rate');
+    // The label names the store the button opens, never the Chrome Web Store.
+    expect(rate.textContent).toBe('review_banner_rate_edge');
+    fireEvent.click(rate);
+
+    await waitFor(() => expect(tabsCreate).toHaveBeenCalledTimes(1));
+    expect(tabsCreate).toHaveBeenCalledWith({
+      url: `https://microsoftedge.microsoft.com/addons/detail/${FAKE_EDGE_ID}`,
+    });
+  });
+
+  it('a Chrome Web Store install running in Edge keeps the CWS label and link', async () => {
+    edge.id = FAKE_EDGE_ID;
+    runtime.id = PROD_CWS_ID;
+    storage['clipper:review:count'] = 10;
+    render(<ReviewPromptBanner />);
+    const rate = await screen.findByTestId('review-prompt-rate');
+    expect(rate.textContent).toBe('review_banner_rate');
+    fireEvent.click(rate);
+    await waitFor(() => expect(tabsCreate).toHaveBeenCalledTimes(1));
+    expect(tabsCreate).toHaveBeenCalledWith({
+      url: `https://chromewebstore.google.com/detail/${PROD_CWS_ID}/reviews`,
+    });
+  });
+
+  it('renders nothing on the Edge build while its id is the placeholder', async () => {
+    runtime.id = FAKE_EDGE_ID;
+    storage['clipper:review:count'] = 99;
+    const { container } = render(<ReviewPromptBanner />);
+    await waitFor(() => expect(container.textContent).toBe(''));
   });
 });
 

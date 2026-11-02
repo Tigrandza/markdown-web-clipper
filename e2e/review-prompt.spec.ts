@@ -460,6 +460,11 @@ test.describe('Clipper e2e — post-clip review prompt (REQ-REVIEW-01)', () => {
 
       const popup = await openPopup(context, extensionId);
       await expect(popup.getByTestId('review-prompt-banner')).toBeVisible();
+      // quick-261030-f39 (P1 Edge): an id that is not the Edge Add-ons id gets
+      // the Chrome Web Store wording, matching the URL asserted below.
+      await expect(popup.getByTestId('review-prompt-rate')).toHaveText(
+        'Rate on Chrome Web Store',
+      );
 
       await popup.getByTestId('review-prompt-rate').click();
       await popup.waitForTimeout(250);
@@ -484,6 +489,31 @@ test.describe('Clipper e2e — post-clip review prompt (REQ-REVIEW-01)', () => {
       await expect(popup.getByTestId('review-prompt-banner')).toHaveCount(0);
       const stored = await readReviewState(context);
       expect(stored[DISMISSED_KEY]).toBe(true);
+    },
+  );
+
+  test(
+    'Test 5b (quick-261030-f39): the shipped build carries the Edge Add-ons label in every locale',
+    async ({ context, extensionId }) => {
+      // Boundary check on the packaged catalogs: the Edge build swaps the
+      // Rate label to review_banner_rate_edge (unit-tested in listing.test.ts),
+      // so every _locales catalog in the build must define it. The loaded
+      // build has an unpacked id, so the Edge label itself cannot render here.
+      await installFsaStubs(context);
+      const popup = await openPopup(context, extensionId);
+      expect(await popup.evaluate(() => chrome.i18n.getMessage('review_banner_rate_edge'))).toBe(
+        'Rate on Edge Add-ons',
+      );
+      const missing = await popup.evaluate(async (locales) => {
+        const out: string[] = [];
+        for (const l of locales) {
+          const r = await fetch(chrome.runtime.getURL(`_locales/${l}/messages.json`));
+          const m = (await r.json()) as Record<string, { message?: string }>;
+          if (!m.review_banner_rate_edge?.message) out.push(l);
+        }
+        return out;
+      }, ['en', 'de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt_BR', 'ru', 'tr', 'vi', 'zh_CN', 'zh_TW']);
+      expect(missing).toEqual([]);
     },
   );
 

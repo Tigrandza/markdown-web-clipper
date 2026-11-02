@@ -33,6 +33,7 @@ import {
   saveGeneral,
   type GeneralSettings,
 } from '@/lib/options/general';
+import { isFsaPersistentSupported } from '@/lib/vault/featureCheck';
 
 interface Props {
   subroute: string;
@@ -120,9 +121,11 @@ export function GeneralSection(_props: Props) {
             <SelectItem value="copy">
               {chrome.i18n.getMessage('ui_destination_copy')}
             </SelectItem>
-            <SelectItem value="vault">
-              {chrome.i18n.getMessage('ui_destination_fsa_vault')}
-            </SelectItem>
+            {isFsaPersistentSupported() && (
+              <SelectItem value="vault">
+                {chrome.i18n.getMessage('ui_destination_fsa_vault')}
+              </SelectItem>
+            )}
             <SelectItem value="obsidian">
               {chrome.i18n.getMessage('ui_destination_obsidian_uri')}
             </SelectItem>

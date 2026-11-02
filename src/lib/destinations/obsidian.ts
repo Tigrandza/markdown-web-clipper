@@ -129,3 +129,15 @@ export function buildObsidianDispatch(opts: DispatchOpts): ObsidianDispatch {
     message: 'fsa-fallback',
   };
 }
+
+/**
+ * P2 Firefox (quick-261031-3nw): the long-clip route when there is no folder
+ * vault to write the note into. The caller puts the Markdown on the clipboard
+ * first; Obsidian's core `new` action reads it from there (`clipboard`:
+ * "use the contents of the clipboard instead of specifying content",
+ * obsidian.md/help/Extending+Obsidian/Obsidian+URI). No plugin needed.
+ */
+export function buildObsidianClipboardUri(file?: string): string {
+  const f = file ? encodeURIComponent(sanitizeObsidianFile(file)) : '';
+  return `obsidian://new?file=${f}&clipboard`;
+}

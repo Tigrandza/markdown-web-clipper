@@ -28,6 +28,11 @@ const WORKERS = process.env.PWTEST_WORKERS
     ? 4
     : 1;
 
+// quick-261030-f39 (roadmap P1, Edge) — the `msedge-smoke` project re-runs the
+// @smoke subset in an installed Microsoft Edge (`channel: 'msedge'`; Playwright
+// does not download Edge). Where Edge is not installed every msedge test is
+// skipped by the extension fixture (isEdgeInstalled), so `pnpm e2e` stays green on any machine.
+// Run only Edge: `pnpm e2e --project=msedge-smoke`.
 export default defineConfig({
   testDir: path.join(__dirname, 'e2e'),
   testMatch: /.*\.spec\.ts/,
@@ -52,4 +57,13 @@ export default defineConfig({
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
   },
+  projects: [
+    // The full suite, in Playwright's bundled Chromium (see e2e/fixtures/extension.ts).
+    { name: 'chromium' },
+    {
+      name: 'msedge-smoke',
+      grep: /@smoke/,
+      use: { channel: 'msedge' },
+    },
+  ],
 });

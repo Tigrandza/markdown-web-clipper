@@ -2,7 +2,12 @@
 // Also (quick-260525-wc7): asserts the 4 canonical Chrome MV3 icon sizes are
 // declared in manifest.icons AND the referenced PNG files exist in the build
 // output, plus the 2 toolbar action icon sizes in manifest.action.default_icon.
-// Run via: tsx scripts/check-manifest.ts .output/chrome-mv3/manifest.json
+// Run via: tsx scripts/check-manifest.ts .output/chrome-mv3/manifest.json [chrome|edge|firefox]
+//
+// quick-261030-f3c: the optional 2nd arg names the build target. chrome and
+// edge get the same audit (edge ships the same manifest). firefox drops
+// `offscreen` from the required set and must carry the AMO add-on ID +
+// data-consent declaration instead (see wxt.config.ts).
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
@@ -33,7 +38,15 @@ const REQUIRED_ACTION_ICON_SIZES = [16, 32] as const;
 const ICON_PATH = (size: number) => `icon/${size}.png`;
 
 const manifestPath = process.argv[2] ?? '.output/chrome-mv3/manifest.json';
+const target = process.argv[3] ?? 'chrome';
+if (!['chrome', 'edge', 'firefox'].includes(target)) {
+  console.error(`Manifest audit FAILED: unknown target '${target}' (expected chrome, edge or firefox)`);
+  process.exit(1);
+}
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+
+// Firefox has no chrome.offscreen and rejects the permission name.
+if (target === 'firefox') ALLOWED_PERMISSIONS.delete('offscreen');
 
 const violations: string[] = [];
 
@@ -113,6 +126,25 @@ for (const size of REQUIRED_ACTION_ICON_SIZES) {
   }
 }
 
+// quick-261030-f3c: Firefox (AMO) store requirements. Without the ID,
+// web-ext lint fails with ADDON_ID_REQUIRED; without the data-consent key,
+// AMO rejects new MV3 submissions.
+if (target === 'firefox') {
+  const gecko = manifest.browser_specific_settings?.gecko;
+  if (typeof gecko?.id !== 'string' || gecko.id.length === 0) {
+    violations.push('browser_specific_settings.gecko.id is required for Firefox');
+  }
+  const required = gecko?.data_collection_permissions?.required;
+  if (!Array.isArray(required) || required.length === 0) {
+    violations.push('browser_specific_settings.gecko.data_collection_permissions.required must be a non-empty array');
+  }
+  if (manifest.externally_connectable) {
+    violations.push('externally_connectable is not supported by Firefox and must be left out');
+  }
+} else if (manifest.browser_specific_settings) {
+  violations.push(`browser_specific_settings belongs to the Firefox build only (target: ${target})`);
+}
+
 if (violations.length > 0) {
   console.error('Manifest audit FAILED:');
   for (const v of violations) console.error('  -', v);
@@ -121,5 +153,5 @@ if (violations.length > 0) {
 const iconSummary = REQUIRED_ICON_SIZES.join('/');
 const actionIconSummary = REQUIRED_ACTION_ICON_SIZES.join('/');
 console.log(
-  `Manifest audit OK. Permissions: ${permissions.join(', ')} | Commands: ${commands.join(', ')} | Icons: ${iconSummary} + action ${actionIconSummary} | content_scripts=${contentScripts.length} | optional_all_urls=${optionalAllUrls ?? false}`,
+  `Manifest audit OK (${target}). Permissions: ${permissions.join(', ')} | Commands: ${commands.join(', ')} | Icons: ${iconSummary} + action ${actionIconSummary} | content_scripts=${contentScripts.length} | optional_all_urls=${optionalAllUrls ?? false}`,
 );

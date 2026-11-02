@@ -82,11 +82,11 @@ function validBaseManifest(): Record<string, unknown> {
   };
 }
 
-function runCheck(manifest: Record<string, unknown>, fileName: string) {
+function runCheck(manifest: Record<string, unknown>, fileName: string, target?: string) {
   const manifestPath = resolve(scratchDir, fileName);
   writeFileSync(manifestPath, JSON.stringify(manifest));
   try {
-    const res = spawnSync('npx', ['tsx', CHECK_SCRIPT, manifestPath], {
+    const res = spawnSync('npx', ['tsx', CHECK_SCRIPT, manifestPath, ...(target ? [target] : [])], {
       cwd: REPO_ROOT,
       encoding: 'utf-8',
     });
@@ -117,5 +117,73 @@ describe('check-manifest PRIV-01 content_scripts gate (quick-260604-hyh)', () =>
     const res = runCheck(manifest, '__test-manifest-good.json');
     expect(res.status).toBe(0);
     expect(res.stdout).toContain('content_scripts=0');
+  });
+});
+
+// quick-261030-f3c — the firefox target swaps `offscreen` for the AMO keys.
+/** What wxt.config.ts emits for `-b firefox`: no offscreen, gecko ID + data consent. */
+function validFirefoxManifest(): Record<string, unknown> {
+  const manifest = validBaseManifest();
+  manifest.permissions = (manifest.permissions as string[]).filter((p) => p !== 'offscreen');
+  manifest.browser_specific_settings = {
+    gecko: {
+      id: 'markdown-web-clipper@users.noreply.github.com',
+      data_collection_permissions: { required: ['none'] },
+    },
+  };
+  return manifest;
+}
+
+describe('check-manifest firefox target (quick-261030-f3c)', () => {
+  it('exits ZERO for the firefox manifest shape', () => {
+    const res = runCheck(validFirefoxManifest(), '__test-ff-good.json', 'firefox');
+    expect(res.status).toBe(0);
+    expect(res.stdout).toContain('Manifest audit OK (firefox)');
+  });
+
+  it('exits NON-ZERO when the firefox manifest still asks for offscreen', () => {
+    const manifest = validFirefoxManifest();
+    (manifest.permissions as string[]).push('offscreen');
+    const res = runCheck(manifest, '__test-ff-offscreen.json', 'firefox');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('Disallowed permission: offscreen');
+  });
+
+  it('exits NON-ZERO without the gecko add-on ID (ADDON_ID_REQUIRED)', () => {
+    const manifest = validFirefoxManifest();
+    manifest.browser_specific_settings = { gecko: { data_collection_permissions: { required: ['none'] } } };
+    const res = runCheck(manifest, '__test-ff-noid.json', 'firefox');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('gecko.id');
+  });
+
+  it('exits NON-ZERO without data_collection_permissions', () => {
+    const manifest = validFirefoxManifest();
+    manifest.browser_specific_settings = { gecko: { id: 'markdown-web-clipper@users.noreply.github.com' } };
+    const res = runCheck(manifest, '__test-ff-nodata.json', 'firefox');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('data_collection_permissions');
+  });
+
+  it('exits NON-ZERO for a static content script on the firefox target', () => {
+    const manifest = validFirefoxManifest();
+    manifest.content_scripts = [{ matches: ['https://example.com/*'], js: ['content-scripts/x.js'] }];
+    const res = runCheck(manifest, '__test-ff-static-cs.json', 'firefox');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('content_scripts must declare no static matches');
+  });
+
+  it('exits NON-ZERO when the chrome manifest leaks Firefox-only keys', () => {
+    const manifest = validBaseManifest();
+    manifest.browser_specific_settings = { gecko: { id: 'x@y' } };
+    const res = runCheck(manifest, '__test-chrome-gecko.json', 'chrome');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('Firefox build only');
+  });
+
+  it('exits NON-ZERO for an unknown target', () => {
+    const res = runCheck(validBaseManifest(), '__test-unknown.json', 'opera');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain("unknown target 'opera'");
   });
 });

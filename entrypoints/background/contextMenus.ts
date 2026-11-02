@@ -21,7 +21,7 @@
 
 import { delay } from '../../src/lib/utils/delay';
 import { sanitizeFilename } from '../../src/lib/utils/filename';
-import { ensureOffscreenDocument } from './offscreen';
+import { ensureOffscreenDocument, sendToOffscreen } from './offscreen';
 import {
   loadLastDest,
   saveLastDest,
@@ -339,7 +339,7 @@ export async function runClipPipeline(
   // flow to supply an override, so auto-pick is the only source: pass the
   // CAPTURE url and let resolveTemplateForDispatch run the D-09 chain once.
   const dispatchTemplate = await resolveTemplateForDispatch(capture.url);
-  const processed: any = await browser.runtime.sendMessage({
+  const processed: any = await sendToOffscreen({
     type: 'PROCESS_HTML',
     html: capture.html,
     url: capture.url,
@@ -427,7 +427,7 @@ export async function runClipPipeline(
       await ensureOffscreenDocument();
       // Free edition: the image-on-disk mode is not shipped, so no
       // per-image filenames are produced — images is always empty here.
-      const saved: any = await browser.runtime.sendMessage({
+      const saved: any = await sendToOffscreen({
         type: 'SAVE_TO_VAULT',
         markdown: markdown,
         title,
@@ -488,7 +488,7 @@ export async function runClipPipeline(
       if (vault && needsFallback) {
         await ensureOffscreenDocument();
         // Free edition: no per-image filenames (see the vault branch above).
-        const saved: any = await browser.runtime.sendMessage({
+        const saved: any = await sendToOffscreen({
           type: 'SAVE_TO_VAULT',
           markdown: markdown,
           title,
@@ -635,7 +635,7 @@ export async function runClipPipeline(
  */
 export async function copyToClipboardViaOffscreen(text: string): Promise<boolean> {
   await ensureOffscreenDocument();
-  const reply: any = await browser.runtime.sendMessage({ type: 'COPY_TO_CLIPBOARD', text });
+  const reply: any = await sendToOffscreen({ type: 'COPY_TO_CLIPBOARD', text });
   return reply?.ok === true;
 }
 
@@ -644,12 +644,40 @@ export async function downloadMarkdown(markdown: string, rawTitle: string): Prom
   // accessible by chrome.downloads (SW context isolation in MV3), so we
   // encode the content directly as a base64 data URL which always works.
   const filename = (sanitizeFilename(rawTitle) || 'clipped-page') + '.md';
+  if (import.meta.env.FIREFOX) {
+    await downloadMarkdownFirefox(markdown, filename);
+    return;
+  }
   const base64 = btoa(unescape(encodeURIComponent(markdown)));
   await browser.downloads.download({
     url: `data:text/markdown;base64,${base64}`,
     filename,
     conflictAction: 'uniquify',
   });
+}
+
+/**
+ * P2 Firefox (quick-261031-3nw): Firefox refuses `data:` URLs in
+ * downloads.download ("Access denied", bug 1622986). Its background is an
+ * event page, so a Blob URL works there. The URL is revoked once the download
+ * finishes or fails — revoking earlier would cancel it.
+ */
+async function downloadMarkdownFirefox(markdown: string, filename: string): Promise<void> {
+  const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown' }));
+  let id: number;
+  try {
+    id = await browser.downloads.download({ url, filename, conflictAction: 'uniquify' });
+  } catch (err) {
+    URL.revokeObjectURL(url);
+    throw err;
+  }
+  const onChanged = (delta: { id: number; state?: { current?: string } }) => {
+    const state = delta.state?.current;
+    if (delta.id !== id || (state !== 'complete' && state !== 'interrupted')) return;
+    URL.revokeObjectURL(url);
+    browser.downloads.onChanged.removeListener(onChanged);
+  };
+  browser.downloads.onChanged.addListener(onChanged);
 }
 
 /**

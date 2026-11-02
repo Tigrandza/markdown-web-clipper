@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none); /* sources: assets/style.css */
 
 /* shadcn/ui generated tokens (theme variables, dark mode strategy) live in
    assets/style.css. Re-import them here so the popup chunk picks up the same

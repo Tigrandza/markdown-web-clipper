@@ -3,6 +3,7 @@ import { isFsaPersistentSupported } from '../../src/lib/vault/featureCheck';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 describe('isFsaPersistentSupported', () => {
@@ -23,6 +24,17 @@ describe('isFsaPersistentSupported', () => {
   it('returns false when FileSystemHandle exists but requestPermission absent', () => {
     class BareHandle {}
     vi.stubGlobal('FileSystemHandle', BareHandle);
+    expect(isFsaPersistentSupported()).toBe(false);
+  });
+
+  it('returns false on the Firefox build even when the prototype has requestPermission', () => {
+    // P2 Firefox (quick-261031-3nw): Firefox has FileSystemHandle (OPFS) but
+    // no showDirectoryPicker, so the vault is never offered there.
+    class FakeFileSystemHandle {}
+    (FakeFileSystemHandle.prototype as unknown as Record<string, unknown>).requestPermission =
+      () => {};
+    vi.stubGlobal('FileSystemHandle', FakeFileSystemHandle);
+    vi.stubEnv('FIREFOX', 'true');
     expect(isFsaPersistentSupported()).toBe(false);
   });
 });

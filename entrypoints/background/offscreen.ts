@@ -1,4 +1,11 @@
 // Offscreen lifecycle guard — only one offscreen doc per extension (Pitfall 4)
+//
+// P2 Firefox (quick-261031-3nw): Firefox has no chrome.offscreen, but its MV3
+// background is an event page with a DOM, so the offscreen handler runs right
+// here. `sendToOffscreen` is the one place that picks the route; every
+// background caller goes through it instead of runtime.sendMessage.
+import { hasOffscreen } from '@/lib/platform';
+
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
 
 // Phase 4 plan-04-01 race-fix (RESEARCH §Pattern 1, lines 316-352):
@@ -11,6 +18,7 @@ const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
 let creatingOffscreenDocument: Promise<void> | null = null;
 
 export async function ensureOffscreenDocument(): Promise<void> {
+  if (!hasOffscreen()) return; // Firefox: the handler lives in this page
   if (await hasOffscreenDocument()) return;
   if (creatingOffscreenDocument) {
     await creatingOffscreenDocument;
@@ -48,4 +56,53 @@ async function hasOffscreenDocument(): Promise<boolean> {
   if (contexts != null) return contexts.length > 0;
   // Fallback for older Chrome: assume no offscreen doc and let createDocument throw if one exists
   return false;
+}
+
+/**
+ * Send a PROCESS_HTML / SAVE_TO_VAULT / COPY_TO_CLIPBOARD message to the
+ * offscreen handler and resolve with its answer.
+ *
+ * Chrome and Edge: `runtime.sendMessage`, exactly as before; the caller still
+ * runs `ensureOffscreenDocument()` first. Firefox: the handler runs in this
+ * background page. A page never receives its own runtime messages, so the
+ * call is direct.
+ */
+export async function sendToOffscreen(msg: Record<string, unknown>): Promise<unknown> {
+  if (import.meta.env.FIREFOX) {
+    const { runOffscreenMessage } = await import('../offscreen/handler');
+    return new Promise((resolve) => {
+      void runOffscreenMessage(msg, resolve).then(() => resolve(undefined));
+    });
+  }
+  return browser.runtime.sendMessage(msg);
+}
+
+/** The message types the offscreen handler answers. */
+const OFFSCREEN_MESSAGE_TYPES: ReadonlySet<string> = new Set([
+  'PROCESS_HTML',
+  'SAVE_TO_VAULT',
+  'COPY_TO_CLIPBOARD',
+]);
+
+/** True for a message the offscreen handler answers. */
+export function isOffscreenMessage(msg: unknown): boolean {
+  const type = (msg as { type?: unknown } | null)?.type;
+  return typeof type === 'string' && OFFSCREEN_MESSAGE_TYPES.has(type);
+}
+
+/**
+ * Firefox only: answer offscreen messages that extension pages send (the
+ * popup's SAVE_TO_VAULT / COPY_TO_CLIPBOARD fallbacks). On Chrome the
+ * offscreen document's own listener (entrypoints/offscreen/main.ts) does this.
+ * Any other message gets `false`, so the main background listener answers it.
+ */
+export function registerInPageOffscreenListener(): void {
+  if (!import.meta.env.FIREFOX) return;
+  browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (sender.id !== browser.runtime.id || !isOffscreenMessage(msg)) return false;
+    void import('../offscreen/handler').then(({ runOffscreenMessage }) =>
+      runOffscreenMessage(msg, sendResponse),
+    );
+    return true; // async sendResponse
+  });
 }

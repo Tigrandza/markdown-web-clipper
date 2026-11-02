@@ -160,3 +160,22 @@ describe('buildObsidianDispatch', () => {
     expect(decodedFile).not.toContain(':');
   });
 });
+
+describe('buildObsidianClipboardUri (P2 Firefox, quick-261031-3nw)', () => {
+  it('asks Obsidian to read the note body from the clipboard', async () => {
+    const { buildObsidianClipboardUri } = await import('../../src/lib/destinations/obsidian');
+    const uri = buildObsidianClipboardUri('A/B: "C"');
+    expect(uri.startsWith('obsidian://new?file=')).toBe(true);
+    expect(uri.endsWith('&clipboard')).toBe(true);
+    expect(uri).not.toContain('content=');
+    const parsed = new URL(uri);
+    expect(parsed.searchParams.has('clipboard')).toBe(true);
+    // Per-segment sanitize keeps the folder split, encode keeps it one param.
+    expect(parsed.searchParams.get('file')!.split('/')).toHaveLength(2);
+  });
+
+  it('omits the file name when none is known', async () => {
+    const { buildObsidianClipboardUri } = await import('../../src/lib/destinations/obsidian');
+    expect(buildObsidianClipboardUri()).toBe('obsidian://new?file=&clipboard');
+  });
+});
