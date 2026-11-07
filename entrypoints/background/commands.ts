@@ -30,6 +30,7 @@ import { getImageMode } from '../../src/lib/images/modes';
 import { sendToTabWithInjection } from '../../src/lib/messages/sendToTabWithInjection';
 import { loadLastMode } from '@/lib/dom/captureMode';
 import { resolveTemplateForDispatch } from '@/lib/templates/dispatch';
+import { resolveSiteRuleForDispatch } from '@/lib/site-rules/dispatch';
 
 export async function handleCommand(command: string): Promise<void> {
   try {
@@ -82,6 +83,8 @@ export async function handleCommand(command: string): Promise<void> {
           ...(dispatchTemplate.template
             ? { template: dispatchTemplate.template }
             : {}),
+          // quick-261102-2ew — site rule for the capture url (see site-rules/dispatch.ts).
+          ...(await resolveSiteRuleForDispatch(capture.url)),
         });
         if (!processed?.ok) return;
         const copied = await copyToClipboardViaOffscreen(processed.markdown);

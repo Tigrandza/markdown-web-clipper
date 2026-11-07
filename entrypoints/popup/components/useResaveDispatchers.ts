@@ -61,6 +61,7 @@ import { sanitizeFilename } from '@/lib/utils/filename';
 import { recordSuccessfulClip } from '@/lib/review/counter';
 import type { Destination } from '@/lib/destinations/lastUsed';
 import type { ImageRef } from '@/lib/messages/types';
+import { safariSaveToast } from '@/lib/utils/safariSaveToast';
 
 type ResaveKey = Destination;
 
@@ -210,6 +211,13 @@ export function useResaveDispatchers(): ResaveDispatchers {
         return;
       }
       setStatus({ kind: 'success' });
+      const safariToast =
+        import.meta.env.SAFARI &&
+        safariSaveToast({ savedTo: res.savedTo, filename: res.savedFilename });
+      if (safariToast) {
+        toast.success(safariToast);
+        return;
+      }
       toast.success(
         chrome.i18n.getMessage('toast_saved_new_copy', [
           res.filename ? ` as ${res.filename}.md` : '',

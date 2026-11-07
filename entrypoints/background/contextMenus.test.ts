@@ -55,6 +55,18 @@ const DEFAULT_CAPTURE = {
   title: 'Simple moving average function',
 };
 let captureReply: Record<string, unknown> = DEFAULT_CAPTURE;
+// quick-261102-2ew — every PROCESS_HTML sender attaches the resolved site rule.
+const SITE_RULE = vi.hoisted(() => ({
+  id: 'user:strip-nav',
+  urlPattern: 'https://*/*',
+  priority: 'user',
+  extractor: 'defuddle',
+  removeSelectors: ['nav'],
+  lastEditedAt: 1,
+}));
+vi.mock('@/lib/site-rules/dispatch', () => ({
+  resolveSiteRuleForDispatch: vi.fn(async () => ({ siteRule: SITE_RULE })),
+}));
 vi.mock('@/lib/messages/sendToTabWithInjection', () => ({
   sendToTabWithInjection: vi.fn(async () => captureReply),
 }));
@@ -177,6 +189,22 @@ beforeEach(() => {
 async function loadPipeline() {
   return await import('./contextMenus');
 }
+
+describe('runClipPipeline attaches the site rule (quick-261102-2ew)', () => {
+  it('PROCESS_HTML carries the rule resolved for the CAPTURE url', async () => {
+    processedReply = { ok: true, markdown: 'body', title: 't', imageMap: {} };
+    const mod = await loadPipeline();
+    const { resolveSiteRuleForDispatch } = await import('@/lib/site-rules/dispatch');
+
+    await mod.runClipPipeline(1, 'auto', 'download');
+
+    const sent = (globalThis as any).browser.runtime.sendMessage.mock.calls
+      .map((c: unknown[]) => c[0])
+      .find((m: any) => m?.type === 'PROCESS_HTML');
+    expect(sent.siteRule).toEqual(SITE_RULE);
+    expect(resolveSiteRuleForDispatch).toHaveBeenCalledWith(DEFAULT_CAPTURE.url);
+  });
+});
 
 describe('runClipPipeline assembles frontmatter (LIVE-03)', () => {
   it('prepends serialized yamlDoc to the body for the download destination', async () => {

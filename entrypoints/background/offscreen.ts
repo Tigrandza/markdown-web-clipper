@@ -63,12 +63,12 @@ async function hasOffscreenDocument(): Promise<boolean> {
  * offscreen handler and resolve with its answer.
  *
  * Chrome and Edge: `runtime.sendMessage`, exactly as before; the caller still
- * runs `ensureOffscreenDocument()` first. Firefox: the handler runs in this
- * background page. A page never receives its own runtime messages, so the
+ * runs `ensureOffscreenDocument()` first. Firefox and Safari: the handler runs
+ * in this background page. A page never receives its own runtime messages, so the
  * call is direct.
  */
 export async function sendToOffscreen(msg: Record<string, unknown>): Promise<unknown> {
-  if (import.meta.env.FIREFOX) {
+  if (import.meta.env.FIREFOX || import.meta.env.SAFARI) {
     const { runOffscreenMessage } = await import('../offscreen/handler');
     return new Promise((resolve) => {
       void runOffscreenMessage(msg, resolve).then(() => resolve(undefined));
@@ -91,13 +91,13 @@ export function isOffscreenMessage(msg: unknown): boolean {
 }
 
 /**
- * Firefox only: answer offscreen messages that extension pages send (the
+ * Firefox and Safari only: answer offscreen messages that extension pages send (the
  * popup's SAVE_TO_VAULT / COPY_TO_CLIPBOARD fallbacks). On Chrome the
  * offscreen document's own listener (entrypoints/offscreen/main.ts) does this.
  * Any other message gets `false`, so the main background listener answers it.
  */
 export function registerInPageOffscreenListener(): void {
-  if (!import.meta.env.FIREFOX) return;
+  if (!import.meta.env.FIREFOX && !import.meta.env.SAFARI) return;
   browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (sender.id !== browser.runtime.id || !isOffscreenMessage(msg)) return false;
     void import('../offscreen/handler').then(({ runOffscreenMessage }) =>

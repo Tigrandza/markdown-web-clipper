@@ -22,11 +22,15 @@
 
 import { browser } from 'wxt/browser';
 import type { ImageMode, ImageRef } from '@/lib/messages/types';
+import type { SafariSaveResult } from '@/lib/utils/safariSave';
 
 export interface DispatchResult {
   ok: boolean;
   /** Vault-relative or download filename — populated on success when applicable. */
   filename?: string;
+  /** P3 Safari: where a download went, and the name it was saved under. */
+  savedTo?: SafariSaveResult['savedTo'];
+  savedFilename?: string;
   error?: { message: string; code?: string };
 }
 
@@ -114,7 +118,15 @@ export async function dispatchDownload(args: {
     | { ok: false; error: { message: string } }
     | undefined;
   if (!res) return { ok: false, error: { message: 'No response' } };
-  if (res.ok) return { ok: true, filename: args.filename };
+  if (res.ok) {
+    // P3 Safari: pass on where the file went (see safariSave.ts).
+    const where = res as { savedTo?: SafariSaveResult['savedTo']; filename?: string };
+    return {
+      ok: true,
+      filename: args.filename,
+      ...(where.savedTo ? { savedTo: where.savedTo, savedFilename: where.filename } : {}),
+    };
+  }
   return { ok: false, error: res.error };
 }
 

@@ -21,6 +21,8 @@
 
 import { delay } from '../../src/lib/utils/delay';
 import { sanitizeFilename } from '../../src/lib/utils/filename';
+import { safariSave, type SafariSaveResult } from '../../src/lib/utils/safariSave';
+import { safariOpenUrl } from '../../src/lib/utils/safariOpenUrl';
 import { ensureOffscreenDocument, sendToOffscreen } from './offscreen';
 import {
   loadLastDest,
@@ -34,10 +36,12 @@ import { stashPendingVaultRescue } from '../../src/lib/vault/pendingRescue';
 import { getImageMode } from '../../src/lib/images/modes';
 import { sendToTabWithInjection } from '../../src/lib/messages/sendToTabWithInjection';
 import { resolveTemplateForDispatch } from '../../src/lib/templates/dispatch';
+import { resolveSiteRuleForDispatch } from '../../src/lib/site-rules/dispatch';
 import { serializeYaml, type YamlDoc } from '../../src/lib/yaml/serialize';
 import { recordHeadlessClipSuccess } from './reviewPrompt';
 
 export function setupContextMenus(): void {
+  if (!browser.contextMenus) return; // P3: Safari on iOS/iPadOS has no menus
   browser.contextMenus.removeAll(() => {
     browser.contextMenus.create({ id: 'clip-page', title: 'Clip page as Markdown', contexts: ['page'] });
     browser.contextMenus.create({ id: 'copy-selection', title: 'Copy selection as Markdown', contexts: ['selection'] });
@@ -347,6 +351,8 @@ export async function runClipPipeline(
     imageMode,
     templateId: dispatchTemplate.templateId,
     ...(dispatchTemplate.template ? { template: dispatchTemplate.template } : {}),
+    // quick-261102-2ew — site rule for the capture url (see site-rules/dispatch.ts).
+    ...(await resolveSiteRuleForDispatch(capture.url)),
   });
   if (!processed?.ok) {
     return { ok: false, stage: 'process', message: processed?.error?.message };
@@ -393,7 +399,7 @@ export async function runClipPipeline(
 
   switch (destination) {
     case 'download':
-      await downloadMarkdown(markdown, title);
+      await downloadMarkdown(markdown, title, tabId);
       break;
 
     case 'copy': {
@@ -418,7 +424,7 @@ export async function runClipPipeline(
       // gracefully rather than failing silently.
       const vault = await getActiveVault();
       if (!vault) {
-        await downloadMarkdown(markdown, title);
+        await downloadMarkdown(markdown, title, tabId);
         // TODO(02-08): surface a toast via chrome.notifications when popup is
         // closed — D-04 / D-07 path. Not implementable here without a
         // notifications permission expansion (PRIV-01 preserved per plan).
@@ -451,7 +457,7 @@ export async function runClipPipeline(
         // already make. Scoped to NEEDS_REPROMPT on purpose: a full disk or a
         // deleted folder is a real failure the user has to see.
         if (isVaultGrantLapsed(saved)) {
-          await downloadMarkdown(markdown, title);
+          await downloadMarkdown(markdown, title, tabId);
           await stashDegradedClip(markdown, title);
           saveFailure = {
             message: VAULT_GRANT_LAPSED_MESSAGE,
@@ -506,7 +512,7 @@ export async function runClipPipeline(
           // correctly NOT dispatched either way — there is no vault file to
           // open.
           if (isVaultGrantLapsed(saved)) {
-            await downloadMarkdown(markdown, title);
+            await downloadMarkdown(markdown, title, tabId);
             await stashDegradedClip(markdown, title);
             saveFailure = {
               message: VAULT_GRANT_LAPSED_MESSAGE,
@@ -543,7 +549,7 @@ export async function runClipPipeline(
           fsaConfigured: true,
           fsaSavedPath: saved.savedAs,
         });
-        await browser.tabs.update({ url: finalDispatch.uri });
+        await openObsidianUri(finalDispatch.uri);
         break;
       }
 
@@ -554,7 +560,7 @@ export async function runClipPipeline(
         // notifications permission, so user discovers the .md in the
         // downloads UI; this is consistent with the existing right-click
         // vault-destination no-vault degradation (quick-260524-t0q).
-        await downloadMarkdown(markdown, title);
+        await downloadMarkdown(markdown, title, tabId);
         console.warn(
           '[contextMenus.obsidian] Long clip + no vault from SW path: downgraded to Download. ' +
             'Pick an Obsidian vault folder in Settings (or trigger from the popup) to enable obsidian://open for large clips.',
@@ -570,7 +576,7 @@ export async function runClipPipeline(
         file: title,
         fsaConfigured: !!vault,
       });
-      await browser.tabs.update({ url: dispatch.uri });
+      await openObsidianUri(dispatch.uri);
       break;
     }
 
@@ -639,7 +645,17 @@ export async function copyToClipboardViaOffscreen(text: string): Promise<boolean
   return reply?.ok === true;
 }
 
-export async function downloadMarkdown(markdown: string, rawTitle: string): Promise<void> {
+/** Open an obsidian:// link. P3: Safari ignores tabs.update to it. */
+async function openObsidianUri(uri: string): Promise<void> {
+  if (import.meta.env.SAFARI) await safariOpenUrl(uri);
+  else await browser.tabs.update({ url: uri });
+}
+
+export async function downloadMarkdown(
+  markdown: string,
+  rawTitle: string,
+  tabId?: number,
+): Promise<SafariSaveResult | void> {
   // DEST-01: data: URL approach — blob URLs created in a SW context are not
   // accessible by chrome.downloads (SW context isolation in MV3), so we
   // encode the content directly as a base64 data URL which always works.
@@ -647,6 +663,10 @@ export async function downloadMarkdown(markdown: string, rawTitle: string): Prom
   if (import.meta.env.FIREFOX) {
     await downloadMarkdownFirefox(markdown, filename);
     return;
+  }
+  if (import.meta.env.SAFARI) {
+    // P3: no downloads API; see src/lib/utils/safariSave.ts.
+    return safariSave(markdown, filename, tabId);
   }
   const base64 = btoa(unescape(encodeURIComponent(markdown)));
   await browser.downloads.download({

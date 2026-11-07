@@ -73,6 +73,8 @@ import { articleTemplate } from '@/lib/templates/builtin/article';
 import { aiChatTemplate } from '@/lib/templates/builtin/aiChat';
 import { arxivTemplate } from '@/lib/templates/builtin/arxiv';
 import { resolveSiteRule } from '@/lib/site-rules/registry';
+import { resolveSiteRuleForDispatch } from '@/lib/site-rules/dispatch';
+import { safariOpenUrl } from '@/lib/utils/safariOpenUrl';
 import { startPicker } from '@/lib/picker/inject';
 // stopIdleTimer is exported by the module but not used at SW boot — it's
 // reserved for chrome.runtime.onSuspend wiring in v1.1.
@@ -163,12 +165,14 @@ export default defineBackground({
     registerInPageOffscreenListener();
 
     // Context menu clicks
-    browser.contextMenus.onClicked.addListener((info, tab) => {
+    // P3: Safari on iOS/iPadOS has neither context menus nor keyboard
+    // commands, so both APIs may be missing.
+    browser.contextMenus?.onClicked.addListener((info, tab) => {
       void handleContextMenuClick(info, tab);
     });
 
     // Keyboard commands (UI-03)
-    browser.commands.onCommand.addListener((command) => {
+    browser.commands?.onCommand.addListener((command) => {
       void handleCommand(command);
     });
 
@@ -189,11 +193,12 @@ export default defineBackground({
           // DOWNLOAD_MARKDOWN: popup-triggered download (DEST-01)
           const dl = DownloadMarkdownSchema.safeParse(msg);
           if (dl.success) {
-            await downloadMarkdown(dl.data.markdown, dl.data.filename);
+            const saved = await downloadMarkdown(dl.data.markdown, dl.data.filename, dl.data.tabId);
             // D-38 — the download landed; count it. AFTER the await so a
             // throwing download never increments.
             await recordSuccessfulClip();
-            sendResponse({ ok: true });
+            // P3 Safari: where the file went, for the toast.
+            sendResponse(saved ? { ok: true, ...saved } : { ok: true });
             return;
           }
           // GUIDED_CLIP_FINALIZE (Phase 07.1 plan-02 — D-07.1-5).
@@ -370,6 +375,10 @@ export default defineBackground({
               ...(dispatchTemplate.template
                 ? { template: dispatchTemplate.template }
                 : {}),
+              // quick-261102-2ew — pre-fix no sender attached a site rule, so
+              // a rule's removeSelectors / contentSelector changed only the
+              // Settings "Test on current tab" preview, never a clip.
+              ...(await resolveSiteRuleForDispatch(parsed.data.url)),
             });
             sendResponse(result);
             return;
@@ -392,7 +401,9 @@ export default defineBackground({
           const obs = ObsidianOpenSchema.safeParse(msg);
           if (obs.success) {
             try {
-              await browser.tabs.update({ url: obs.data.uri });
+              // P3 Safari ignores tabs.update to obsidian://; see safariOpenUrl.
+              if (import.meta.env.SAFARI) await safariOpenUrl(obs.data.uri);
+              else await browser.tabs.update({ url: obs.data.uri });
               sendResponse({ ok: true });
             } catch (err) {
               sendResponse({
@@ -472,8 +483,9 @@ export default defineBackground({
           }
 
           // RUN_SITE_RULE: resolve which site rule (user > builtin) matches the
-          // URL. Used by the popup before it sends PROCESS_HTML so the rule's
-          // contentSelector / removeSelectors can ride along in the envelope.
+          // URL. Used by Settings → Site Rules "Test on current tab". Real
+          // clips do NOT go through here: every PROCESS_HTML sender attaches
+          // the rule itself via resolveSiteRuleForDispatch (quick-261102-2ew).
           const runSR = RunSiteRuleSchema.safeParse(msg);
           if (runSR.success) {
             try {

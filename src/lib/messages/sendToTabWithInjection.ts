@@ -64,7 +64,13 @@ export async function sendToTabWithInjection<T = unknown>(
   message: unknown,
 ): Promise<T> {
   try {
-    return (await browser.tabs.sendMessage(tabId, message)) as T;
+    const reply = await browser.tabs.sendMessage(tabId, message);
+    // P3 Safari: a tab with no content script answers `undefined` instead of
+    // rejecting with "Receiving end does not exist", so treat it the same.
+    if (import.meta.env.SAFARI && reply === undefined) {
+      throw new Error('Receiving end does not exist (Safari: no reply)');
+    }
+    return reply as T;
   } catch (err) {
     if (!isConnectionError(err)) throw err;
 

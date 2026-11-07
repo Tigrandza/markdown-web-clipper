@@ -19,9 +19,10 @@
 // offered at all" check for every surface (popup button, Options, default
 // destination). Firefox has FileSystemHandle (for
 // OPFS) but no showDirectoryPicker, so the Firefox build answers false by
-// build target. Chrome keeps the feature test unchanged.
+// build target. Chrome keeps the feature test unchanged. P3: Safari is the
+// same (FileSystemHandle exists for OPFS, no picker).
 export function isFsaPersistentSupported(): boolean {
-  if (import.meta.env.FIREFOX) return false;
+  if (import.meta.env.FIREFOX || import.meta.env.SAFARI) return false;
   return (
     typeof FileSystemHandle !== 'undefined' &&
     'requestPermission' in FileSystemHandle.prototype

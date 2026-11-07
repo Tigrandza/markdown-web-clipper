@@ -187,3 +187,55 @@ describe('check-manifest firefox target (quick-261030-f3c)', () => {
     expect(res.stderr).toContain("unknown target 'opera'");
   });
 });
+
+// P3 Safari — no offscreen/downloads, background page.
+/** What wxt.config.ts emits for `-b safari --mv3`. */
+function validSafariManifest(): Record<string, unknown> {
+  const manifest = validBaseManifest();
+  manifest.permissions = (manifest.permissions as string[]).filter(
+    (p) => p !== 'offscreen' && p !== 'downloads',
+  );
+  manifest.background = { scripts: ['background.js'] };
+  delete manifest.externally_connectable;
+  return manifest;
+}
+
+describe('check-manifest safari target (P3)', () => {
+  it('exits ZERO for the safari manifest shape', () => {
+    const res = runCheck(validSafariManifest(), '__test-sa-good.json', 'safari');
+    expect(res.status).toBe(0);
+    expect(res.stdout).toContain('Manifest audit OK (safari)');
+  });
+
+  it('exits NON-ZERO for a service_worker background', () => {
+    const manifest = validSafariManifest();
+    manifest.background = { service_worker: 'background.js' };
+    const res = runCheck(manifest, '__test-sa-sw.json', 'safari');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('Safari needs background.scripts');
+  });
+
+  it('exits NON-ZERO when downloads is still requested', () => {
+    const manifest = validSafariManifest();
+    (manifest.permissions as string[]).push('downloads');
+    const res = runCheck(manifest, '__test-sa-dl.json', 'safari');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('Disallowed permission: downloads');
+  });
+
+  it('exits NON-ZERO when nativeMessaging is requested', () => {
+    const manifest = validSafariManifest();
+    (manifest.permissions as string[]).push('nativeMessaging');
+    const res = runCheck(manifest, '__test-sa-native.json', 'safari');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('Disallowed permission: nativeMessaging');
+  });
+
+  it('exits NON-ZERO with externally_connectable', () => {
+    const manifest = validSafariManifest();
+    manifest.externally_connectable = { matches: ['https://example.com/*'] };
+    const res = runCheck(manifest, '__test-sa-ext.json', 'safari');
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('externally_connectable must be left out');
+  });
+});

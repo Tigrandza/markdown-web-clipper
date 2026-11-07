@@ -103,7 +103,8 @@ export const ProcessHtmlSchema = z.object({
   //   forwards the full object so offscreen can skip its own storage
   //   read. Built-ins (templateId='builtin:*') are imported statically in
   //   offscreen and don't need this field.
-  // - siteRule: resolved by SW from RUN_SITE_RULE; offscreen uses contentSelector
+  // - siteRule: resolved by the SW via resolveSiteRuleForDispatch() on every
+  //   PROCESS_HTML (quick-261102-2ew); offscreen uses contentSelector
   //   / removeSelectors as a Defuddle pre-pass (RESEARCH Modification 2).
   templateId: z.string().optional(),
   // Pre-resolved Template object — structural shape mirrors
@@ -147,6 +148,8 @@ export const DownloadMarkdownSchema = z.object({
   type: z.literal('DOWNLOAD_MARKDOWN'),
   markdown: z.string(),
   filename: z.string(),
+  // P3 Safari: the clipped page, where the fallback in-page download runs.
+  tabId: z.number().int().optional(),
 });
 export type DownloadMarkdown = z.infer<typeof DownloadMarkdownSchema>;
 

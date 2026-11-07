@@ -8,6 +8,10 @@
 // edge get the same audit (edge ships the same manifest). firefox drops
 // `offscreen` from the required set and must carry the AMO add-on ID +
 // data-consent declaration instead (see wxt.config.ts).
+//
+// P3 Safari: safari drops `offscreen` and `downloads` (Safari has neither),
+// needs a background page instead of a service worker (Defuddle needs a
+// DOM), and no externally_connectable.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
@@ -39,14 +43,18 @@ const ICON_PATH = (size: number) => `icon/${size}.png`;
 
 const manifestPath = process.argv[2] ?? '.output/chrome-mv3/manifest.json';
 const target = process.argv[3] ?? 'chrome';
-if (!['chrome', 'edge', 'firefox'].includes(target)) {
-  console.error(`Manifest audit FAILED: unknown target '${target}' (expected chrome, edge or firefox)`);
+if (!['chrome', 'edge', 'firefox', 'safari'].includes(target)) {
+  console.error(`Manifest audit FAILED: unknown target '${target}' (expected chrome, edge, firefox or safari)`);
   process.exit(1);
 }
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
 
 // Firefox has no chrome.offscreen and rejects the permission name.
 if (target === 'firefox') ALLOWED_PERMISSIONS.delete('offscreen');
+if (target === 'safari') {
+  ALLOWED_PERMISSIONS.delete('offscreen');
+  ALLOWED_PERMISSIONS.delete('downloads');
+}
 
 const violations: string[] = [];
 
@@ -143,6 +151,14 @@ if (target === 'firefox') {
   }
 } else if (manifest.browser_specific_settings) {
   violations.push(`browser_specific_settings belongs to the Firefox build only (target: ${target})`);
+}
+if (target === 'safari') {
+  if (manifest.background?.service_worker || !Array.isArray(manifest.background?.scripts)) {
+    violations.push('Safari needs background.scripts (a page with a DOM), not a service_worker');
+  }
+  if (manifest.externally_connectable) {
+    violations.push('externally_connectable must be left out of the Safari build');
+  }
 }
 
 if (violations.length > 0) {

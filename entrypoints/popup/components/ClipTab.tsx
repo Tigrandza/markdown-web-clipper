@@ -75,6 +75,9 @@ import { VaultRescueRow } from './VaultRescueRow';
 import { useVaultRescue } from './useVaultRescue';
 import { delay } from '@/lib/utils/delay';
 import { sanitizeFilename } from '@/lib/utils/filename';
+import { safariSaveToast } from '@/lib/utils/safariSaveToast';
+import { startSafariClipboardWrite } from '@/lib/utils/safariClipboard';
+import type { SafariSaveResult } from '@/lib/utils/safariSave';
 import { parseAndValidate } from '@/lib/yaml/parse';
 import { serializeYaml } from '@/lib/yaml/serialize';
 import { getImageMode } from '@/lib/images/modes';
@@ -980,11 +983,20 @@ export function ClipTab() {
     }
     const filename = sanitizeFilename(title || res.title) + '.md';
     try {
+      // P3 Safari: the clipped tab is where the fallback in-page download
+      // runs, and the reply says where the file went (savedTo).
+      const tabId = import.meta.env.SAFARI
+        ? (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id
+        : undefined;
       const dl = (await browser.runtime.sendMessage({
         type: 'DOWNLOAD_MARKDOWN',
         markdown: assembleMarkdown(res.markdown),
         filename: title || res.title,
-      })) as { ok: true } | { ok: false; error?: { message: string } } | undefined;
+        ...(tabId !== undefined ? { tabId } : {}),
+      })) as
+        | ({ ok: true } & Partial<SafariSaveResult>)
+        | { ok: false; error?: { message: string } }
+        | undefined;
       if (!dl?.ok) {
         const msg =
           (dl && 'error' in dl && dl.error?.message) ||
@@ -999,7 +1011,8 @@ export function ClipTab() {
       useClipperStore.getState().setEditTabActive(true);
       useClipperStore.getState().setMdDraft(res.markdown);
       toast.success(
-        chrome.i18n.getMessage('toast_saved_as_filename', [filename]),
+        (import.meta.env.SAFARI && safariSaveToast(dl)) ||
+          chrome.i18n.getMessage('toast_saved_as_filename', [filename]),
       );
       const origin = safeOrigin(res.url);
       // V3 (VERIFICATION.md): in addition to writing per-origin sticky last-
@@ -1018,14 +1031,21 @@ export function ClipTab() {
   async function handleCopy() {
     if (!isYamlValid()) return;
     reset();
+    // P3 Safari: a clipboard write is allowed only right after the click, and
+    // the capture + conversion below can outlast that. So on Safari the write
+    // starts now, with the text as a promise filled in when it is ready
+    // (ClipboardItem with a Promise value, WebKit's documented pattern).
+    const safariCopy = import.meta.env.SAFARI ? startSafariClipboardWrite() : null;
     const res = await runPipeline(mode, 'copy');
     if (!res.ok) {
+      safariCopy?.cancel();
       showErrorToast(res);
       return;
     }
     const md = assembleMarkdown(res.markdown);
     try {
-      await navigator.clipboard.writeText(md);
+      if (safariCopy) await safariCopy.finish(md);
+      else await navigator.clipboard.writeText(md);
       setResult(res.markdown, res.title, res.fallbackTriggered);
       // Phase 3 D-02 + D-01: enable Edit tab + seed editor draft.
       useClipperStore.getState().setEditTabActive(true);
@@ -1191,8 +1211,13 @@ export function ClipTab() {
    */
   async function handleObsidianWithoutVault() {
     reset();
+    // P3 Safari: a long clip goes to Obsidian through the clipboard, and
+    // Safari allows that write only right after the click (see handleCopy).
+    // Start it now; it is filled for a long clip and dropped for a short one.
+    const safariCopy = import.meta.env.SAFARI ? startSafariClipboardWrite() : null;
     const res = await runPipeline(mode, 'obsidian');
     if (!res.ok) {
+      safariCopy?.cancel();
       showErrorToast(res);
       return;
     }
@@ -1201,9 +1226,11 @@ export function ClipTab() {
     try {
       let uri: string;
       if (shouldFallback(finalMd, undefined, fileHint)) {
-        await navigator.clipboard.writeText(finalMd);
+        if (safariCopy) await safariCopy.finish(finalMd);
+        else await navigator.clipboard.writeText(finalMd);
         uri = buildObsidianClipboardUri(fileHint);
       } else {
+        safariCopy?.cancel();
         uri = buildObsidianDispatch({
           content: finalMd,
           file: fileHint,

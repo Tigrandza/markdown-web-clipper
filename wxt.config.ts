@@ -1,6 +1,7 @@
 import { defineConfig } from 'wxt';
 import tailwindcss from '@tailwindcss/vite';
 import { formatStripResult, stripLocaleDescriptions } from './scripts/lib/locale-strip';
+import { asciiOnlyJs } from './scripts/lib/ascii-only-js';
 
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
@@ -13,6 +14,27 @@ export default defineConfig({
     'build:done': (wxt) => {
       if (wxt.config.command === 'serve') return;
       wxt.logger.info(formatStripResult(stripLocaleDescriptions(wxt.config.outDir)));
+      // P3 Safari reads extension JS as Latin-1; see scripts/lib/ascii-only-js.ts.
+      if (wxt.config.browser === 'safari') {
+        const { rewritten } = asciiOnlyJs(wxt.config.outDir);
+        wxt.logger.info(`Safari ASCII-only JS: ${rewritten.length} files escaped`);
+      }
+    },
+    // P3 Safari: WXT writes an MV3 `service_worker` for every browser but
+    // Firefox. Safari has no `chrome.offscreen`, so Defuddle runs in the
+    // background itself and needs a DOM: a non-persistent background page
+    // (`background.scripts`, Safari 14+ in MV3). Same move WXT makes for
+    // Firefox. `persistent: false` because iOS and iPadOS allow nothing else
+    // (Apple's converter warns without it). Other targets are untouched.
+    'build:manifestGenerated': (wxt, manifest) => {
+      if (wxt.config.browser !== 'safari') return;
+      const bg = manifest.background as { service_worker?: string; type?: string } | undefined;
+      if (!bg?.service_worker) return;
+      manifest.background = {
+        scripts: [bg.service_worker],
+        ...(bg.type ? { type: bg.type } : {}),
+        persistent: false,
+      } as never;
     },
   },
   // quick-261031-3nw (P2 Firefox): `wxt zip -b firefox` also writes a sources
@@ -47,7 +69,7 @@ export default defineConfig({
     name: '__MSG_appName__',
     description: '__MSG_appDesc__',
     default_locale: 'en',
-    version: '0.12.0',
+    version: '0.13.0',
     // Toolbar + extensions-page icon (committed PNGs under public/icon/).
     // Chrome MV3 picks the closest size for each surface: 16/32 for the
     // toolbar action button, 48 for extensions-page cards, 128 for install
@@ -68,7 +90,11 @@ export default defineConfig({
       'clipboardWrite',
       // Firefox has no `chrome.offscreen` and rejects the unknown permission
       // (web-ext lint); its background page runs the offscreen handler.
-    ].filter((p) => !(browser === 'firefox' && p === 'offscreen')),
+      // Safari has neither `offscreen` nor `downloads` (P3: the background
+      // page parses, and saves through an <a download>).
+    ]
+      .filter((p) => !(browser === 'firefox' && p === 'offscreen'))
+      .filter((p) => !(browser === 'safari' && (p === 'offscreen' || p === 'downloads'))),
     // Declare host access OPTIONALLY using match-pattern syntax so the
     // optional aggressive-SPA capture mode can call
     // `chrome.permissions.request({origins: ['<all_urls>']})` from a user

@@ -1906,5 +1906,29 @@
   "ui_vault_unavailable_firefox": {
     "message": "Firefox 無法儲存到你選擇的資料夾，因此這裡沒有保管庫資料夾。請改用「下載」「複製」或 Obsidian。",
     "description": "quick-261031-3nw (P2 Firefox) — Options → Destinations note shown on Firefox in place of the folder-vault settings (Firefox has no folder picker). Download and Copy name the popup buttons; use the same words as ui_destination_download and ui_destination_copy."
+  },
+  "ui_vault_unavailable_safari": {
+    "message": "Safari 無法儲存到你選擇的資料夾，因此這裡沒有保管庫資料夾。請改用「下載」「複製」或 Obsidian。",
+    "description": "P3 Safari — Options → Destinations note shown on Safari in place of the folder-vault settings (Safari has no folder picker). Same text as ui_vault_unavailable_firefox with the browser name changed. Download and Copy name the popup buttons; use the same words as ui_destination_download and ui_destination_copy."
+  },
+  "toast_saved_to_downloads_folder": {
+    "message": "已將 $1 儲存到「下載項目」檔案夾（Finder）",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "Wikipedia.md"
+      }
+    },
+    "description": "P3 Safari (macOS) — popup toast after Download when the Clipper app wrote the file straight into the user's Downloads folder. It does NOT appear in Safari's own Downloads list, so the toast points to the folder (Finder). $1 = file name."
+  },
+  "toast_saving_safari_download": {
+    "message": "正在下載 $1。若 Safari 詢問，請允許下載；檔案會出現在 Safari 的下載項目（↓）中",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "Wikipedia.md"
+      }
+    },
+    "description": "P3 Safari — popup toast after Download when Safari itself downloads the file (iPhone/iPad, or when the Clipper app does not answer). Safari may first ask \"Allow downloads on <site>?\". The file then appears in Safari's Downloads list (the down-arrow button in the toolbar). $1 = file name."
   }
 }

@@ -16,7 +16,7 @@
 // detached, leading to a near-empty article.
 //
 // Mutation invariant: the pre-pass operates on a fresh document built by
-// `doc.implementation.createHTMLDocument()` and copying `documentElement.innerHTML`.
+// `doc.implementation.createHTMLDocument()` and importing `documentElement`.
 // The caller's `doc` (the offscreen DOMParser result) is never mutated.
 import Defuddle from 'defuddle/full';
 import {
@@ -114,7 +114,8 @@ export function applySelectorPrePass(
 
 /**
  * Clone via createHTMLDocument so the caller's DOM stays untouched.
- * documentElement.innerHTML round-trips both <head> and <body> contents.
+ * importNode deep-copies <html> with its <head> and <body>. No innerHTML
+ * assignment: AMO's validator flags every one (UNSAFE_VAR_ASSIGNMENT).
  */
 function cloneDocument(doc: Document): Document {
   // linkedom (used by the fixture tests) ships no DOMImplementation, so fall
@@ -123,7 +124,7 @@ function cloneDocument(doc: Document): Document {
     return doc.cloneNode(true) as Document;
   }
   const clone = doc.implementation.createHTMLDocument();
-  clone.documentElement.innerHTML = doc.documentElement.innerHTML;
+  clone.replaceChild(clone.importNode(doc.documentElement, true), clone.documentElement);
   return clone;
 }
 
@@ -165,15 +166,17 @@ function applySelectorsInPlace(clone: Document, opts: RunDefuddleOptions): void 
  * before.
  *
  * `hostDoc` supplies the DOM implementation, so this works in the offscreen
- * document and under linkedom in tests without touching DOMParser.
+ * document, the Firefox background and under linkedom in tests.
  */
 function repairInlineSpacing(content: string, hostDoc: Document): string {
   if (!content) return content;
 
-  // A detached container, not a second document: works in the offscreen DOM
-  // and under linkedom alike, and never touches `hostDoc` itself.
-  const scratch = hostDoc.createElement('div');
-  scratch.innerHTML = content;
+  // A scratch document, never `hostDoc` itself. DOMParser rather than an
+  // innerHTML assignment, which AMO's validator flags. A DOMParser-made
+  // `hostDoc` has no defaultView, so the global is the fallback; linkedom
+  // (fixture tests) has no global but exposes one on its window.
+  const Parser = hostDoc.defaultView?.DOMParser ?? globalThis.DOMParser;
+  const scratch = new Parser().parseFromString(content, 'text/html').body;
   const changed =
     collapseStackedSubSup(scratch) +
     stripInjectedSubSupSpaces(scratch) +

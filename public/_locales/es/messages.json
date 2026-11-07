@@ -1906,5 +1906,29 @@
   "ui_vault_unavailable_firefox": {
     "message": "Firefox no puede guardar en una carpeta que elijas, así que aquí no hay carpeta de bóveda. Usa Descargar, Copia u Obsidian.",
     "description": "quick-261031-3nw (P2 Firefox) — Options → Destinations note shown on Firefox in place of the folder-vault settings (Firefox has no folder picker). Download and Copy name the popup buttons; use the same words as ui_destination_download and ui_destination_copy."
+  },
+  "ui_vault_unavailable_safari": {
+    "message": "Safari no puede guardar en una carpeta que elijas, así que aquí no hay carpeta de bóveda. Usa Descargar, Copia u Obsidian.",
+    "description": "P3 Safari — Options → Destinations note shown on Safari in place of the folder-vault settings (Safari has no folder picker). Same text as ui_vault_unavailable_firefox with the browser name changed. Download and Copy name the popup buttons; use the same words as ui_destination_download and ui_destination_copy."
+  },
+  "toast_saved_to_downloads_folder": {
+    "message": "$1 guardado en tu carpeta Descargas (Finder)",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "Wikipedia.md"
+      }
+    },
+    "description": "P3 Safari (macOS) — popup toast after Download when the Clipper app wrote the file straight into the user's Downloads folder. It does NOT appear in Safari's own Downloads list, so the toast points to the folder (Finder). $1 = file name."
+  },
+  "toast_saving_safari_download": {
+    "message": "Descargando $1. Si Safari lo pide, permite las descargas; el archivo aparece en Descargas de Safari (↓)",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "Wikipedia.md"
+      }
+    },
+    "description": "P3 Safari — popup toast after Download when Safari itself downloads the file (iPhone/iPad, or when the Clipper app does not answer). Safari may first ask \"Allow downloads on <site>?\". The file then appears in Safari's Downloads list (the down-arrow button in the toolbar). $1 = file name."
   }
 }

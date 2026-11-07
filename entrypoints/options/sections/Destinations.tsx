@@ -372,7 +372,9 @@ export function DestinationsSection(_props: Props) {
       ) : (
         <>
           <p className="text-sm text-zinc-500">
-            {chrome.i18n.getMessage('ui_vault_unavailable_firefox')}
+            {chrome.i18n.getMessage(
+              import.meta.env.SAFARI ? 'ui_vault_unavailable_safari' : 'ui_vault_unavailable_firefox',
+            )}
           </p>
           <Separator />
         </>

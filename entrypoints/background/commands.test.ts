@@ -99,6 +99,18 @@ vi.mock('@/lib/templates/dispatch', () => ({
     templateId: 'builtin:article',
   })),
 }));
+// quick-261102-2ew — every PROCESS_HTML sender attaches the resolved site rule.
+const SITE_RULE = vi.hoisted(() => ({
+  id: 'user:strip-nav',
+  urlPattern: 'https://*/*',
+  priority: 'user',
+  extractor: 'defuddle',
+  removeSelectors: ['nav'],
+  lastEditedAt: 1,
+}));
+vi.mock('@/lib/site-rules/dispatch', () => ({
+  resolveSiteRuleForDispatch: vi.fn(async () => ({ siteRule: SITE_RULE })),
+}));
 vi.mock('@/lib/messages/sendToTabWithInjection', () => ({
   sendToTabWithInjection: vi.fn(async () =>
     captureOk.current
@@ -162,6 +174,20 @@ describe('handleCommand copy_default (Alt+Shift+M)', () => {
     await mod.handleCommand('copy_default');
 
     expect(calls).toEqual(['ensureOffscreenDocument', 'PROCESS_HTML']);
+  });
+});
+
+describe('handleCommand copy_default attaches the site rule (quick-261102-2ew)', () => {
+  it('PROCESS_HTML carries the rule resolved for the capture url', async () => {
+    offscreenAlive.current = true;
+    const mod = await loadCommands();
+
+    await mod.handleCommand('copy_default');
+
+    const sent = (globalThis as any).browser.runtime.sendMessage.mock.calls
+      .map((c: unknown[]) => c[0])
+      .find((m: any) => m?.type === 'PROCESS_HTML');
+    expect(sent.siteRule).toEqual(SITE_RULE);
   });
 });
 
